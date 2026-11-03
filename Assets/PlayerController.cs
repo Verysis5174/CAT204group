@@ -13,11 +13,14 @@ public class PlayerController : MonoBehaviour
     public Transform cameraHolder;
     public float mouseSensitivity = 2f;
     public float maxLookAngle = 85f;
-    public bool holdToLook = true;   // true: 按住左键才转视角；false: 始终跟随鼠标
+    public bool holdToLook = false;
 
     [Header("交互")]
     public float interactDistance = 4f;
     public float aimRadius = 0.5f;
+
+    [Header("投掷")]
+    public float throwForce = 8f;
 
     private CharacterController controller;
     private Camera cam;
@@ -27,7 +30,7 @@ public class PlayerController : MonoBehaviour
 
     private GameObject heldObject;
     private Rigidbody heldRb;
-    private string rayDebug = "射线无命中";
+    private string rayDebug = "";
 
     void Start()
     {
@@ -56,13 +59,9 @@ public class PlayerController : MonoBehaviour
 
     void Look()
     {
-        // 按住左键才转视角（holdToLook 为 true 时）
-        if (holdToLook && !Input.GetMouseButton(0))
-            return;
-
+        if (holdToLook && !Input.GetMouseButton(0)) return;
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
-
         transform.Rotate(Vector3.up * mouseX);
 
         xRotation -= mouseY;
@@ -94,11 +93,10 @@ public class PlayerController : MonoBehaviour
     void HandleInteraction()
     {
         if (cam == null) return;
-
         if (heldObject == null)
             HandlePickup();
         else
-            HandlePlaceOrDrop();
+            HandleHoldState();
     }
 
     void HandlePickup()
@@ -116,28 +114,31 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void HandlePlaceOrDrop()
+    void HandleHoldState()
     {
         ShelfSlot slot = FindSlotUnderAim();
 
         if (slot != null)
-            rayDebug = "手持中：" + heldObject.name + "  ← 按 Q 放到货架";
+            rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放到货架 | 按 Q 投掷";
         else
-            rayDebug = "手持中：" + heldObject.name + "  ← 按 Q 放下";
+            rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放下 | 按 Q 投掷";
 
-        if (Input.GetKeyDown(KeyCode.Q))
+        if (Input.GetKeyDown(KeyCode.E))
         {
             if (slot != null)
                 PlaceOnSlot(slot);
             else
                 Drop();
         }
+        else if (Input.GetKeyDown(KeyCode.Q))
+        {
+            Throw();
+        }
     }
 
     GameObject FindPackageUnderAim()
     {
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             if (hit.collider.CompareTag("Package"))
@@ -165,7 +166,6 @@ public class PlayerController : MonoBehaviour
     ShelfSlot FindSlotUnderAim()
     {
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             ShelfSlot slot = hit.collider.GetComponentInParent<ShelfSlot>();
@@ -196,16 +196,13 @@ public class PlayerController : MonoBehaviour
     {
         GameObject obj = heldObject;
 
-        obj.transform.SetParent(slot.transform);
+        if (heldRb != null)
+            heldRb.isKinematic = true;
+
+        // 使用 true：完美保持包裹的世界大小，彻底告别缩放问题
+        obj.transform.SetParent(slot.transform, true);
         obj.transform.position = slot.transform.position;
         obj.transform.rotation = slot.transform.rotation;
-
-        if (heldRb != null)
-        {
-            heldRb.isKinematic = true;
-            heldRb.velocity = Vector3.zero;
-            heldRb.angularVelocity = Vector3.zero;
-        }
 
         slot.isOccupied = true;
         heldObject = null;
@@ -220,13 +217,10 @@ public class PlayerController : MonoBehaviour
         heldRb = obj.GetComponent<Rigidbody>();
 
         if (heldRb != null)
-        {
             heldRb.isKinematic = true;
-            heldRb.velocity = Vector3.zero;
-            heldRb.angularVelocity = Vector3.zero;
-        }
 
-        obj.transform.SetParent(holdPoint);
+        // 使用 true：拿在手里完美保持世界大小
+        obj.transform.SetParent(holdPoint, true);
         obj.transform.localPosition = Vector3.zero;
         obj.transform.localRotation = Quaternion.identity;
     }
@@ -235,6 +229,23 @@ public class PlayerController : MonoBehaviour
     {
         heldObject.transform.SetParent(null);
         if (heldRb != null) heldRb.isKinematic = false;
+        heldObject = null;
+        heldRb = null;
+    }
+
+    void Throw()
+    {
+        GameObject obj = heldObject;
+        Rigidbody rb = heldRb;
+
+        obj.transform.SetParent(null);
+
+        if (rb != null)
+        {
+            rb.isKinematic = false;
+            rb.AddForce(cam.transform.forward * throwForce, ForceMode.Impulse);
+        }
+
         heldObject = null;
         heldRb = null;
     }
