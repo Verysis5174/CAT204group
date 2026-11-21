@@ -116,19 +116,32 @@ public class PlayerController : MonoBehaviour
 
     void HandleHoldState()
     {
-        ShelfSlot slot = FindSlotUnderAim();
-
-        if (slot != null)
-            rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放到货架 | 按 Q 投掷";
-        else
-            rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放下 | 按 Q 投掷";
+        rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放置 | 按 Q 投掷";
 
         if (Input.GetKeyDown(KeyCode.E))
         {
-            if (slot != null)
-                PlaceOnSlot(slot);
-            else
-                Drop();
+            GameObject obj = heldObject;
+
+            // 1. 解除父子关系
+            obj.transform.SetParent(null, true);
+
+            if (heldRb != null)
+            {
+                // 2. 开启物理，不要完全松手，给一个向前的微小推力，把它“递”出去！
+                heldRb.isKinematic = false;
+
+                // 清空跟随相机的惯性速度
+                heldRb.velocity = Vector3.zero;
+                heldRb.angularVelocity = Vector3.zero;
+
+                // 👇 核心：用 AddForce 给一个向前的推力（像轻轻推一下）
+                // 力量大小可以根据你的包裹重量和距离调整，默认 2f 差不多
+                heldRb.AddForce(cam.transform.forward * 2f, ForceMode.Impulse);
+            }
+
+            heldObject = null;
+            heldRb = null;
+            Debug.Log("包裹已递出！");
         }
         else if (Input.GetKeyDown(KeyCode.Q))
         {
@@ -166,13 +179,26 @@ public class PlayerController : MonoBehaviour
     ShelfSlot FindSlotUnderAim()
     {
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             ShelfSlot slot = hit.collider.GetComponentInParent<ShelfSlot>();
+
+            // 👇 打印射线究竟抓到了什么
+            if (slot != null)
+            {
+                Debug.Log($"【射线侦测】打中物体: {hit.collider.gameObject.name} | 抓到脚本在: {slot.gameObject.name} | 它的 ID 填的是: '{slot.slotID}'");
+            }
+            else
+            {
+                Debug.Log($"【射线侦测】打中物体: {hit.collider.gameObject.name} | 往上找不到 ShelfSlot 脚本！");
+            }
+
             if (slot != null && !slot.isOccupied)
                 return slot;
         }
 
+        // 如果射线没中，再用球形射线（SphereCast）找附近的
         RaycastHit[] hits = Physics.SphereCastAll(ray, aimRadius, interactDistance);
         ShelfSlot nearest = null;
         float nearestDist = float.MaxValue;
@@ -195,20 +221,38 @@ public class PlayerController : MonoBehaviour
     void PlaceOnSlot(ShelfSlot slot)
     {
         GameObject obj = heldObject;
+        Package pkg = obj.GetComponent<Package>();
 
-        if (heldRb != null)
-            heldRb.isKinematic = true;
+        if (pkg == null) return;
 
-        // 使用 true：完美保持包裹的世界大小，彻底告别缩放问题
-        obj.transform.SetParent(slot.transform, true);
-        obj.transform.position = slot.transform.position;
-        obj.transform.rotation = slot.transform.rotation;
+        // 👇 加上这句！看看真实的 ID 到底是什么
+        Debug.Log($"【查ID】手里包裹要去: '{pkg.targetSlotID}' | 射线打到的货架是: '{slot.slotID}'");
 
-        slot.isOccupied = true;
-        heldObject = null;
-        heldRb = null;
+        if (pkg.targetSlotID == slot.slotID)
+        {
+            // 1. 解除和相机的父子关系，让它回归世界
+            obj.transform.SetParent(null, true);
 
-        Debug.Log("吸附到：" + slot.name);
+            if (heldRb != null)
+            {
+                // 2. 开启物理重力，让包裹自由落下
+                heldRb.isKinematic = false;
+
+                // 3. 清空之前的跟随速度，防止它带有玩家走动的惯性飞出去
+                heldRb.velocity = Vector3.zero;
+                heldRb.angularVelocity = Vector3.zero;
+            }
+
+            heldObject = null;
+            heldRb = null;
+
+            Debug.Log("包裹已投下，等待触发区接住...");
+        }
+        else
+        {
+            Drop();
+            Debug.LogWarning("❌ 放错货架了！");
+        }
     }
 
     void Pickup(GameObject obj)
