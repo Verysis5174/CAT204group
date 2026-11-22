@@ -22,6 +22,14 @@ public class PlayerController : MonoBehaviour
     [Header("投掷")]
     public float throwForce = 8f;
 
+    // 👇 新增：下蹲参数区
+    [Header("下蹲")]
+    public float crouchSpeed = 2.5f;       // 下蹲时的移动速度
+    public float standHeight = 2f;         // 站立时胶囊体高度
+    public float crouchHeight = 1f;        // 下蹲时胶囊体高度
+    public float crouchCamY = 0.8f;        // 下蹲时相机的本地 Y 坐标
+    private float standCamY;               // 记录站立时的相机 Y 坐标
+
     private CharacterController controller;
     private Camera cam;
     private Transform holdPoint;
@@ -48,6 +56,10 @@ public class PlayerController : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        // 👇 新增：记录初始站立时的相机高度
+        if (cameraHolder != null)
+            standCamY = cameraHolder.localPosition.y;
     }
 
     void Update()
@@ -70,8 +82,27 @@ public class PlayerController : MonoBehaviour
             cameraHolder.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
     }
 
+    // 👇 替换：整个 Move 方法换成了包含下蹲逻辑的版本
     void Move()
     {
+        // 1. 下蹲检测（按住左 Ctrl 下蹲）
+        bool isCrouching = Input.GetKey(KeyCode.LeftControl);
+
+        // 平滑修改 CharacterController 的高度
+        float targetHeight = isCrouching ? crouchHeight : standHeight;
+        controller.height = Mathf.Lerp(controller.height, targetHeight, Time.deltaTime * 10f);
+        controller.center = new Vector3(0, controller.height / 2f, 0); // 保证胶囊体底部贴地
+
+        // 平滑修改相机高度
+        if (cameraHolder != null)
+        {
+            float targetCamY = isCrouching ? crouchCamY : standCamY;
+            Vector3 camLocalPos = cameraHolder.localPosition;
+            camLocalPos.y = Mathf.Lerp(camLocalPos.y, targetCamY, Time.deltaTime * 10f);
+            cameraHolder.localPosition = camLocalPos;
+        }
+
+        // 2. 移动逻辑
         bool grounded = controller.isGrounded;
         if (grounded && verticalVelocity.y < 0f) verticalVelocity.y = -2f;
 
@@ -80,10 +111,11 @@ public class PlayerController : MonoBehaviour
         Vector3 move = transform.right * h + transform.forward * v;
         if (move.magnitude > 1f) move.Normalize();
 
-        float speed = Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed;
-        controller.Move(move * speed * Time.deltaTime);
+        // 下蹲时速度变慢
+        float currentSpeed = isCrouching ? crouchSpeed : (Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed);
+        controller.Move(move * currentSpeed * Time.deltaTime);
 
-        if (Input.GetButtonDown("Jump") && grounded)
+        if (Input.GetButtonDown("Jump") && grounded && !isCrouching) // 下蹲时不能跳
             verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
         verticalVelocity.y += gravity * Time.deltaTime;
@@ -121,22 +153,22 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E))
         {
             GameObject obj = heldObject;
+            Package pkg = obj.GetComponent<Package>();
 
-            // 1. 解除父子关系
+            // 解除父子关系
             obj.transform.SetParent(null, true);
+            if (pkg != null) pkg.isPlaced = false;
+
+            obj.transform.position -= cam.transform.forward * 0.05f;
 
             if (heldRb != null)
             {
-                // 2. 开启物理，不要完全松手，给一个向前的微小推力，把它“递”出去！
-                heldRb.isKinematic = false;
-
-                // 清空跟随相机的惯性速度
+                heldRb.isKinematic = false; // 开启物理掉落
                 heldRb.velocity = Vector3.zero;
                 heldRb.angularVelocity = Vector3.zero;
 
-                // 👇 核心：用 AddForce 给一个向前的推力（像轻轻推一下）
-                // 力量大小可以根据你的包裹重量和距离调整，默认 2f 差不多
-                heldRb.AddForce(cam.transform.forward * 2f, ForceMode.Impulse);
+                // 轻轻推出去（不管你是朝上还是朝下，它都会顺着视线掉落）
+                heldRb.AddForce(cam.transform.forward * 1.5f, ForceMode.Impulse);
             }
 
             heldObject = null;
@@ -145,7 +177,17 @@ public class PlayerController : MonoBehaviour
         }
         else if (Input.GetKeyDown(KeyCode.Q))
         {
-            Throw();
+            // 现在的 Q 键先用最基础的扔，不搞特殊判定
+            GameObject obj = heldObject;
+            Rigidbody rb = obj.GetComponent<Rigidbody>();
+            obj.transform.SetParent(null, true);
+            if (rb != null)
+            {
+                rb.isKinematic = false;
+                rb.AddForce(cam.transform.forward * throwForce, ForceMode.Impulse);
+            }
+            heldObject = null;
+            heldRb = null;
         }
     }
 
@@ -176,94 +218,28 @@ public class PlayerController : MonoBehaviour
         return nearest;
     }
 
-    ShelfSlot FindSlotUnderAim()
-    {
-        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
-
-        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
-        {
-            ShelfSlot slot = hit.collider.GetComponentInParent<ShelfSlot>();
-
-            // 👇 打印射线究竟抓到了什么
-            if (slot != null)
-            {
-                Debug.Log($"【射线侦测】打中物体: {hit.collider.gameObject.name} | 抓到脚本在: {slot.gameObject.name} | 它的 ID 填的是: '{slot.slotID}'");
-            }
-            else
-            {
-                Debug.Log($"【射线侦测】打中物体: {hit.collider.gameObject.name} | 往上找不到 ShelfSlot 脚本！");
-            }
-
-            if (slot != null && !slot.isOccupied)
-                return slot;
-        }
-
-        // 如果射线没中，再用球形射线（SphereCast）找附近的
-        RaycastHit[] hits = Physics.SphereCastAll(ray, aimRadius, interactDistance);
-        ShelfSlot nearest = null;
-        float nearestDist = float.MaxValue;
-
-        foreach (var h in hits)
-        {
-            ShelfSlot slot = h.collider.GetComponentInParent<ShelfSlot>();
-            if (slot != null && !slot.isOccupied)
-            {
-                if (h.distance < nearestDist)
-                {
-                    nearestDist = h.distance;
-                    nearest = slot;
-                }
-            }
-        }
-        return nearest;
-    }
-
-    void PlaceOnSlot(ShelfSlot slot)
-    {
-        GameObject obj = heldObject;
-        Package pkg = obj.GetComponent<Package>();
-
-        if (pkg == null) return;
-
-        // 👇 加上这句！看看真实的 ID 到底是什么
-        Debug.Log($"【查ID】手里包裹要去: '{pkg.targetSlotID}' | 射线打到的货架是: '{slot.slotID}'");
-
-        if (pkg.targetSlotID == slot.slotID)
-        {
-            // 1. 解除和相机的父子关系，让它回归世界
-            obj.transform.SetParent(null, true);
-
-            if (heldRb != null)
-            {
-                // 2. 开启物理重力，让包裹自由落下
-                heldRb.isKinematic = false;
-
-                // 3. 清空之前的跟随速度，防止它带有玩家走动的惯性飞出去
-                heldRb.velocity = Vector3.zero;
-                heldRb.angularVelocity = Vector3.zero;
-            }
-
-            heldObject = null;
-            heldRb = null;
-
-            Debug.Log("包裹已投下，等待触发区接住...");
-        }
-        else
-        {
-            Drop();
-            Debug.LogWarning("❌ 放错货架了！");
-        }
-    }
-
     void Pickup(GameObject obj)
     {
         heldObject = obj;
         heldRb = obj.GetComponent<Rigidbody>();
 
-        if (heldRb != null)
-            heldRb.isKinematic = true;
+        // 拿起包裹时，告诉货架：这层空了
+        ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
+        foreach (var slot in allSlots)
+        {
+            if (slot.currentPackage == obj)
+            {
+                slot.isOccupied = false;
+                slot.currentPackage = null;
+                break;
+            }
+        }
 
-        // 使用 true：拿在手里完美保持世界大小
+        Package pkg = obj.GetComponent<Package>();
+        if (pkg != null) pkg.OnPickedUp();
+
+        if (heldRb != null) heldRb.isKinematic = true;
+
         obj.transform.SetParent(holdPoint, true);
         obj.transform.localPosition = Vector3.zero;
         obj.transform.localRotation = Quaternion.identity;

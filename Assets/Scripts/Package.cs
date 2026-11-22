@@ -4,14 +4,31 @@ using System.Collections;
 public class Package : MonoBehaviour
 {
     public string targetSlotID;
+    public bool isPlaced = false;
+
+    // 👇 新增：控制往中心吸附的比例（0 = 原地停住，1 = 完全居中）
+    public float snapCenterRatio = 0f;
+
     private Rigidbody rb;
-    private bool isPlaced = false;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
     }
 
+    // 拿在手里时调用
+    public void OnPickedUp()
+    {
+        isPlaced = false;
+        if (rb != null)
+        {
+            rb.isKinematic = true;
+            rb.velocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+    }
+
+    // 掉进货架时调用，瞬间冻结并平滑吸附
     public void FreezeOnShelf(Vector3 slotCenterPos)
     {
         if (isPlaced) return;
@@ -21,10 +38,9 @@ public class Package : MonoBehaviour
         {
             rb.velocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
-            rb.isKinematic = true; // 关闭物理
+            rb.isKinematic = true;
         }
 
-        // 开始平滑扶正并轻轻拉向格子中心
         StartCoroutine(SnapToShelfRoutine(slotCenterPos));
     }
 
@@ -33,19 +49,18 @@ public class Package : MonoBehaviour
         Vector3 startPos = transform.position;
         Quaternion startRot = transform.rotation;
 
-        // 目标位置：只往格子中心靠拢 30% 的距离，保留玩家扔包裹时的随机性
-        Vector3 targetPos = Vector3.Lerp(startPos, slotCenterPos, 0.3f);
+        // 👇 使用 snapCenterRatio 来控制目标位置
+        Vector3 targetPos = Vector3.Lerp(startPos, slotCenterPos, snapCenterRatio);
 
-        // 目标旋转：强制 X 和 Z 归零（平放），只保留 Y 轴原本的朝向
+        // 强制摆正（平放），只保留玩家丢下的朝向
         Quaternion targetRot = Quaternion.Euler(0, transform.eulerAngles.y, 0);
 
         float t = 0;
-        float duration = 0.15f; // 0.15秒的平滑过渡，肉眼看不出突兀
+        float duration = 0.15f;
 
         while (t < 1f)
         {
             t += Time.deltaTime / duration;
-            // 用 SmoothStep 让过渡更丝滑
             float smoothT = Mathf.SmoothStep(0f, 1f, t);
 
             transform.position = Vector3.Lerp(startPos, targetPos, smoothT);
@@ -54,7 +69,6 @@ public class Package : MonoBehaviour
             yield return null;
         }
 
-        // 确保最后绝对精准
         transform.position = targetPos;
         transform.rotation = targetRot;
     }
