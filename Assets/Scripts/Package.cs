@@ -1,13 +1,16 @@
 ﻿using UnityEngine;
 using System.Collections;
 
+public enum PackageState { InWarehouse, HeldByPlayer, OnShelf, HeldByCustomer, Delivered }
+
 public class Package : MonoBehaviour
 {
+    public MonoBehaviour holder;
+    public Transform holdPoint;
     public string targetSlotID;
     public bool isPlaced = false;
-
-    // 👇 新增：控制往中心吸附的比例（0 = 原地停住，1 = 完全居中）
     public float snapCenterRatio = 0f;
+    public PackageState currentState = PackageState.InWarehouse;
 
     private Rigidbody rb;
 
@@ -16,26 +19,29 @@ public class Package : MonoBehaviour
         rb = GetComponent<Rigidbody>();
     }
 
-    // 拿在手里时调用
     public void OnPickedUp()
     {
         isPlaced = false;
+        currentState = PackageState.HeldByPlayer;
+
         if (rb != null)
         {
-            rb.isKinematic = true;
+            rb.isKinematic = false; // 👈 开启物理，允许修改速度
             rb.velocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true; // 👈 瞬间再锁死
         }
     }
 
-    // 掉进货架时调用，瞬间冻结并平滑吸附
     public void FreezeOnShelf(Vector3 slotCenterPos)
     {
         if (isPlaced) return;
         isPlaced = true;
+        currentState = PackageState.OnShelf;
 
         if (rb != null)
         {
+            rb.isKinematic = false;
             rb.velocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.isKinematic = true;
@@ -48,11 +54,7 @@ public class Package : MonoBehaviour
     {
         Vector3 startPos = transform.position;
         Quaternion startRot = transform.rotation;
-
-        // 👇 使用 snapCenterRatio 来控制目标位置
         Vector3 targetPos = Vector3.Lerp(startPos, slotCenterPos, snapCenterRatio);
-
-        // 强制摆正（平放），只保留玩家丢下的朝向
         Quaternion targetRot = Quaternion.Euler(0, transform.eulerAngles.y, 0);
 
         float t = 0;
@@ -62,14 +64,22 @@ public class Package : MonoBehaviour
         {
             t += Time.deltaTime / duration;
             float smoothT = Mathf.SmoothStep(0f, 1f, t);
-
             transform.position = Vector3.Lerp(startPos, targetPos, smoothT);
             transform.rotation = Quaternion.Slerp(startRot, targetRot, smoothT);
-
             yield return null;
         }
 
         transform.position = targetPos;
         transform.rotation = targetRot;
+    }
+
+    public void HandOverTo(MonoBehaviour newHolder, Transform newHoldPoint)
+    {
+        holder = newHolder;
+        holdPoint = newHoldPoint;
+        if (newHoldPoint == null) return;
+        transform.SetParent(newHoldPoint, false);
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
     }
 }

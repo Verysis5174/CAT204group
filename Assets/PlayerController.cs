@@ -3,6 +3,9 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
+    public Transform playerHoldPoint;
+    public Package heldPackage;
+
     [Header("移动")]
     public float walkSpeed = 5f;
     public float runSpeed = 8f;
@@ -22,13 +25,18 @@ public class PlayerController : MonoBehaviour
     [Header("投掷")]
     public float throwForce = 8f;
 
-    // 👇 新增：下蹲参数区
     [Header("下蹲")]
-    public float crouchSpeed = 2.5f;       // 下蹲时的移动速度
-    public float standHeight = 2f;         // 站立时胶囊体高度
-    public float crouchHeight = 1f;        // 下蹲时胶囊体高度
-    public float crouchCamY = 0.8f;        // 下蹲时相机的本地 Y 坐标
-    private float standCamY;               // 记录站立时的相机 Y 坐标
+    public float crouchSpeed = 2.5f;
+    public float standHeight = 2f;
+    public float crouchHeight = 1f;
+    public float crouchCamY = 0.8f;
+    private float standCamY;
+
+    [Header("攻击/推搡")]
+    public float attackRange = 2.5f;
+    public float attackRadius = 1.5f;
+    public float attackCooldown = 0.5f;
+    private float nextAttackTime = 0f;
 
     private CharacterController controller;
     private Camera cam;
@@ -39,6 +47,11 @@ public class PlayerController : MonoBehaviour
     private GameObject heldObject;
     private Rigidbody heldRb;
     private string rayDebug = "";
+
+    private float pickupCooldown = 0f;
+
+    // 举起的顾客
+    private CustomerAI carriedCustomer;
 
     void Start()
     {
@@ -53,22 +66,30 @@ public class PlayerController : MonoBehaviour
         hp.transform.SetParent(cam.transform);
         hp.transform.localPosition = new Vector3(0, 0, 1.2f);
         holdPoint = hp.transform;
+        playerHoldPoint = holdPoint;
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
-        // 👇 新增：记录初始站立时的相机高度
         if (cameraHolder != null)
             standCamY = cameraHolder.localPosition.y;
     }
 
     void Update()
     {
-        Look();
+        if (pickupCooldown > 0) pickupCooldown -= Time.deltaTime;
+
+        Look(); // 【修复】补上了丢失的 Look 方法
         Move();
         HandleInteraction();
+
+        if (Input.GetMouseButtonDown(0) && Time.time >= nextAttackTime && carriedCustomer == null)
+        {
+            Attack();
+        }
     }
 
+    // 【修复】补上了视角控制
     void Look()
     {
         if (holdToLook && !Input.GetMouseButton(0)) return;
@@ -82,18 +103,14 @@ public class PlayerController : MonoBehaviour
             cameraHolder.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
     }
 
-    // 👇 替换：整个 Move 方法换成了包含下蹲逻辑的版本
     void Move()
     {
-        // 1. 下蹲检测（按住左 Ctrl 下蹲）
         bool isCrouching = Input.GetKey(KeyCode.LeftControl);
 
-        // 平滑修改 CharacterController 的高度
         float targetHeight = isCrouching ? crouchHeight : standHeight;
         controller.height = Mathf.Lerp(controller.height, targetHeight, Time.deltaTime * 10f);
-        controller.center = new Vector3(0, controller.height / 2f, 0); // 保证胶囊体底部贴地
+        controller.center = new Vector3(0, controller.height / 2f, 0);
 
-        // 平滑修改相机高度
         if (cameraHolder != null)
         {
             float targetCamY = isCrouching ? crouchCamY : standCamY;
@@ -102,7 +119,6 @@ public class PlayerController : MonoBehaviour
             cameraHolder.localPosition = camLocalPos;
         }
 
-        // 2. 移动逻辑
         bool grounded = controller.isGrounded;
         if (grounded && verticalVelocity.y < 0f) verticalVelocity.y = -2f;
 
@@ -111,11 +127,14 @@ public class PlayerController : MonoBehaviour
         Vector3 move = transform.right * h + transform.forward * v;
         if (move.magnitude > 1f) move.Normalize();
 
-        // 下蹲时速度变慢
         float currentSpeed = isCrouching ? crouchSpeed : (Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed);
+
+        // 如果举着顾客，速度减半
+        if (carriedCustomer != null) currentSpeed *= 0.2f;
+
         controller.Move(move * currentSpeed * Time.deltaTime);
 
-        if (Input.GetButtonDown("Jump") && grounded && !isCrouching) // 下蹲时不能跳
+        if (Input.GetButtonDown("Jump") && grounded && !isCrouching && carriedCustomer == null)
             verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
         verticalVelocity.y += gravity * Time.deltaTime;
@@ -125,6 +144,24 @@ public class PlayerController : MonoBehaviour
     void HandleInteraction()
     {
         if (cam == null) return;
+
+        // 如果举着顾客，按E放下，按Q扔出
+        if (carriedCustomer != null)
+        {
+            rayDebug = "举着顾客！← 按 E 放下 | 按 Q 扔出";
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                carriedCustomer.StopBeingCarried();
+                carriedCustomer = null;
+            }
+            else if (Input.GetKeyDown(KeyCode.Q))
+            {
+                carriedCustomer.BeThrown(cam.transform.forward * 4.5f + Vector3.up * 1f); // 抛物线扔出
+                carriedCustomer = null;
+            }
+            return; // 举着人的时候，不执行捡快递逻辑
+        }
+
         if (heldObject == null)
             HandlePickup();
         else
@@ -142,52 +179,92 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            rayDebug = "准星附近没有包裹";
+            // 没包裹，看看面前有没有人
+            // 【修复】这里改为 RaycastHit[]
+            RaycastHit[] hits = Physics.SphereCastAll(cam.transform.position, 1f, cam.transform.forward, 2.5f);
+            foreach (var hit in hits)
+            {
+                // 【修复】改用 hit.transform 获取组件，避免过时警告
+                CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
+                if (ai != null && ai.currentState != CustomerAI.AIState.Carried && ai.currentState != CustomerAI.AIState.Thrown)
+                {
+                    rayDebug = "瞄准顾客：" + ai.name + " ← 按 E 举起";
+                    if (Input.GetKeyDown(KeyCode.E))
+                    {
+                        carriedCustomer = ai;
+                        ai.StartBeingCarried(playerHoldPoint);
+                        break;
+                    }
+                    return;
+                }
+            }
+            rayDebug = "准星附近空无一物";
         }
     }
 
     void HandleHoldState()
     {
-        rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放置 | 按 Q 投掷";
+        rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放置/递交 | 按 Q 投掷";
 
         if (Input.GetKeyDown(KeyCode.E))
         {
+            Collider[] hits = Physics.OverlapSphere(transform.position, 3f);
+            foreach (var hit in hits)
+            {
+                // 【修复】用 hit.transform
+                CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
+                if (ai != null && ai.TryReceiveFromPlayer(this))
+                {
+                    return;
+                }
+            }
+
             GameObject obj = heldObject;
             Package pkg = obj.GetComponent<Package>();
 
-            // 解除父子关系
             obj.transform.SetParent(null, true);
-            if (pkg != null) pkg.isPlaced = false;
+            if (pkg != null)
+            {
+                pkg.isPlaced = false;
+                pkg.holder = null;
+            }
 
             obj.transform.position -= cam.transform.forward * 0.05f;
 
             if (heldRb != null)
             {
-                heldRb.isKinematic = false; // 开启物理掉落
+                heldRb.isKinematic = false;
                 heldRb.velocity = Vector3.zero;
                 heldRb.angularVelocity = Vector3.zero;
-
-                // 轻轻推出去（不管你是朝上还是朝下，它都会顺着视线掉落）
                 heldRb.AddForce(cam.transform.forward * 1.5f, ForceMode.Impulse);
             }
 
             heldObject = null;
             heldRb = null;
-            Debug.Log("包裹已递出！");
+            Debug.Log("包裹已放置（地面/货架）。");
         }
         else if (Input.GetKeyDown(KeyCode.Q))
         {
-            // 现在的 Q 键先用最基础的扔，不搞特殊判定
-            GameObject obj = heldObject;
-            Rigidbody rb = obj.GetComponent<Rigidbody>();
-            obj.transform.SetParent(null, true);
-            if (rb != null)
+            Throw();
+        }
+    }
+
+    void Attack()
+    {
+        nextAttackTime = Time.time + attackCooldown;
+        Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+        if (Physics.SphereCast(ray, 0.5f, out RaycastHit hit, attackRange))
+        {
+            // 【修复】用 hit.transform
+            CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
+            if (ai != null)
             {
-                rb.isKinematic = false;
-                rb.AddForce(cam.transform.forward * throwForce, ForceMode.Impulse);
+                Vector3 pushDir = ai.transform.position - transform.position;
+                pushDir.y = 0;
+                pushDir.Normalize();
+                ai.OnHit(pushDir, 0.6f);
+                rayDebug = "推搡了顾客！";
             }
-            heldObject = null;
-            heldRb = null;
         }
     }
 
@@ -223,7 +300,6 @@ public class PlayerController : MonoBehaviour
         heldObject = obj;
         heldRb = obj.GetComponent<Rigidbody>();
 
-        // 拿起包裹时，告诉货架：这层空了
         ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
         foreach (var slot in allSlots)
         {
@@ -243,22 +319,42 @@ public class PlayerController : MonoBehaviour
         obj.transform.SetParent(holdPoint, true);
         obj.transform.localPosition = Vector3.zero;
         obj.transform.localRotation = Quaternion.identity;
+
+        if (pkg != null) pkg.HandOverTo(this, holdPoint);
+
+        pickupCooldown = 0.5f;
     }
 
-    void Drop()
+    public Package GetHeldPackage()
     {
-        heldObject.transform.SetParent(null);
-        if (heldRb != null) heldRb.isKinematic = false;
+        if (heldObject == null) return null;
+        return heldObject.GetComponent<Package>();
+    }
+
+    public Package GivePackageToCustomer()
+    {
+        if (heldObject == null) return null;
+        Package pkg = heldObject.GetComponent<Package>();
+        heldObject.transform.SetParent(null, true);
+        if (pkg != null) pkg.holder = null;
         heldObject = null;
         heldRb = null;
+        return pkg;
+    }
+
+    public bool CanGiveToCustomer()
+    {
+        return pickupCooldown <= 0f;
     }
 
     void Throw()
     {
         GameObject obj = heldObject;
         Rigidbody rb = heldRb;
-
         obj.transform.SetParent(null);
+
+        Package pkg = obj.GetComponent<Package>();
+        if (pkg != null) pkg.holder = null;
 
         if (rb != null)
         {
@@ -274,5 +370,23 @@ public class PlayerController : MonoBehaviour
     {
         GUI.color = Color.yellow;
         GUI.Label(new Rect(20, 20, 900, 40), rayDebug);
+    }
+
+    public bool HasPackage()
+    {
+        return heldObject != null;
+    }
+
+    public void PickUpPackage(Package pkg)
+    {
+        if (pkg == null) return;
+        if (HasPackage()) return;
+        heldPackage = pkg;
+        pkg.HandOverTo(this, playerHoldPoint);
+    }
+
+    public void ClearHand()
+    {
+        heldPackage = null;
     }
 }
