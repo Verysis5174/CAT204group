@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class CustomerSpawner : MonoBehaviour
 {
@@ -6,7 +7,7 @@ public class CustomerSpawner : MonoBehaviour
     public Transform[] checkoutZones;
     public Transform player;
 
-    [Header("生成与进门")]
+    [Header("顾客生成区域")]
     public BoxCollider spawnArea;
     public Transform entrancePoint;
 
@@ -19,7 +20,74 @@ public class CustomerSpawner : MonoBehaviour
 
     void Start()
     {
+        if (spawnArea != null && spawnArea.GetComponent<CustomerSpawnArea>() == null)
+            spawnArea.gameObject.AddComponent<CustomerSpawnArea>();
+
+        GenerateRandomPickupCodes();
+
         nextSpawnTime = Time.time + firstSpawnDelay;
+    }
+
+    private void GenerateRandomPickupCodes()
+    {
+        ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
+        Package[] allPackages = FindObjectsOfType<Package>();
+
+        HashSet<string> slotIDs = new HashSet<string>();
+
+        foreach (ShelfSlot slot in allSlots)
+        {
+            if (slot != null && !string.IsNullOrWhiteSpace(slot.slotID))
+                slotIDs.Add(slot.slotID);
+        }
+
+        if (slotIDs.Count == 0)
+        {
+            Debug.LogError("没有找到带有有效 slotID 的 ShelfSlot，无法生成包裹取件码。");
+            return;
+        }
+
+        // 每个货架层最多准备 4 个编号位置。
+        // 例如：04-02-L-01 到 04-02-L-04。
+        List<string> availableCodes = new List<string>();
+
+        foreach (string slotID in slotIDs)
+        {
+            for (int position = 1; position <= 4; position++)
+                availableCodes.Add($"{slotID}-{position:00}");
+        }
+
+        if (allPackages.Length > availableCodes.Count)
+        {
+            Debug.LogError(
+                $"包裹数量为 {allPackages.Length}，超过可用的唯一取件码数量 {availableCodes.Count}。");
+            return;
+        }
+
+        // 打乱全部编号，避免包裹每次都按固定顺序分配。
+        for (int i = availableCodes.Count - 1; i > 0; i--)
+        {
+            int randomIndex = Random.Range(0, i + 1);
+            string temp = availableCodes[i];
+            availableCodes[i] = availableCodes[randomIndex];
+            availableCodes[randomIndex] = temp;
+        }
+
+        for (int i = 0; i < allPackages.Length; i++)
+        {
+            Package package = allPackages[i];
+            if (package == null)
+                continue;
+
+            string pickupCode = availableCodes[i];
+            int lastDash = pickupCode.LastIndexOf('-');
+
+            package.pickupCode = pickupCode;
+            package.targetSlotID = pickupCode.Substring(0, lastDash);
+
+            Debug.Log(
+                $"包裹 {package.name}：取件码 {package.pickupCode}，目标货架层 {package.targetSlotID}");
+        }
     }
 
     void Update()
@@ -37,7 +105,6 @@ public class CustomerSpawner : MonoBehaviour
 
         for (int i = 0; i < customerCount; i++)
         {
-            // 没有包裹可认领时，结束这一批。
             if (!TrySpawnCustomer())
                 break;
         }
@@ -63,7 +130,6 @@ public class CustomerSpawner : MonoBehaviour
         if (targetSlot == null)
             return false;
 
-        // 同一批的下一位顾客会跳过这个包裹。
         targetSlot.isClaimed = true;
 
         Vector3 spawnPos = new Vector3(0, 0, 10);
@@ -77,7 +143,12 @@ public class CustomerSpawner : MonoBehaviour
 
         GameObject customerObj = Instantiate(customerPrefab, spawnPos, Quaternion.identity);
         CustomerAI ai = customerObj.AddComponent<CustomerAI>();
-        CustomerType type = (CustomerType)Random.Range(0, 3);
+
+        CustomerType type;
+        if (Random.value < 0.08f)
+            type = CustomerType.Thief;
+        else
+            type = (CustomerType)Random.Range(0, 3);
 
         Transform randomCheckout = null;
         if (checkoutZones != null && checkoutZones.Length > 0)
@@ -87,8 +158,15 @@ public class CustomerSpawner : MonoBehaviour
         }
 
         ai.Setup(
-            type, targetSlot.slotID, targetSlot.currentPackage.GetComponent<Package>(),
-            randomCheckout, player, spawnPos, entrancePoint);
+            type,
+            targetSlot.slotID,
+            targetSlot.currentPackage.GetComponent<Package>(),
+            randomCheckout,
+            player,
+            spawnPos,
+            entrancePoint);
+
+        ai.SetClaimedSlot(targetSlot);
 
         return true;
     }

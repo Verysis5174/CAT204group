@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CartGrab : MonoBehaviour
@@ -6,14 +7,23 @@ public class CartGrab : MonoBehaviour
     [SerializeField] private Transform cartHandle;
     [SerializeField] private Vector3 holdOffset = new Vector3(0f, -0.55f, 1.3f);
     [SerializeField] private float grabDistance = 3f;
+    [SerializeField] private float maxFollowSpeed = 8f;
+
+    [Header("Loose package pushing")]
+    [SerializeField] private float packagePushForce = 8f;
+    [SerializeField] private float maxPackagePushSpeed = 3f;
 
     private Camera playerCamera;
     private bool isHolding;
     public bool IsHoldingCart => isHolding;
+
     private bool cartSetupValid;
     private Vector3 handleOffset;
     private Quaternion uprightRotationOffset;
     private float uprightCartHeight;
+
+    private readonly HashSet<Package> pushedPackagesThisStep =
+        new HashSet<Package>();
 
     private void Awake()
     {
@@ -22,14 +32,18 @@ public class CartGrab : MonoBehaviour
         if (cart == null || cartHandle == null)
             return;
 
-        // 开始游戏时，车应当正着停在地上。
-        Vector3 cartForward = Vector3.ProjectOnPlane(cartHandle.forward, Vector3.up);
+        Vector3 cartForward =
+            Vector3.ProjectOnPlane(cartHandle.forward, Vector3.up);
+
         if (cartForward.sqrMagnitude < 0.001f)
             return;
 
-        Quaternion cartHeading = Quaternion.LookRotation(cartForward, Vector3.up);
+        Quaternion cartHeading =
+            Quaternion.LookRotation(cartForward, Vector3.up);
+
         uprightRotationOffset = Quaternion.Inverse(cartHeading) * cart.rotation;
-        handleOffset = Quaternion.Inverse(cart.rotation) * (cartHandle.position - cart.position);
+        handleOffset = Quaternion.Inverse(cart.rotation) *
+                       (cartHandle.position - cart.position);
         uprightCartHeight = cart.position.y;
         cartSetupValid = true;
     }
@@ -45,12 +59,19 @@ public class CartGrab : MonoBehaviour
             return;
         }
 
-        if (!cartSetupValid || cart == null || playerCamera == null || cart.isKinematic)
+        if (!cartSetupValid || cart == null || playerCamera == null ||
+            cart.isKinematic)
             return;
 
         Transform view = playerCamera.transform;
-        if (!Physics.Raycast(view.position, view.forward, out RaycastHit hit,
-                grabDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+
+        if (!Physics.Raycast(
+                view.position,
+                view.forward,
+                out RaycastHit hit,
+                grabDistance,
+                Physics.DefaultRaycastLayers,
+                QueryTriggerInteraction.Ignore)
             || hit.rigidbody != cart)
             return;
 
@@ -65,17 +86,33 @@ public class CartGrab : MonoBehaviour
         if (!isHolding || cart == null)
             return;
 
-        Quaternion heading = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+        Quaternion heading =
+            Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
+
         Quaternion targetRotation = heading * uprightRotationOffset;
 
-        Vector3 targetHandlePosition = playerCamera.transform.position + heading * holdOffset;
-        Vector3 targetPosition = targetHandlePosition - targetRotation * handleOffset;
+        Vector3 targetHandlePosition =
+            playerCamera.transform.position + heading * holdOffset;
+
+        Vector3 targetPosition =
+            targetHandlePosition - targetRotation * handleOffset;
+
         targetPosition.y = uprightCartHeight;
 
         Vector3 movement = targetPosition - cart.position;
+        float maxStepDistance = maxFollowSpeed * Time.fixedDeltaTime;
+
+        if (movement.magnitude > maxStepDistance)
+        {
+            movement = movement.normalized * maxStepDistance;
+            targetPosition = cart.position + movement;
+        }
+
         float travelDistance = movement.magnitude;
         const float clearance = 0.03f;
         bool blocked = false;
+
+        pushedPackagesThisStep.Clear();
 
         if (travelDistance > 0.001f)
         {
@@ -83,18 +120,30 @@ public class CartGrab : MonoBehaviour
             float allowedDistance = travelDistance;
 
             RaycastHit[] hits = cart.SweepTestAll(
-                direction, travelDistance + clearance, QueryTriggerInteraction.Ignore);
+                direction,
+                travelDistance + clearance,
+                QueryTriggerInteraction.Ignore);
 
             foreach (RaycastHit hit in hits)
             {
-                // 忽略玩家、车里的快递和脚下的地面。
-                if (hit.collider.transform.IsChildOf(transform)
-                    || hit.collider.GetComponentInParent<Package>() != null
-                    || Vector3.Dot(hit.normal, direction) >= -0.05f)
+                if (hit.collider.transform.IsChildOf(transform))
+                    continue;
+
+                Package package =
+                    hit.collider.GetComponentInParent<Package>();
+
+                if (package != null)
+                {
+                    PushLoosePackage(package, direction, hit.normal);
+                    continue;
+                }
+
+                if (Vector3.Dot(hit.normal, direction) >= -0.05f)
                     continue;
 
                 allowedDistance = Mathf.Min(
-                    allowedDistance, Mathf.Max(0f, hit.distance - clearance));
+                    allowedDistance,
+                    Mathf.Max(0f, hit.distance - clearance));
             }
 
             blocked = allowedDistance < travelDistance;
@@ -105,6 +154,58 @@ public class CartGrab : MonoBehaviour
             cart.MoveRotation(targetRotation);
 
         cart.MovePosition(targetPosition);
+    }
+
+    private void PushLoosePackage(
+        Package package,
+        Vector3 moveDirection,
+        Vector3 hitNormal)
+    {
+        if (package == null || package.holder != null)
+            return;
+
+        // 已收纳进车篮的包裹跟车走，不参与推开逻辑。
+        if (package.transform.IsChildOf(cart.transform))
+            return;
+
+        bool isLoosePackage =
+            package.currentState == PackageState.InWarehouse ||
+            package.currentState == PackageState.HeldByPlayer;
+
+        if (!isLoosePackage)
+            return;
+
+        Rigidbody packageBody = package.GetComponent<Rigidbody>();
+
+        if (packageBody == null || packageBody.isKinematic)
+            return;
+
+        if (!pushedPackagesThisStep.Add(package))
+            return;
+
+        Vector3 pushDirection =
+            Vector3.ProjectOnPlane(-hitNormal, Vector3.up);
+
+        if (pushDirection.sqrMagnitude < 0.001f)
+        {
+            pushDirection =
+                Vector3.ProjectOnPlane(moveDirection, Vector3.up);
+        }
+
+        if (pushDirection.sqrMagnitude < 0.001f)
+            return;
+
+        pushDirection.Normalize();
+
+        float speedAwayFromCart =
+            Vector3.Dot(packageBody.velocity, pushDirection);
+
+        if (speedAwayFromCart < maxPackagePushSpeed)
+        {
+            packageBody.AddForce(
+                pushDirection * packagePushForce,
+                ForceMode.Force);
+        }
     }
 
     private void Release()

@@ -5,6 +5,13 @@ public class PlayerController : MonoBehaviour
 {
     public Transform playerHoldPoint;
     public Package heldPackage;
+    public GameObject scannerView;
+    private bool hasScanner = false;
+
+    public bool HasScanner
+    {
+        get { return hasScanner; }
+    }
 
     [Header("移动")]
     public float walkSpeed = 5f;
@@ -46,11 +53,29 @@ public class PlayerController : MonoBehaviour
 
     private GameObject heldObject;
     private Rigidbody heldRb;
+    private ScannerPickup highlightedScannerPickup;
     private string rayDebug = "";
 
     private float pickupCooldown = 0f;
 
     private CustomerAI carriedCustomer;
+
+    public bool IsCarryingCustomer
+    {
+        get { return carriedCustomer != null; }
+    }
+
+    private int selectedSlot = 0; // 0：空手，1：扫描枪
+
+    public int SelectedSlot
+    {
+        get { return selectedSlot; }
+    }
+
+    public bool IsScannerSelected
+    {
+        get { return selectedSlot == 1; }
+    }
 
     void Start()
     {
@@ -66,6 +91,8 @@ public class PlayerController : MonoBehaviour
         hp.transform.localPosition = new Vector3(0, 0, 1.2f);
         holdPoint = hp.transform;
         playerHoldPoint = holdPoint;
+        if (scannerView != null)
+            scannerView.SetActive(IsScannerSelected);
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -78,6 +105,8 @@ public class PlayerController : MonoBehaviour
     {
         if (pickupCooldown > 0) pickupCooldown -= Time.deltaTime;
 
+        HandleInventoryInput();
+
         Look();
         Move();
         HandleInteraction();
@@ -85,6 +114,51 @@ public class PlayerController : MonoBehaviour
         if (Input.GetMouseButtonDown(0) && Time.time >= nextAttackTime && carriedCustomer == null)
         {
             Attack();
+        }
+    }
+
+    void HandleInventoryInput()
+    {
+        CartGrab cartGrab = GetComponent<CartGrab>();
+
+        // 正拿着包裹、顾客或推车时，不切换手持道具
+        if (heldObject != null ||
+            carriedCustomer != null ||
+            (cartGrab != null && cartGrab.IsHoldingCart))
+        {
+            return;
+        }
+
+        int targetSlot = selectedSlot;
+
+        if (Input.GetKey(KeyCode.Tab))
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1) ||
+                Input.GetKeyDown(KeyCode.Keypad1))
+            {
+                targetSlot = 0;
+            }
+            else if (hasScanner &&
+                     (Input.GetKeyDown(KeyCode.Alpha2) ||
+                      Input.GetKeyDown(KeyCode.Keypad2)))
+            {
+                targetSlot = 1;
+            }
+
+            float scroll = Input.GetAxis("Mouse ScrollWheel");
+
+            if (hasScanner && scroll != 0f)
+            {
+                targetSlot = selectedSlot == 0 ? 1 : 0;
+            }
+        }
+
+        if (targetSlot != selectedSlot)
+        {
+            selectedSlot = targetSlot;
+            if (scannerView != null)
+                scannerView.SetActive(IsScannerSelected);
+            Debug.Log(selectedSlot == 0 ? "当前选择：空手" : "当前选择：扫描枪");
         }
     }
 
@@ -127,7 +201,7 @@ public class PlayerController : MonoBehaviour
 
         float currentSpeed = isCrouching ? crouchSpeed : (Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed);
 
-        if (carriedCustomer != null) currentSpeed *= 0.2f;
+        if (carriedCustomer != null) currentSpeed *= 0.25f;
 
         controller.Move(move * currentSpeed * Time.deltaTime);
 
@@ -158,6 +232,12 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        if (IsScannerSelected)
+        {
+            rayDebug = "当前选择：扫描枪";
+            return;
+        }
+
         if (heldObject == null)
             HandlePickup();
         else
@@ -166,33 +246,98 @@ public class PlayerController : MonoBehaviour
 
     void HandlePickup()
     {
+        ScannerPickup aimedScannerPickup = null;
+
+        if (!hasScanner &&
+            Physics.Raycast(
+                cam.transform.position,
+                cam.transform.forward,
+                out RaycastHit scannerHit,
+                interactDistance))
+        {
+            aimedScannerPickup =
+                scannerHit.collider.GetComponentInParent<ScannerPickup>();
+        }
+
+        SetScannerPickupHighlight(aimedScannerPickup);
+
+        if (aimedScannerPickup != null)
+        {
+            rayDebug = "扫描枪 - 按 E 拾取";
+
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                hasScanner = true;
+                aimedScannerPickup.gameObject.SetActive(false);
+                rayDebug = "扫描枪已加入物品栏";
+            }
+
+            return;
+        }
+
         GameObject target = FindPackageUnderAim();
+
         if (target != null)
         {
             rayDebug = "瞄准：" + target.name + "  ← 按 E 拾取";
             if (Input.GetKeyDown(KeyCode.E))
                 Pickup(target);
+
+            return;
         }
-        else
+
+        RaycastHit[] hits = Physics.SphereCastAll(
+            cam.transform.position, 1f, cam.transform.forward, 2.5f);
+
+        foreach (var hit in hits)
         {
-            RaycastHit[] hits = Physics.SphereCastAll(cam.transform.position, 1f, cam.transform.forward, 2.5f);
-            foreach (var hit in hits)
+            CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
+
+            if (ai == null ||
+                ai.currentState == CustomerAI.AIState.Carried ||
+                ai.currentState == CustomerAI.AIState.Thrown)
             {
-                CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
-                if (ai != null && ai.currentState != CustomerAI.AIState.Carried && ai.currentState != CustomerAI.AIState.Thrown)
-                {
-                    rayDebug = "瞄准顾客：" + ai.name + " ← 按 E 举起";
-                    if (Input.GetKeyDown(KeyCode.E))
-                    {
-                        carriedCustomer = ai;
-                        ai.StartBeingCarried(playerHoldPoint);
-                        break;
-                    }
-                    return;
-                }
+                continue;
             }
-            rayDebug = "准星附近空无一物";
+
+            Package customerPackage = ai.GetPackageHeldByCustomer();
+
+            if (customerPackage != null)
+            {
+                rayDebug = "顾客手里有包裹 - 按 E 抢走";
+
+                if (Input.GetKeyDown(KeyCode.E))
+                    Pickup(customerPackage.gameObject);
+
+                return;
+            }
+
+            rayDebug = "瞄准顾客：" + ai.name + "  ← 按 E 举起";
+
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                carriedCustomer = ai;
+                ai.StartBeingCarried(playerHoldPoint);
+            }
+
+            return;
         }
+
+        rayDebug = "准星附近空无一物";
+    }
+
+    private void SetScannerPickupHighlight(ScannerPickup target)
+    {
+        if (highlightedScannerPickup == target)
+            return;
+
+        if (highlightedScannerPickup != null)
+            highlightedScannerPickup.SetHighlighted(false);
+
+        highlightedScannerPickup = target;
+
+        if (highlightedScannerPickup != null)
+            highlightedScannerPickup.SetHighlighted(true);
     }
 
     void HandleHoldState()
@@ -298,12 +443,12 @@ public class PlayerController : MonoBehaviour
             {
                 slot.isOccupied = false;
                 slot.currentPackage = null;
-                slot.isClaimed = false;      // ← 本次唯一新增行
                 break;
             }
         }
 
         Package pkg = obj.GetComponent<Package>();
+        CustomerAI robbedCustomer = pkg != null ? pkg.holder as CustomerAI : null;
         if (pkg != null) pkg.OnPickedUp();
 
         if (heldRb != null) heldRb.isKinematic = true;
@@ -313,6 +458,9 @@ public class PlayerController : MonoBehaviour
         obj.transform.localRotation = Quaternion.identity;
 
         if (pkg != null) pkg.HandOverTo(this, holdPoint);
+
+        // Notify the previous owner after the package has transferred to the player.
+        if (robbedCustomer != null) robbedCustomer.OnPackageStolen(pkg);
 
         pickupCooldown = 0.5f;
     }

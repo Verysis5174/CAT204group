@@ -1,5 +1,6 @@
 ﻿using TMPro;
 using UnityEngine;
+using UnityEngine.AI;
 using System.Collections;
 
 public class CustomerAI : MonoBehaviour
@@ -7,11 +8,17 @@ public class CustomerAI : MonoBehaviour
     [Header("状态")]
     public CustomerType customerType;
     public string wantedSlotID;
+    public string wantedPickupCode;
 
     private Package targetPackage;
+    private ShelfSlot claimedSlot;
     private Transform checkoutZone;
     private Transform playerTransform;
     private TextMeshPro textBubble;
+    private string textBeforeCarried;
+    private Color textColorBeforeCarried;
+    private string textBeforeThrown;
+    private Color textColorBeforeThrown;
     private TextMeshPro patienceBubble;
     private float helpWaitTime;
     private bool leftBecauseOfWait;
@@ -22,7 +29,7 @@ public class CustomerAI : MonoBehaviour
     private Vector3 homePosition;
     private Transform entrancePoint;
 
-    public enum AIState { MoveToEntrance, Wander, MoveToShelf, MoveToPlayer, WaitForPlayer, MoveToCheckout, ChasePlayer, Leave, Carried, Thrown }
+    public enum AIState { MoveToEntrance, Wander, MoveToShelf, MoveToPlayer, WaitForPlayer, MoveToCheckout, ChasePlayer, Leave, Stunned, Carried, Thrown }
     public AIState currentState;
 
     private float stareTimer = 5f;
@@ -32,11 +39,26 @@ public class CustomerAI : MonoBehaviour
 
     private Rigidbody rb;
     private Collider col;
+    private NavMeshAgent navAgent;
+    private Vector3 lastNavDestination;
+    private bool hasNavDestination;
     private float thrownTime = 0f;
     private AIState stateBeforeCarried;
 
     private float wanderTimer = 4f;
     private Vector3 wanderTargetPos;
+    private float packageStunTimer;
+    private AIState stateBeforePackageStun;
+
+    public bool IsEscapingThief
+    {
+        get
+        {
+            return customerType == CustomerType.Thief &&
+                (currentState == AIState.Leave || currentState == AIState.Thrown ||
+                 (currentState == AIState.Stunned && stateBeforePackageStun == AIState.Leave));
+        }
+    }
 
     // ===== 侧步绕行相关（新增） =====
     private Vector3 lastCheckPos;
@@ -49,6 +71,7 @@ public class CustomerAI : MonoBehaviour
         customerType = type;
         wantedSlotID = slotID;
         targetPackage = pkg;
+        wantedPickupCode = pkg != null ? pkg.pickupCode : string.Empty;
         checkoutZone = checkout;
         playerTransform = player;
         homePosition = spawnPos;
@@ -61,6 +84,31 @@ public class CustomerAI : MonoBehaviour
 
         col = GetComponent<Collider>();
         if (col == null) col = gameObject.AddComponent<CapsuleCollider>();
+        navAgent = GetComponent<NavMeshAgent>();
+
+        if (navAgent == null)
+        {
+            Debug.LogError($"{name} is missing a NavMeshAgent component. Add it to the Customer prefab root.", this);
+        }
+        else
+        {
+            navAgent.updatePosition = true;
+            navAgent.updateRotation = true;
+            hasNavDestination = false;
+
+            if (!navAgent.isOnNavMesh)
+            {
+                if (NavMesh.SamplePosition(spawnPos, out NavMeshHit spawnHit, 3f, navAgent.areaMask))
+                {
+                    if (!navAgent.Warp(spawnHit.position))
+                        Debug.LogWarning($"Could not place {name} on the NavMesh at spawn.", this);
+                }
+                else
+                {
+                    Debug.LogWarning($"No NavMesh found near {name}'s spawn position. Check the baked spawn route.", this);
+                }
+            }
+        }
 
         GameObject textObj = new GameObject("Bubble");
         textObj.transform.SetParent(transform);
@@ -87,10 +135,35 @@ public class CustomerAI : MonoBehaviour
         currentState = AIState.MoveToEntrance;
         lastCheckPos = spawnPos;   // ← 新增：初始化卡住检测基准点
 
-        if (customerType == CustomerType.SelfService) textBubble.text = $"Self Pickup\n{wantedSlotID}";
-        else if (customerType == CustomerType.NeedsHelpAtDoor) textBubble.text = $"Need Help\n{wantedSlotID}";
-        else if (customerType == CustomerType.FollowsPlayer) textBubble.text = $"Help me!\n{wantedSlotID}";
+        if (customerType == CustomerType.SelfService) textBubble.text = $"Self Pickup\n{wantedPickupCode}";
+        else if (customerType == CustomerType.NeedsHelpAtDoor) textBubble.text = $"Need Help\n{wantedPickupCode}";
+        else if (customerType == CustomerType.FollowsPlayer) textBubble.text = $"Help me!\n{wantedPickupCode}";
         else if (customerType == CustomerType.Thief) textBubble.text = "";
+    }
+
+    public void SetClaimedSlot(ShelfSlot slot)
+    {
+        claimedSlot = slot;
+        if (claimedSlot == null) return;
+
+        claimedSlot.isClaimed = true;
+        claimedSlot.claimedBy = this;
+    }
+
+    private void ReleaseClaim()
+    {
+        if (claimedSlot != null && claimedSlot.claimedBy == this)
+        {
+            claimedSlot.isClaimed = false;
+            claimedSlot.claimedBy = null;
+        }
+
+        claimedSlot = null;
+    }
+
+    private void OnDestroy()
+    {
+        ReleaseClaim();
     }
 
     void Update()
@@ -109,6 +182,11 @@ public class CustomerAI : MonoBehaviour
 
         if (currentState == AIState.Carried) return;
 
+        // Stop any previous path while this state has no movement request.
+        // MoveTowards resumes the agent for states that should move.
+        if (navAgent != null && navAgent.enabled && navAgent.isOnNavMesh)
+            navAgent.isStopped = true;
+
         switch (currentState)
         {
             case AIState.MoveToEntrance:
@@ -124,12 +202,26 @@ public class CustomerAI : MonoBehaviour
                 wanderTimer -= Time.deltaTime;
                 if (wanderTargetPos == Vector3.zero || Vector3.Distance(transform.position, wanderTargetPos) < 0.5f)
                 {
-                    Vector3 randomDir = Random.insideUnitSphere * 3f;
-                    randomDir.y = 0;
-                    wanderTargetPos = transform.position + randomDir;
+                    wanderTargetPos = customerType == CustomerType.Thief
+                        ? GetThiefPatrolPoint()
+                        : GetNearbyWanderPoint();
                 }
-                MoveTowards(wanderTargetPos, 1.5f);
-                if (wanderTimer <= 0) currentState = AIState.MoveToShelf;
+                MoveTowards(wanderTargetPos, customerType == CustomerType.Thief ? 2f : 1.5f);
+                if (wanderTimer <= 0)
+                {
+                    if (customerType == CustomerType.Thief &&
+                        (targetPackage == null || !targetPackage.gameObject.activeInHierarchy || targetPackage.holder != null))
+                    {
+                        if (!TryClaimAvailablePackage())
+                        {
+                            wanderTimer = Random.Range(3f, 5f);
+                            wanderTargetPos = Vector3.zero;
+                            break;
+                        }
+                    }
+
+                    currentState = AIState.MoveToShelf;
+                }
                 break;
 
             case AIState.MoveToShelf:
@@ -138,7 +230,10 @@ public class CustomerAI : MonoBehaviour
                     float speed = (customerType == CustomerType.Thief) ? 2f : 3f;
                     MoveTowards(targetPackage.transform.position, speed);
 
-                    if (Vector3.Distance(transform.position, targetPackage.transform.position) < 1.5f)
+                    Vector3 packagePositionOnGround = targetPackage.transform.position;
+                    packagePositionOnGround.y = transform.position.y;
+
+                    if (Vector3.Distance(transform.position, packagePositionOnGround) < 1.5f)
                     {
                         TakePackage(targetPackage);
                         if (customerType == CustomerType.Thief)
@@ -187,13 +282,15 @@ public class CustomerAI : MonoBehaviour
 
                 if (checkoutZone != null)
                 {
-                    MoveTowards(checkoutZone.position);
+                    MoveTowards(checkoutZone.position, GetSpeedWhileCarrying(3f));
                     if (Vector3.Distance(transform.position, checkoutZone.position) < 1.5f)
                     {
                         if (targetPackage != null)
                         {
                             targetPackage.currentState = PackageState.Delivered;
+                            targetPackage.holder = null;
                             targetPackage.gameObject.SetActive(false);
+                            targetPackage = null;
                         }
                         textBubble.text = "Done!";
                         currentState = AIState.Leave;
@@ -206,9 +303,38 @@ public class CustomerAI : MonoBehaviour
                 break;
 
             case AIState.Leave:
-                Vector3 leaveTarget = (customerType == CustomerType.Thief) ? entrancePoint.position : homePosition;
-                MoveTowards(leaveTarget, 3.5f);
-                if (Vector3.Distance(transform.position, leaveTarget) < 1.5f) Destroy(gameObject);
+                if (customerType == CustomerType.Thief)
+                {
+                    float fleeSpeed = GetSpeedWhileCarrying(3.5f);
+                    if (entrancePoint != null && Vector3.Distance(transform.position, entrancePoint.position) >= 1f)
+                        MoveTowards(entrancePoint.position, fleeSpeed);
+                    else
+                        MoveTowards(homePosition, fleeSpeed);
+                }
+                else
+                {
+                    MoveTowards(homePosition, 3.5f);
+                    if (Vector3.Distance(transform.position, homePosition) < 1.5f) Destroy(gameObject);
+                }
+                break;
+
+            case AIState.Stunned:
+                packageStunTimer -= Time.deltaTime;
+                if (packageStunTimer <= 0f)
+                {
+                    if (customerType == CustomerType.Thief)
+                    {
+                        textBubble.text = "";
+                        textBubble.color = Color.black;
+                        BeginThiefPatrol(true);
+                    }
+                    else
+                    {
+                        currentState = AIState.ChasePlayer;
+                        textBubble.text = "GIVE IT BACK!";
+                        textBubble.color = Color.red;
+                    }
+                }
                 break;
         }
     }
@@ -218,18 +344,7 @@ public class CustomerAI : MonoBehaviour
         leftBecauseOfWait = true;
         currentState = AIState.Leave;
         textBubble.text = string.Empty;
-
-        if (targetPackage == null)
-            return;
-
-        foreach (ShelfSlot slot in FindObjectsOfType<ShelfSlot>())
-        {
-            if (slot.currentPackage == targetPackage.gameObject)
-            {
-                slot.isClaimed = false;
-                break;
-            }
-        }
+        ReleaseClaim();
     }
 
     private void LateUpdate()
@@ -275,21 +390,162 @@ public class CustomerAI : MonoBehaviour
         if (customerType == CustomerType.SelfService) currentState = AIState.MoveToShelf;
         else if (customerType == CustomerType.NeedsHelpAtDoor) currentState = AIState.WaitForPlayer;
         else if (customerType == CustomerType.FollowsPlayer) currentState = AIState.MoveToPlayer;
-        else if (customerType == CustomerType.Thief) currentState = AIState.Wander;
+        else if (customerType == CustomerType.Thief) BeginThiefPatrol(false);
+    }
+
+    private void BeginThiefPatrol(bool chooseNewTarget)
+    {
+        if (chooseNewTarget)
+        {
+            ReleaseClaim();
+            targetPackage = null;
+            wantedSlotID = string.Empty;
+            wantedPickupCode = string.Empty;
+        }
+        wanderTimer = Random.Range(10f, 20f);
+        wanderTargetPos = Vector3.zero;
+        currentState = AIState.Wander;
+    }
+
+    private Vector3 GetNearbyWanderPoint()
+    {
+        Vector3 randomDir = Random.insideUnitSphere * 3f;
+        randomDir.y = 0f;
+        return transform.position + randomDir;
+    }
+
+    private Vector3 GetThiefPatrolPoint()
+    {
+        ShelfSlot[] slots = FindObjectsOfType<ShelfSlot>();
+        if (slots == null || slots.Length == 0)
+            return GetNearbyWanderPoint();
+
+        ShelfSlot slot = slots[Random.Range(0, slots.Length)];
+        Vector2 offset = Random.insideUnitCircle.normalized * Random.Range(1.25f, 2f);
+        return new Vector3(slot.transform.position.x + offset.x, transform.position.y,
+            slot.transform.position.z + offset.y);
+    }
+
+    private bool TryClaimAvailablePackage()
+    {
+        ShelfSlot[] slots = FindObjectsOfType<ShelfSlot>();
+        System.Collections.Generic.List<ShelfSlot> available = new System.Collections.Generic.List<ShelfSlot>();
+
+        foreach (ShelfSlot slot in slots)
+        {
+            if (slot == null || !slot.isOccupied || slot.currentPackage == null || slot.isClaimed)
+                continue;
+
+            Package package = slot.currentPackage.GetComponent<Package>();
+            if (package != null && package.gameObject.activeInHierarchy && package.holder == null)
+                available.Add(slot);
+        }
+
+        if (available.Count == 0)
+            return false;
+
+        ShelfSlot chosen = available[Random.Range(0, available.Count)];
+        ReleaseClaim();
+        targetPackage = chosen.currentPackage.GetComponent<Package>();
+        wantedSlotID = chosen.slotID;
+        wantedPickupCode = targetPackage != null ? targetPackage.pickupCode : string.Empty;
+        SetClaimedSlot(chosen);
+        return targetPackage != null;
+    }
+
+    private float GetSpeedWhileCarrying(float baseSpeed)
+    {
+        return targetPackage != null && targetPackage.holder == this
+            ? baseSpeed * 0.9f
+            : baseSpeed;
+    }
+
+    public void OnPackageStolen(Package package)
+    {
+        if (package == null ||
+            !package.gameObject.activeInHierarchy ||
+            package.currentState != PackageState.HeldByPlayer ||
+            package != targetPackage ||
+            currentState == AIState.Thrown ||
+            currentState == AIState.Carried)
+            return;
+
+        stateBeforePackageStun = currentState;
+        packageStunTimer = 0.5f;
+        currentState = AIState.Stunned;
+        textBubble.text = "Stunned!";
+        textBubble.color = new Color(1f, 0.55f, 0f);
+
+        if (customerType == CustomerType.Thief)
+        {
+            ReleaseClaim();
+            targetPackage = null;
+            wantedSlotID = string.Empty;
+            wantedPickupCode = string.Empty;
+        }
+    }
+
+    private void PauseNavAgent()
+    {
+        if (navAgent == null)
+            return;
+
+        if (navAgent.enabled)
+        {
+            if (navAgent.isOnNavMesh)
+            {
+                navAgent.isStopped = true;
+                navAgent.ResetPath();
+            }
+
+            navAgent.enabled = false;
+        }
+
+        hasNavDestination = false;
+    }
+
+    private void ResumeNavAgent()
+    {
+        if (navAgent == null)
+            return;
+
+        Vector3 sampleOrigin = transform.position;
+        if (!NavMesh.SamplePosition(sampleOrigin, out NavMeshHit hit, 3f, navAgent.areaMask))
+        {
+            navAgent.enabled = false;
+            hasNavDestination = false;
+            Debug.LogWarning($"No NavMesh found near {name} after being moved. The agent remains disabled.", this);
+            return;
+        }
+
+        navAgent.enabled = true;
+        if (!navAgent.Warp(hit.position))
+        {
+            navAgent.enabled = false;
+            hasNavDestination = false;
+            Debug.LogWarning($"Could not return {name} to the NavMesh after being moved.", this);
+            return;
+        }
+
+        navAgent.isStopped = true;
+        hasNavDestination = false;
     }
 
     public void StartBeingCarried(Transform holdPoint)
     {
         stateBeforeCarried = currentState;
+        PauseNavAgent();
         currentState = AIState.Carried;
 
         if (rb != null) rb.isKinematic = true;
         if (col != null) col.enabled = false;
 
         transform.SetParent(holdPoint);
-        transform.localPosition = new Vector3(0.6f, 1.0f, 1.0f);
+        transform.localPosition = new Vector3(0f, 0.6f, 0.45f);
         transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
 
+        textBeforeCarried = textBubble.text;
+        textColorBeforeCarried = textBubble.color;
         textBubble.text = "Put me down!";
         textBubble.color = Color.red;
     }
@@ -298,6 +554,20 @@ public class CustomerAI : MonoBehaviour
     {
         currentState = stateBeforeCarried;
         transform.SetParent(null);
+
+        // 商店地面在 Y=0，顾客胶囊体中心放在 Y=1。
+        Vector3 dropPosition = transform.position;
+        dropPosition.y = 1f;
+        transform.position = dropPosition;
+
+        if (rb != null)
+        {
+            rb.velocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+            rb.isKinematic = true;
+            rb.useGravity = false;
+        }
+
         if (col != null) col.enabled = true;
 
         transform.rotation = Quaternion.Euler(0, transform.eulerAngles.y, 0);
@@ -317,13 +587,16 @@ public class CustomerAI : MonoBehaviour
         }
         else
         {
-            textBubble.text = "Let me go!";
-            textBubble.color = Color.black;
+            textBubble.text = textBeforeCarried;
+            textBubble.color = textColorBeforeCarried;
         }
+
+        ResumeNavAgent();
     }
 
     public void BeThrown(Vector3 force)
     {
+        PauseNavAgent();
         currentState = AIState.Thrown;
         thrownTime = Time.time;
 
@@ -338,13 +611,22 @@ public class CustomerAI : MonoBehaviour
             rb.AddForce(force, ForceMode.Impulse);
             rb.AddTorque(Random.insideUnitSphere * 15f, ForceMode.Impulse);
         }
+        textBeforeThrown = textBeforeCarried;
+        textColorBeforeThrown = textColorBeforeCarried;
         textBubble.text = "WAAAAH!";
         textBubble.color = Color.white;
     }
 
     public void StopBeingThrown()
     {
-        currentState = stateBeforeCarried;
+        bool wasWaitingForHelpAtDoor =
+            customerType == CustomerType.NeedsHelpAtDoor &&
+            (stateBeforeCarried == AIState.WaitForPlayer ||
+             stateBeforeCarried == AIState.MoveToPlayer);
+
+        currentState = wasWaitingForHelpAtDoor
+            ? AIState.MoveToEntrance
+            : stateBeforeCarried;
 
         if (rb != null)
         {
@@ -368,17 +650,20 @@ public class CustomerAI : MonoBehaviour
         }
         else
         {
-            textBubble.text = "Ouch...";
-            textBubble.color = Color.black;
+            textBubble.text = textBeforeThrown;
+            textBubble.color = textColorBeforeThrown;
         }
+
+        ResumeNavAgent();
     }
 
     public void DropPackageAndDestroy()
     {
-        if (targetPackage != null)
+        if (targetPackage != null && targetPackage.holder == this)
         {
             targetPackage.transform.SetParent(null);
             targetPackage.holder = null;
+            targetPackage.currentState = PackageState.InWarehouse;
             Rigidbody pkgRb = targetPackage.GetComponent<Rigidbody>();
             if (pkgRb != null)
             {
@@ -393,6 +678,7 @@ public class CustomerAI : MonoBehaviour
     {
         if (!isKnockedBack && currentState != AIState.Carried && currentState != AIState.Thrown)
         {
+            PauseNavAgent();
             StartCoroutine(KnockbackRoutine(pushDirection, pushDistance));
         }
     }
@@ -422,6 +708,7 @@ public class CustomerAI : MonoBehaviour
         textBubble.text = originalText;
         textBubble.color = originalColor;
         isKnockedBack = false;
+        ResumeNavAgent();
     }
 
     private void HandleHelpStates()
@@ -447,15 +734,15 @@ public class CustomerAI : MonoBehaviour
             if (pc == null) return;
 
             Package heldPkg = pc.GetHeldPackage();
-            if (heldPkg != null && heldPkg.targetSlotID == wantedSlotID)
+            if (heldPkg != null && heldPkg == targetPackage)
             {
                 textBubble.text = "Press E to give!";
                 textBubble.color = Color.green;
             }
             else if (heldPkg == null && textBubble.text == "Press E to give!")
             {
-                if (customerType == CustomerType.FollowsPlayer) textBubble.text = $"Help me!\n{wantedSlotID}";
-                else textBubble.text = $"Need Help\n{wantedSlotID}";
+                if (customerType == CustomerType.FollowsPlayer) textBubble.text = $"Help me!\n{wantedPickupCode}";
+                else textBubble.text = $"Need Help\n{wantedPickupCode}";
                 textBubble.color = Color.black;
             }
         }
@@ -471,7 +758,7 @@ public class CustomerAI : MonoBehaviour
         if (pc != null)
         {
             Package heldPkg = pc.GetHeldPackage();
-            if (heldPkg != null && heldPkg.targetSlotID == wantedSlotID) playerHasMyPackage = true;
+            if (heldPkg != null && heldPkg == targetPackage) playerHasMyPackage = true;
         }
 
         if (playerHasMyPackage)
@@ -552,99 +839,46 @@ public class CustomerAI : MonoBehaviour
         }
         stareTimer = 6f;
         if (currentState == AIState.MoveToPlayer)
-            textBubble.text = $"Help me!\n{wantedSlotID}";
+            textBubble.text = $"Help me!\n{wantedPickupCode}";
         isStaring = false;
     }
 
-    // ============================================================
-    // MoveTowards：方案 A（Default 层）+ 沿墙滑 + 卡住检测 + 侧步绕行
-    // ============================================================
     void MoveTowards(Vector3 targetPos, float speed = 3f)
     {
-        Vector3 dir = (targetPos - transform.position).normalized;
-        dir.y = 0;
-        if (dir.sqrMagnitude < 0.0001f) return;
+        if (navAgent == null || !navAgent.enabled || !navAgent.isOnNavMesh)
+            return;
 
-        Vector3 origin = transform.position + Vector3.up * 0.9f;
-        float checkRadius = 0.35f;
-        int obstacleMask = LayerMask.GetMask("Default");
-        float frameMove = speed * Time.deltaTime;
+        navAgent.speed = speed;
 
-        // ========== 阶段 1：侧步绕行中 ==========
-        if (sideStepTimer > 0f)
+        Vector3 destination = targetPos;
+        destination.y = navAgent.nextPosition.y;
+
+        Vector3 flatDistance = destination - transform.position;
+        flatDistance.y = 0f;
+
+        if (flatDistance.sqrMagnitude < 0.25f)
         {
-            sideStepTimer -= Time.deltaTime;
-
-            float sideDist = 3f * Time.deltaTime + 0.05f;
-            if (!Physics.SphereCast(origin, checkRadius, sideStepDir, out _, sideDist, obstacleMask, QueryTriggerInteraction.Ignore))
-            {
-                transform.position += sideStepDir * 3f * Time.deltaTime;
-            }
-            else
-            {
-                sideStepDir = -sideStepDir;
-                sideStepTimer = Mathf.Min(sideStepTimer, 0.3f);
-            }
-
-            transform.LookAt(new Vector3(targetPos.x, transform.position.y, targetPos.z));
-            lastCheckPos = transform.position;
+            navAgent.isStopped = true;
             return;
         }
 
-        // ========== 阶段 2：常规前进 + 沿墙滑 ==========
-        Vector3 moveDir = dir;
-        float checkDist = frameMove + 0.05f;
+        navAgent.isStopped = false;
 
-        if (Physics.SphereCast(origin, checkRadius, dir, out RaycastHit hit, checkDist, obstacleMask, QueryTriggerInteraction.Ignore))
+        if (!hasNavDestination ||
+            (destination - lastNavDestination).sqrMagnitude > 0.25f)
         {
-            Vector3 slideDir = Vector3.ProjectOnPlane(dir, hit.normal).normalized;
-            slideDir.y = 0;
-
-            if (slideDir.sqrMagnitude < 0.01f ||
-                Physics.SphereCast(origin, checkRadius, slideDir, out _, checkDist, obstacleMask, QueryTriggerInteraction.Ignore))
+            if (navAgent.SetDestination(destination))
             {
-                moveDir = Vector3.zero;
-            }
-            else
-            {
-                moveDir = slideDir;
+                lastNavDestination = destination;
+                hasNavDestination = true;
             }
         }
-
-        transform.position += moveDir * frameMove;
-        transform.LookAt(new Vector3(targetPos.x, transform.position.y, targetPos.z));
-
-        // ========== 阶段 3：卡住检测 ==========
-        float actual = (transform.position - lastCheckPos).magnitude;
-
-        if (actual < frameMove * 0.3f)
-        {
-            stuckTimer += Time.deltaTime;
-
-            if (stuckTimer > 0.4f)
-            {
-                Vector3 right = Vector3.Cross(Vector3.up, dir).normalized;
-                Vector3 left = -right;
-
-                bool rightBlocked = Physics.SphereCast(origin, checkRadius, right, out _, 1.2f, obstacleMask, QueryTriggerInteraction.Ignore);
-
-                sideStepDir = rightBlocked ? left : right;
-                sideStepTimer = 0.6f;
-                stuckTimer = 0f;
-            }
-        }
-        else
-        {
-            stuckTimer = 0f;
-        }
-
-        lastCheckPos = transform.position;
     }
 
     void TakePackage(Package pkg)
     {
         pkg.currentState = PackageState.HeldByCustomer;
-        pkg.holder = this;                     // ← 关键：标记包裹在本顾客身上
+        pkg.holder = this;
 
         Rigidbody rb = pkg.GetComponent<Rigidbody>();
         if (rb != null) rb.isKinematic = true;
@@ -659,10 +893,22 @@ public class CustomerAI : MonoBehaviour
             {
                 slot.isOccupied = false;
                 slot.currentPackage = null;
-                slot.isClaimed = false;
                 break;
             }
         }
+
+        ReleaseClaim();
+    }
+
+    public Package GetPackageHeldByCustomer()
+    {
+        if (targetPackage != null &&
+            targetPackage.gameObject.activeInHierarchy &&
+            targetPackage.currentState == PackageState.HeldByCustomer &&
+            targetPackage.holder == this)
+            return targetPackage;
+
+        return null;
     }
 
     public void ReceivePackageAndGo(Package pkg)
@@ -675,9 +921,9 @@ public class CustomerAI : MonoBehaviour
 
     public bool TryReceiveFromPlayer(PlayerController pc)
     {
-        if (giveCooldown > 0 || leftBecauseOfWait) return false;
+        if (customerType == CustomerType.Thief || giveCooldown > 0 || leftBecauseOfWait) return false;
         Package heldPkg = pc.GetHeldPackage();
-        if (heldPkg != null && heldPkg.targetSlotID == wantedSlotID)
+        if (heldPkg != null && heldPkg == targetPackage)
         {
             Package pkg = pc.GivePackageToCustomer();
             if (pkg != null)
@@ -693,3 +939,4 @@ public class CustomerAI : MonoBehaviour
         return false;
     }
 }
+
