@@ -233,6 +233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2659395
 GameObject:
@@ -467,6 +468,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &5693105
 GameObject:
@@ -866,6 +868,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &9802480
 GameObject:
@@ -946,6 +949,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &11858650
 GameObject:
@@ -1304,6 +1308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &15145987
 GameObject:
@@ -1352,6 +1357,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &15608640
 GameObject:
@@ -1400,6 +1406,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &15882041
 GameObject:
@@ -1448,6 +1455,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &17026678
 GameObject:
@@ -1496,6 +1504,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &17489622
 GameObject:
@@ -1606,6 +1615,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &18564669
 GameObject:
@@ -1654,6 +1664,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &18616922
 GameObject:
@@ -1801,6 +1812,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &20810593
 GameObject:
@@ -1849,6 +1861,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &22489084
 GameObject:
@@ -1959,6 +1972,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &22752763
 GameObject:
@@ -2007,6 +2021,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &23014680
 GameObject:
@@ -2117,6 +2132,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &25595567
 GameObject:
@@ -2836,6 +2852,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &34080241
 GameObject:
@@ -3070,6 +3087,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &35381915
 GameObject:
@@ -3155,6 +3173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &35953682
 GameObject:
@@ -3265,6 +3284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &36675189
 GameObject:
@@ -3506,6 +3526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &38032999
 GameObject:
@@ -3554,6 +3575,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &38303054
 GameObject:
@@ -3629,6 +3651,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 05-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &38876646
 GameObject:
@@ -3704,6 +3727,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 13-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &39141211
 GameObject:
@@ -3970,6 +3994,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &41509113
 GameObject:
@@ -4112,6 +4137,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &42552944
 GameObject:
@@ -4284,6 +4310,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &46027622
 GameObject:
@@ -4332,6 +4359,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &46416298
 GameObject:
@@ -4380,6 +4408,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &46509600
 GameObject:
@@ -4428,6 +4457,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &47502952
 GameObject:
@@ -4641,6 +4671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &50283437
 GameObject:
@@ -4689,6 +4720,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &50379252
 GameObject:
@@ -4863,6 +4895,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 09-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &52563474
 GameObject:
@@ -5010,6 +5043,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &53186634
 GameObject:
@@ -5447,6 +5481,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &57560468
 GameObject:
@@ -5495,6 +5530,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &58080547
 GameObject:
@@ -5543,6 +5579,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &59062402
 GameObject:
@@ -5653,6 +5690,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &61760010
 GameObject:
@@ -5738,6 +5776,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &62893520
 GameObject:
@@ -5818,6 +5857,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &63359977
 GameObject:
@@ -5928,6 +5968,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &64847896
 GameObject:
@@ -5976,6 +6017,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &65054169
 GameObject:
@@ -6024,6 +6066,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &65534549
 GameObject:
@@ -6265,6 +6308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &66295592
 GameObject:
@@ -6375,6 +6419,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &68055596
 GameObject:
@@ -6485,6 +6530,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &68512503
 GameObject:
@@ -6689,6 +6735,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &70708837
 GameObject:
@@ -6799,6 +6846,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &71520021
 GameObject:
@@ -7070,6 +7118,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &74523508
 GameObject:
@@ -7190,7 +7239,7 @@ Transform:
   m_GameObject: {fileID: 74611997}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.12200004, z: 6.5699997}
+  m_LocalPosition: {x: 0, y: -0.12200004, z: 8.73}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7245,6 +7294,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &75135650
 GameObject:
@@ -7583,7 +7633,7 @@ Transform:
   m_GameObject: {fileID: 79528604}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.977, y: -0.12200004, z: 6.5699997}
+  m_LocalPosition: {x: 8.977, y: -0.12200004, z: 8.73}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7638,6 +7688,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &80089423
 GameObject:
@@ -7686,6 +7737,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &81830829
 GameObject:
@@ -8061,6 +8113,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &86506389
 GameObject:
@@ -8579,6 +8632,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &93607566
 GameObject:
@@ -8845,6 +8899,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &95016579
 GameObject:
@@ -8893,6 +8948,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &95220259
 GameObject:
@@ -9127,6 +9183,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &97796697
 GameObject:
@@ -9207,6 +9264,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &98645829
 GameObject:
@@ -9317,6 +9375,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &99585627
 GameObject:
@@ -9427,6 +9486,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &100432145
 GameObject:
@@ -9603,6 +9663,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &103073812
 GameObject:
@@ -9651,6 +9712,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &103559648
 GameObject:
@@ -9949,6 +10011,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &108334029
 GameObject:
@@ -10101,6 +10164,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &110070699
 GameObject:
@@ -10461,6 +10525,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &113606133
 GameObject:
@@ -10536,6 +10601,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 07-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &113910748
 GameObject:
@@ -10923,6 +10989,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &116828417
 GameObject:
@@ -11196,6 +11263,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &122035394
 GameObject:
@@ -11306,6 +11374,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &124621838
 GameObject:
@@ -11540,6 +11609,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &127711797
 GameObject:
@@ -11689,6 +11759,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &130703545
 GameObject:
@@ -11737,6 +11808,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &130818893
 GameObject:
@@ -12180,7 +12252,7 @@ Transform:
   m_GameObject: {fileID: 136442606}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.4, y: -0.12200004, z: 6.5600004}
+  m_LocalPosition: {x: -9.4, y: -0.12200004, z: 8.72}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12324,6 +12396,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 08-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &138695087
 GameObject:
@@ -12587,6 +12660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 15-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &139390463
 GameObject:
@@ -12635,6 +12709,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &139933046
 GameObject:
@@ -12830,6 +12905,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &143045178
 GameObject:
@@ -12940,6 +13016,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &146275686
 GameObject:
@@ -13238,6 +13315,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &148367958
 GameObject:
@@ -13313,6 +13391,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 18-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &148387594
 GameObject:
@@ -14304,6 +14383,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &154261917
 GameObject:
@@ -14694,6 +14774,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &158179806
 GameObject:
@@ -14868,6 +14949,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &159849873
 GameObject:
@@ -14916,6 +14998,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &160105456
 GameObject:
@@ -14964,6 +15047,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &160108922
 GameObject:
@@ -15044,6 +15128,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &161203323
 GameObject:
@@ -15278,6 +15363,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &163680129
 GameObject:
@@ -15326,6 +15412,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &165101720
 GameObject:
@@ -15530,6 +15617,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &167115510
 GameObject:
@@ -15682,7 +15770,7 @@ Transform:
   m_GameObject: {fileID: 168612330}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.977, y: -0.12200004, z: -4.55}
+  m_LocalPosition: {x: 8.977, y: -0.12200004, z: -6.34}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -15799,6 +15887,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &171050112
 GameObject:
@@ -16030,6 +16119,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 10-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &173135723
 GameObject:
@@ -16254,8 +16344,8 @@ Transform:
   m_GameObject: {fileID: 177884833}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 24.65, y: 1.5, z: 10.71}
-  m_LocalScale: {x: 3, y: 0.3, z: 38.513012}
+  m_LocalPosition: {x: 24.65, y: 2.3, z: 10.71}
+  m_LocalScale: {x: 7.8951, y: 0.3, z: 38.513012}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -16686,6 +16776,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &181863425
 GameObject:
@@ -16890,6 +16981,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &182394735
 GameObject:
@@ -17047,6 +17139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &185059093
 GameObject:
@@ -17407,6 +17500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &187878605
 GameObject:
@@ -17455,6 +17549,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &187914885
 GameObject:
@@ -17612,6 +17707,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &188381747
 GameObject:
@@ -17660,6 +17756,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &190430530
 GameObject:
@@ -17891,6 +17988,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 08-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &192243522
 GameObject:
@@ -18003,6 +18101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &194220386
 GameObject:
@@ -18182,6 +18281,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &196216556
 GameObject:
@@ -18693,6 +18793,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 15-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &197935915
 GameObject:
@@ -18915,6 +19016,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &199922506
 GameObject:
@@ -19087,6 +19189,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &202522537
 GameObject:
@@ -19432,6 +19535,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &205055082
 GameObject:
@@ -19863,6 +19967,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &207664094
 GameObject:
@@ -20005,6 +20110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &209371718
 GameObject:
@@ -20147,6 +20253,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &210517315
 GameObject:
@@ -20222,6 +20329,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 18-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &210974310
 GameObject:
@@ -20302,6 +20410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &211453295
 GameObject:
@@ -20474,6 +20583,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &213199341
 GameObject:
@@ -20685,6 +20795,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &216389420
 GameObject:
@@ -20733,6 +20844,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &217194028
 GameObject:
@@ -21536,6 +21648,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &229733412
 GameObject:
@@ -21584,6 +21697,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &229764034
 GameObject:
@@ -22134,6 +22248,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &237492522
 GameObject:
@@ -22244,6 +22359,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &238564207
 GameObject:
@@ -22319,6 +22435,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 16-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &239031556
 GameObject:
@@ -22528,6 +22645,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &243014063
 GameObject:
@@ -22638,6 +22756,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &244694500
 GameObject:
@@ -22996,6 +23115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &248284489
 GameObject:
@@ -23106,6 +23226,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &249283066
 GameObject:
@@ -23154,6 +23275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &249756552
 GameObject:
@@ -23559,6 +23681,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &254498872
 GameObject:
@@ -23830,6 +23953,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &257672817
 GameObject:
@@ -23878,6 +24002,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &257701673
 GameObject:
@@ -23958,6 +24083,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &258968769
 GameObject:
@@ -25197,6 +25323,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &281893218
 GameObject:
@@ -25277,6 +25404,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &283077868
 GameObject:
@@ -25388,9 +25516,11 @@ GameObject:
   - component: {fileID: 283967651}
   - component: {fileID: 283967650}
   - component: {fileID: 283967652}
+  - component: {fileID: 283967653}
+  - component: {fileID: 283967654}
   m_Layer: 8
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -25430,7 +25560,7 @@ Transform:
   m_GameObject: {fileID: 283967649}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.65, y: 0, z: -10.6}
+  m_LocalPosition: {x: 7.65, y: -0.081, z: -10.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -25470,6 +25600,37 @@ MonoBehaviour:
   attackRange: 2.5
   attackRadius: 1.5
   attackCooldown: 0.5
+--- !u!114 &283967653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283967649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e49260a035c5d46408a446192fdac32f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cart: {fileID: 567338860}
+  pushForce: 200
+  maxPushSpeed: 3
+--- !u!114 &283967654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283967649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9c22825716141f4aae4a9966c0b16c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cart: {fileID: 567338860}
+  cartHandle: {fileID: 1791844879}
+  holdOffset: {x: 0, y: -1, z: 1.1}
+  grabDistance: 3
 --- !u!1 &285315983
 GameObject:
   m_ObjectHideFlags: 0
@@ -25517,6 +25678,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &285422085
 GameObject:
@@ -25894,6 +26056,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &287395374
 GameObject:
@@ -26259,6 +26422,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &292131996
 GameObject:
@@ -26307,6 +26471,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &292323641
 GameObject:
@@ -26479,6 +26644,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &294934046
 GameObject:
@@ -26636,6 +26802,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &296260980
 GameObject:
@@ -26748,6 +26915,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &298661977
 GameObject:
@@ -26796,6 +26964,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &299304725
 GameObject:
@@ -27030,6 +27199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &300764443
 GameObject:
@@ -27140,6 +27310,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &302077118
 GameObject:
@@ -27250,6 +27421,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &305504839
 GameObject:
@@ -27298,6 +27470,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &305739848
 GameObject:
@@ -27532,6 +27705,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &306289727
 GameObject:
@@ -27681,6 +27855,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &307336462
 GameObject:
@@ -27823,6 +27998,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &309894976
 GameObject:
@@ -28383,6 +28559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &316736401
 GameObject:
@@ -28681,6 +28858,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &319998238
 GameObject:
@@ -28818,6 +28996,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 04-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &321788216
 GameObject:
@@ -28893,6 +29072,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 02-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &322885032
 GameObject:
@@ -29005,6 +29185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &326065925
 GameObject:
@@ -29333,6 +29514,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &327312592
 GameObject:
@@ -29381,6 +29563,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &327390309
 GameObject:
@@ -29491,6 +29674,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &327664437
 GameObject:
@@ -29566,6 +29750,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 09-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &327871695
 GameObject:
@@ -29676,6 +29861,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &328224607
 GameObject:
@@ -29813,6 +29999,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 11-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &328986723
 GameObject:
@@ -29955,6 +30142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &331681539
 GameObject:
@@ -30097,6 +30285,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &335667783
 GameObject:
@@ -30427,6 +30616,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 02-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &338302986
 GameObject:
@@ -30537,6 +30727,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &339025729
 GameObject:
@@ -30709,6 +30900,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &340892471
 GameObject:
@@ -30757,6 +30949,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &341030793
 GameObject:
@@ -30845,7 +31038,7 @@ Transform:
   m_GameObject: {fileID: 341158913}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.12200004, z: 3.8799999}
+  m_LocalPosition: {x: 0, y: -0.12200004, z: 5.09}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -30900,6 +31093,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &342494809
 GameObject:
@@ -31072,6 +31266,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &344626768
 GameObject:
@@ -31333,6 +31528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 14-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &349729972
 GameObject:
@@ -31567,6 +31763,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &355670670
 GameObject:
@@ -31615,6 +31812,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &355795848
 GameObject:
@@ -31663,6 +31861,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &356356269
 GameObject:
@@ -31966,6 +32165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &360354411
 GameObject:
@@ -32014,6 +32214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &360410618
 GameObject:
@@ -32062,6 +32263,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &360740723
 GameObject:
@@ -32749,6 +32951,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &367623099
 GameObject:
@@ -32968,7 +33171,7 @@ Transform:
   m_GameObject: {fileID: 369680240}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.977, y: -0.12200004, z: -1.44}
+  m_LocalPosition: {x: 8.977, y: -0.12200004, z: -2.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -33117,6 +33320,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &372074979
 GameObject:
@@ -33358,6 +33562,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &373922690
 GameObject:
@@ -33406,6 +33611,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &375288247
 GameObject:
@@ -33702,6 +33908,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &380074083
 GameObject:
@@ -33777,6 +33984,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 08-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &380274656
 GameObject:
@@ -33825,6 +34033,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &380293631
 GameObject:
@@ -33873,6 +34082,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &380766833
 GameObject:
@@ -33948,6 +34158,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 05-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &380981225
 GameObject:
@@ -34028,6 +34239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &381797462
 GameObject:
@@ -34200,6 +34412,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &383141689
 GameObject:
@@ -34248,6 +34461,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &383527721
 GameObject:
@@ -34296,6 +34510,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &385523437
 GameObject:
@@ -34344,6 +34559,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &386163181
 GameObject:
@@ -34419,6 +34635,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 18-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &389021856
 GameObject:
@@ -34571,7 +34788,7 @@ Transform:
   m_GameObject: {fileID: 391269235}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.4, y: -0.12200004, z: 3.8999999}
+  m_LocalPosition: {x: -9.4, y: -0.12200004, z: 5.1099997}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -34626,6 +34843,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &391881559
 GameObject:
@@ -34706,6 +34924,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &392210992
 GameObject:
@@ -34942,6 +35161,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &394120327
 GameObject:
@@ -35079,6 +35299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &395969884
 GameObject:
@@ -35127,6 +35348,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &397145006
 GameObject:
@@ -35207,6 +35429,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &397363462
 GameObject:
@@ -35506,6 +35729,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 07-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &399527603
 GameObject:
@@ -35898,6 +36122,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &403795424
 GameObject:
@@ -36134,6 +36359,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &404985119
 GameObject:
@@ -36160,7 +36386,7 @@ Transform:
   m_GameObject: {fileID: 404985119}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.4, y: -0.12200004, z: -8}
+  m_LocalPosition: {x: -9.4, y: -0.12200004, z: -10.20715}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -36309,6 +36535,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &407467346
 GameObject:
@@ -36384,6 +36611,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 11-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &407549572
 GameObject:
@@ -36491,6 +36719,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &407919490
 GameObject:
@@ -37046,6 +37275,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &412293410
 GameObject:
@@ -37193,6 +37423,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &413925661
 GameObject:
@@ -37241,6 +37472,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &414859159
 GameObject:
@@ -37351,6 +37583,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &415819095
 GameObject:
@@ -37431,6 +37664,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &416986179
 GameObject:
@@ -37479,6 +37713,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &417006167
 GameObject:
@@ -37626,6 +37861,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &417903963
 GameObject:
@@ -37674,6 +37910,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &418095239
 GameObject:
@@ -38113,6 +38350,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &425679000
 GameObject:
@@ -38161,6 +38399,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &426447493
 GameObject:
@@ -38209,6 +38448,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &427262484
 GameObject:
@@ -38413,6 +38653,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &429617918
 GameObject:
@@ -38523,6 +38764,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &430979091
 GameObject:
@@ -38702,6 +38944,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &431921032
 GameObject:
@@ -38750,6 +38993,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &432456592
 GameObject:
@@ -38835,6 +39079,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &433798390
 GameObject:
@@ -39131,6 +39376,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &437144056
 GameObject:
@@ -39273,6 +39519,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &438634094
 GameObject:
@@ -39693,6 +39940,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &443739941
 GameObject:
@@ -39803,6 +40051,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &444089599
 GameObject:
@@ -40146,6 +40395,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &446845221
 GameObject:
@@ -40382,6 +40632,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &450636679
 GameObject:
@@ -40430,6 +40681,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &451340208
 GameObject:
@@ -40604,6 +40856,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 12-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &452205180
 GameObject:
@@ -40746,6 +40999,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &455329823
 GameObject:
@@ -40821,6 +41075,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 04-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &455477861
 GameObject:
@@ -40901,6 +41156,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &455941481
 GameObject:
@@ -41073,6 +41329,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &457842291
 GameObject:
@@ -41183,6 +41440,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &458826422
 GameObject:
@@ -41258,6 +41516,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 12-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &460564680
 GameObject:
@@ -41306,6 +41565,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &460590755
 GameObject:
@@ -41728,6 +41988,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &463897730
 GameObject:
@@ -41776,6 +42037,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &465065988
 GameObject:
@@ -42290,6 +42552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &471428689
 GameObject:
@@ -42338,6 +42601,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &473357846
 GameObject:
@@ -42386,6 +42650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &475483374
 GameObject:
@@ -42601,6 +42866,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &477336415
 GameObject:
@@ -43045,6 +43311,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &480949220
 GameObject:
@@ -43358,6 +43625,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &486586878
 GameObject:
@@ -43624,6 +43892,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &490114513
 GameObject:
@@ -43672,6 +43941,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &490636363
 GameObject:
@@ -43752,6 +44022,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &490907568
 GameObject:
@@ -43894,6 +44165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &493582004
 GameObject:
@@ -44036,6 +44308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &494124228
 GameObject:
@@ -44371,6 +44644,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &497692373
 GameObject:
@@ -44575,6 +44849,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &500508685
 GameObject:
@@ -44935,6 +45210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &504026336
 GameObject:
@@ -44998,6 +45274,114 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 504026336}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &504136828
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.3093399
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2118552
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.2118552
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 20.563
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.06
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.8799
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 48d57421808b73843964385399fb79e0, type: 2}
+    - target: {fileID: -7511558181221131132, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: 48d57421808b73843964385399fb79e0, type: 2}
+    - target: {fileID: 919132149155446097, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      propertyPath: m_Name
+      value: Esc_CarritoCompra_PM
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1970904974}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1802060879}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 944837134}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1747537353}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1968007287}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1033167272}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1791844879}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 567338861}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 567338860}
+  m_SourcePrefab: {fileID: 100100000, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
 --- !u!1 &504705270
 GameObject:
   m_ObjectHideFlags: 0
@@ -45139,6 +45523,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &505864826
 GameObject:
@@ -45187,6 +45572,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &506327565
 GameObject:
@@ -45297,6 +45683,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &506926855
 GameObject:
@@ -45692,6 +46079,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &510707286
 GameObject:
@@ -45958,6 +46346,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &513655050
 GameObject:
@@ -46169,6 +46558,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &515657339
 GameObject:
@@ -46217,6 +46607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &517051026
 GameObject:
@@ -46302,6 +46693,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &518815923
 GameObject:
@@ -46444,6 +46836,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &520568470
 GameObject:
@@ -46754,6 +47147,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &524582114
 GameObject:
@@ -47394,6 +47788,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &530924911
 GameObject:
@@ -47536,6 +47931,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &531995620
 GameObject:
@@ -47584,6 +47980,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &532105431
 GameObject:
@@ -47959,6 +48356,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &539409691
 GameObject:
@@ -48158,6 +48556,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &540021727
 GameObject:
@@ -48206,6 +48605,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &540297815
 GameObject:
@@ -48812,6 +49212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 03-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &544840368
 GameObject:
@@ -48984,6 +49385,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &546303462
 GameObject:
@@ -49032,6 +49434,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &546382744
 GameObject:
@@ -49266,6 +49669,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &547564534
 GameObject:
@@ -49341,6 +49745,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &547899568
 GameObject:
@@ -49451,6 +49856,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &548720991
 GameObject:
@@ -49499,6 +49905,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &549045827
 GameObject:
@@ -49827,6 +50234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &551261413
 GameObject:
@@ -50617,6 +51025,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &563839700
 GameObject:
@@ -50734,6 +51143,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &565117682
 GameObject:
@@ -50782,6 +51192,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &565259331
 GameObject:
@@ -50971,6 +51382,64 @@ Transform:
   - {fileID: 130818894}
   m_Father: {fileID: 604287096}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &567338856 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+  m_PrefabInstance: {fileID: 504136828}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &567338859 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e4f02fbd44426a54d90a08fb3172c9eb, type: 3}
+  m_PrefabInstance: {fileID: 504136828}
+  m_PrefabAsset: {fileID: 0}
+--- !u!54 &567338860
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567338856}
+  serializedVersion: 4
+  m_Mass: 24
+  m_Drag: 2
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 80
+  m_CollisionDetection: 0
+--- !u!65 &567338861
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 567338856}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 0.7464285, y: 1.2506781, z: 1.1378529}
+  m_Center: {x: -0.00074468553, y: -0.0755395, z: 0.5330895}
 --- !u!1 &568188020
 GameObject:
   m_ObjectHideFlags: 0
@@ -51266,6 +51735,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &568796687
 GameObject:
@@ -51529,6 +51999,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 18-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &574401004
 GameObject:
@@ -51577,6 +52048,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &574760602
 GameObject:
@@ -51813,6 +52285,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &578780951
 GameObject:
@@ -52148,6 +52621,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &582481090
 GameObject:
@@ -52295,6 +52769,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &583545823
 GameObject:
@@ -52343,6 +52818,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &585149062
 GameObject:
@@ -52391,6 +52867,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &585587639
 GameObject:
@@ -52689,6 +53166,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &589699589
 GameObject:
@@ -52893,6 +53371,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &593024112
 GameObject:
@@ -53035,6 +53514,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &595665774
 GameObject:
@@ -53271,6 +53751,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &599144136
 GameObject:
@@ -53346,6 +53827,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &599635342
 GameObject:
@@ -53689,6 +54171,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &604287095
 GameObject:
@@ -53764,6 +54247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 12-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &605266045
 GameObject:
@@ -53968,6 +54452,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &608858911
 GameObject:
@@ -54016,6 +54501,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &609996006
 GameObject:
@@ -54185,6 +54671,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 02-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &610838371
 GameObject:
@@ -54401,6 +54888,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 03-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &612026756
 GameObject:
@@ -54511,6 +54999,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &612532946
 GameObject:
@@ -54586,6 +55075,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 10-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &612615928
 GameObject:
@@ -54822,6 +55312,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &615240383
 GameObject:
@@ -54932,6 +55423,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &615782392
 GameObject:
@@ -55438,6 +55930,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &621455900
 GameObject:
@@ -55845,6 +56338,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &625070377
 GameObject:
@@ -56359,6 +56853,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &630035527
 GameObject:
@@ -56501,6 +56996,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &630532578
 GameObject:
@@ -56680,6 +57176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &634370705
 GameObject:
@@ -56822,6 +57319,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &636632571
 GameObject:
@@ -57319,6 +57817,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &642957745
 GameObject:
@@ -57553,6 +58052,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &646959139
 GameObject:
@@ -57757,6 +58257,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &650213218
 GameObject:
@@ -58115,6 +58616,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &654389920
 GameObject:
@@ -58304,6 +58806,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &655005912
 GameObject:
@@ -58379,6 +58882,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &655123325
 GameObject:
@@ -58645,6 +59149,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &655985646
 GameObject:
@@ -58911,6 +59416,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &660917345
 GameObject:
@@ -58999,7 +59505,7 @@ Transform:
   m_GameObject: {fileID: 661171700}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.977, y: -0.12200004, z: -7.9928493}
+  m_LocalPosition: {x: 8.977, y: -0.12200004, z: -10.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -59054,6 +59560,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &661864611
 GameObject:
@@ -59384,6 +59891,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &663911179
 GameObject:
@@ -59717,6 +60225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &673574259
 GameObject:
@@ -59765,6 +60274,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &673994842
 GameObject:
@@ -59969,6 +60479,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &675542244
 GameObject:
@@ -60329,6 +60840,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &681343666
 GameObject:
@@ -60501,6 +61013,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &684617319
 GameObject:
@@ -60549,6 +61062,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &685082626
 GameObject:
@@ -60597,6 +61111,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &685407959
 GameObject:
@@ -60645,6 +61160,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &685577892
 GameObject:
@@ -60693,6 +61209,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &686580528
 GameObject:
@@ -60741,6 +61258,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &686674083
 GameObject:
@@ -61060,6 +61578,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &689589690
 GameObject:
@@ -61294,6 +61813,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &690992875
 GameObject:
@@ -61342,6 +61862,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &691063207
 GameObject:
@@ -61390,6 +61911,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &691960278
 GameObject:
@@ -61651,6 +62173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 04-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &695052495
 GameObject:
@@ -61887,6 +62410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &698942123
 GameObject:
@@ -61997,6 +62521,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &700770040
 GameObject:
@@ -62325,6 +62850,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &702062950
 GameObject:
@@ -62467,6 +62993,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &705068359
 GameObject:
@@ -62577,6 +63104,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &705106188
 GameObject:
@@ -62687,6 +63215,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &705507993
 GameObject:
@@ -62829,6 +63358,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &705638146
 GameObject:
@@ -62968,6 +63498,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 13-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &706805369
 GameObject:
@@ -63078,6 +63609,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &707929563
 GameObject:
@@ -63126,6 +63658,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &708315269
 GameObject:
@@ -63657,6 +64190,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &716134939
 GameObject:
@@ -63767,6 +64301,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &716428616
 GameObject:
@@ -63815,6 +64350,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &716745130
 GameObject:
@@ -63925,6 +64461,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &717721203
 GameObject:
@@ -64035,6 +64572,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &718777477
 GameObject:
@@ -64239,6 +64777,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &720939717
 GameObject:
@@ -64443,6 +64982,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &723890559
 GameObject:
@@ -64491,6 +65031,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &727066180
 GameObject:
@@ -64539,6 +65080,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &727680076
 GameObject:
@@ -64587,6 +65129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &729888389
 GameObject:
@@ -64635,6 +65178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &729941286
 GameObject:
@@ -64745,6 +65289,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &732201909
 GameObject:
@@ -65137,6 +65682,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &734964330
 GameObject:
@@ -65247,6 +65793,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &738814823
 GameObject:
@@ -65357,6 +65904,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &739536081
 GameObject:
@@ -65467,6 +66015,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &740880412
 GameObject:
@@ -65832,6 +66381,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &746056359
 GameObject:
@@ -65907,6 +66457,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &746707630
 GameObject:
@@ -66049,6 +66600,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &748018996
 GameObject:
@@ -66159,6 +66711,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &751338102
 GameObject:
@@ -66207,6 +66760,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &751615075
 GameObject:
@@ -66255,6 +66809,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &751618863
 GameObject:
@@ -66545,8 +67100,8 @@ Transform:
   m_GameObject: {fileID: 754044900}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 12.81, y: 1.5, z: 22.9}
-  m_LocalScale: {x: 3, y: 0.3, z: 15.700932}
+  m_LocalPosition: {x: 12.81, y: 2.71, z: 22.9}
+  m_LocalScale: {x: 5.9202, y: 0.3, z: 15.700932}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -66722,6 +67277,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &757302212
 GameObject:
@@ -66802,6 +67358,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &758189780
 GameObject:
@@ -67038,6 +67595,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &760965351
 GameObject:
@@ -67086,6 +67644,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &761139114
 GameObject:
@@ -67258,6 +67817,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &762894229
 GameObject:
@@ -67368,6 +67928,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &765022945
 GameObject:
@@ -67478,6 +68039,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &765423509
 GameObject:
@@ -67714,6 +68276,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &770344806
 GameObject:
@@ -68007,6 +68570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &773206351
 GameObject:
@@ -68340,7 +68904,9 @@ MonoBehaviour:
   player: {fileID: 283967651}
   spawnArea: {fileID: 397363463}
   entrancePoint: {fileID: 2114139815}
-  spawnInterval: 5
+  firstSpawnDelay: 1
+  minSpawnInterval: 2
+  maxSpawnInterval: 2
 --- !u!4 &775504550
 Transform:
   m_ObjectHideFlags: 0
@@ -68435,6 +69001,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &776770086
 GameObject:
@@ -68483,6 +69050,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &777780330
 GameObject:
@@ -68655,6 +69223,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &779727021
 GameObject:
@@ -68983,6 +69552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &788369916
 GameObject:
@@ -69095,6 +69665,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &789013969
 GameObject:
@@ -69143,6 +69714,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &789253907
 GameObject:
@@ -69416,6 +69988,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &792502289
 GameObject:
@@ -69682,6 +70255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &796259762
 GameObject:
@@ -69926,7 +70500,7 @@ Transform:
   m_GameObject: {fileID: 797424932}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.12200004, z: -1.47}
+  m_LocalPosition: {x: 0, y: -0.12200004, z: -2.48}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -69981,6 +70555,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &798086476
 GameObject:
@@ -70264,6 +70839,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &801044718
 GameObject:
@@ -70423,6 +70999,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &802397081
 GameObject:
@@ -70533,6 +71110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &802678916
 GameObject:
@@ -70769,6 +71347,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &804192127
 GameObject:
@@ -70973,6 +71552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &807944409
 GameObject:
@@ -71393,6 +71973,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &811876825
 GameObject:
@@ -71441,6 +72022,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &813105069
 GameObject:
@@ -71551,6 +72133,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &815019635
 GameObject:
@@ -71661,6 +72244,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &815849875
 GameObject:
@@ -71770,7 +72354,7 @@ GameObject:
   - component: {fileID: 815897465}
   - component: {fileID: 815897464}
   - component: {fileID: 815897469}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Package (14)
   m_TagString: Package
   m_Icon: {fileID: 0}
@@ -72330,6 +72914,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &819770473
 GameObject:
@@ -72477,6 +73062,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &821447245
 GameObject:
@@ -72587,6 +73173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &822827225
 GameObject:
@@ -73231,6 +73818,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &830473463
 GameObject:
@@ -73403,6 +73991,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &831390418
 GameObject:
@@ -73820,6 +74409,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 17-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &835406385
 GameObject:
@@ -73930,6 +74520,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &835617753
 GameObject:
@@ -73978,6 +74569,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &835769762
 GameObject:
@@ -74321,6 +74913,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &838548280
 GameObject:
@@ -74369,6 +74962,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &838891400
 GameObject:
@@ -74417,6 +75011,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &839006379
 GameObject:
@@ -74534,6 +75129,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &840129910
 GameObject:
@@ -75078,6 +75674,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &844372748
 GameObject:
@@ -75188,6 +75785,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &845201763
 GameObject:
@@ -75360,6 +75958,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &850251869
 GameObject:
@@ -75811,6 +76410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 05-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &859732955
 GameObject:
@@ -75859,6 +76459,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &861093378
 GameObject:
@@ -75996,6 +76597,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 18-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &861536558
 GameObject:
@@ -76044,6 +76646,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &862180944
 GameObject:
@@ -76213,6 +76816,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 15-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &862522952
 GameObject:
@@ -76261,6 +76865,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &862596141
 GameObject:
@@ -76309,6 +76914,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &862761271
 GameObject:
@@ -76510,6 +77116,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 09-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &865501507
 GameObject:
@@ -76627,6 +77234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &868383303
 GameObject:
@@ -76707,6 +77315,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &868582343
 GameObject:
@@ -77069,6 +77678,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &874874298
 GameObject:
@@ -77459,6 +78069,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &877108996
 GameObject:
@@ -77817,6 +78428,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &879965348
 GameObject:
@@ -78085,6 +78697,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &882610518
 GameObject:
@@ -78170,6 +78783,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &882789625
 GameObject:
@@ -78404,6 +79018,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &892513968
 GameObject:
@@ -78914,6 +79529,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &898158197
 GameObject:
@@ -79015,7 +79631,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: -14.32, y: 1.5, z: 0.55}
-  m_LocalScale: {x: 3, y: 0.3, z: 35.494022}
+  m_LocalScale: {x: 8.1573, y: 0.3, z: 35.494022}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -79158,6 +79774,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 18-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &900552106
 GameObject:
@@ -79305,6 +79922,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &900975716
 GameObject:
@@ -79477,6 +80095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &902694291
 GameObject:
@@ -79557,6 +80176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &903572106
 GameObject:
@@ -79605,6 +80225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &906348860
 GameObject:
@@ -79752,6 +80373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &909559070
 GameObject:
@@ -80159,6 +80781,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &913006361
 GameObject:
@@ -80363,6 +80986,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &917906589
 GameObject:
@@ -80644,6 +81268,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &921068915
 GameObject:
@@ -80692,6 +81317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &923717725
 GameObject:
@@ -80834,6 +81460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &926675122
 GameObject:
@@ -81204,6 +81831,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &931815566
 GameObject:
@@ -81475,6 +82103,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &934337556
 GameObject:
@@ -81679,6 +82308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &936147244
 GameObject:
@@ -81727,6 +82357,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &936160408
 GameObject:
@@ -82030,6 +82661,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &940326582
 GameObject:
@@ -82078,6 +82710,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &940425872
 GameObject:
@@ -82344,6 +82977,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &944341219
 GameObject:
@@ -82439,6 +83073,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 944813158}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &944837133
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 944837134}
+  - component: {fileID: 944837135}
+  m_Layer: 0
+  m_Name: Side-L
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &944837134
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944837133}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.0052587693, y: 0.00056943303, z: 0.026661191, w: 0.9996306}
+  m_LocalPosition: {x: 0.283, y: 0.032000385, z: 0.648}
+  m_LocalScale: {x: 0.022171628, y: 1, z: 0.541834}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 567338859}
+  m_LocalEulerAnglesHint: {x: 0.601, y: 0.081, z: 3.056}
+--- !u!65 &944837135
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944837133}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &945119735
 GameObject:
   m_ObjectHideFlags: 0
@@ -82486,6 +83173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &945836471
 GameObject:
@@ -82752,6 +83440,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &950355860
 GameObject:
@@ -82800,6 +83489,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &950490905
 GameObject:
@@ -82875,6 +83565,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 06-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &950784936
 GameObject:
@@ -83141,6 +83832,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &954084673
 GameObject:
@@ -83221,6 +83913,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &954746760
 GameObject:
@@ -83301,6 +83994,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &955069972
 GameObject:
@@ -83349,6 +84043,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &955692515
 GameObject:
@@ -83518,6 +84213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 10-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &956254575
 GameObject:
@@ -83566,6 +84262,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &957021303
 GameObject:
@@ -83676,6 +84373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &957514537
 GameObject:
@@ -83818,6 +84516,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &958141593
 GameObject:
@@ -84313,6 +85012,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &960988918
 GameObject:
@@ -84631,6 +85331,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &964433536
 GameObject:
@@ -84959,6 +85660,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &968632851
 GameObject:
@@ -85323,6 +86025,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &972312185
 GameObject:
@@ -86000,6 +86703,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &983661637
 GameObject:
@@ -86611,6 +87315,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &991110303
 GameObject:
@@ -86659,6 +87364,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &991371445
 GameObject:
@@ -86707,6 +87413,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &991733271
 GameObject:
@@ -86911,6 +87618,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &993101480
 GameObject:
@@ -87145,6 +87853,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &995617241
 GameObject:
@@ -87619,6 +88328,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1001844560
 GameObject:
@@ -88011,6 +88721,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 16-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1004114607
 GameObject:
@@ -88185,6 +88896,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1007080199
 GameObject:
@@ -88483,6 +89195,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1013580990
 GameObject:
@@ -88625,6 +89338,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1015574188
 GameObject:
@@ -88673,6 +89387,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1015998478
 GameObject:
@@ -88884,6 +89599,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1018828186
 GameObject:
@@ -89150,6 +89866,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1020341609
 GameObject:
@@ -89198,6 +89915,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1020770928
 GameObject:
@@ -89588,6 +90306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1023904069
 GameObject:
@@ -90154,6 +90873,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1028565464
 GameObject:
@@ -90576,6 +91296,59 @@ Transform:
   - {fileID: 1625888744}
   m_Father: {fileID: 148367959}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1033167271
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1033167272}
+  - component: {fileID: 1033167273}
+  m_Layer: 0
+  m_Name: WheelSupport
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1033167272
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033167271}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.65, y: 1, z: -0.062149}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 567338859}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1033167273
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033167271}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1033272325
 GameObject:
   m_ObjectHideFlags: 0
@@ -90623,6 +91396,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1033303148
 GameObject:
@@ -90760,6 +91534,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 10-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1033942192
 GameObject:
@@ -91164,6 +91939,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1039946745
 GameObject:
@@ -91616,6 +92392,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1045281917
 GameObject:
@@ -91664,6 +92441,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1047206306
 GameObject:
@@ -91774,6 +92552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1047659024
 GameObject:
@@ -92265,6 +93044,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1052883939
 GameObject:
@@ -92313,6 +93093,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1052991490
 GameObject:
@@ -92361,6 +93142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1053271034
 GameObject:
@@ -92758,6 +93540,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1059000759
 GameObject:
@@ -92992,6 +93775,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1061932252
 GameObject:
@@ -93485,6 +94269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1067430140
 GameObject:
@@ -93560,6 +94345,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 15-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1067679630
 GameObject:
@@ -94272,6 +95058,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 12-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1072698199
 GameObject:
@@ -94382,6 +95169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1073093465
 GameObject:
@@ -94524,6 +95312,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1076120371
 GameObject:
@@ -95107,6 +95896,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1085391881
 GameObject:
@@ -95217,6 +96007,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1087380497
 GameObject:
@@ -95359,6 +96150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1089941067
 GameObject:
@@ -95751,6 +96543,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1093509040
 GameObject:
@@ -95799,6 +96592,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1093707779
 GameObject:
@@ -95936,6 +96730,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 06-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1096370603
 GameObject:
@@ -96424,6 +97219,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 07-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1099790368
 GameObject:
@@ -96628,6 +97424,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1105324333
 GameObject:
@@ -97112,6 +97909,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1110843966
 GameObject:
@@ -97160,6 +97958,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1112060771
 GameObject:
@@ -97364,6 +98163,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1114979824
 GameObject:
@@ -97474,6 +98274,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1117902860
 GameObject:
@@ -97549,6 +98350,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 14-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1119073308
 GameObject:
@@ -97706,6 +98508,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1120835602
 GameObject:
@@ -98241,6 +99044,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1127571240
 GameObject:
@@ -98403,8 +99207,8 @@ Transform:
   m_GameObject: {fileID: 1128408154}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 0.21, y: 1.5, z: 14.97}
-  m_LocalScale: {x: 3, y: 0.3, z: 30}
+  m_LocalPosition: {x: 0.21, y: 2.13, z: 14.97}
+  m_LocalScale: {x: 7.8456, y: 0.3, z: 30}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -98518,6 +99322,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1131195810
 GameObject:
@@ -98566,6 +99371,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1131428514
 GameObject:
@@ -99166,6 +99972,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1141147013
 GameObject:
@@ -99214,6 +100021,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1141462971
 GameObject:
@@ -99324,6 +100132,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1141625002
 GameObject:
@@ -99518,8 +100327,8 @@ Transform:
   m_GameObject: {fileID: 1144452602}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 22.22, y: 1.5, z: 14.97}
-  m_LocalScale: {x: 3, y: 0.3, z: 6.039789}
+  m_LocalPosition: {x: 22.22, y: 2.71, z: 14.97}
+  m_LocalScale: {x: 6.9461994, y: 0.3, z: 6.039789}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -99697,6 +100506,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1148444810
 GameObject:
@@ -100213,6 +101023,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1152222233
 GameObject:
@@ -100804,6 +101615,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1159169513
 GameObject:
@@ -101132,6 +101944,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1163587411
 GameObject:
@@ -101529,6 +102342,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1166217321
 GameObject:
@@ -101701,6 +102515,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1169532321
 GameObject:
@@ -101905,6 +102720,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1173076365
 GameObject:
@@ -102201,6 +103017,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1174768735
 GameObject:
@@ -102437,6 +103254,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1177234029
 GameObject:
@@ -102549,6 +103367,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1177881241
 GameObject:
@@ -102629,6 +103448,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1180522088
 GameObject:
@@ -102892,6 +103712,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 15-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1182609697
 GameObject:
@@ -103002,6 +103823,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1183988247
 GameObject:
@@ -103112,6 +103934,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1186765630
 GameObject:
@@ -103316,6 +104139,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1190494908
 GameObject:
@@ -103614,6 +104438,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1193991983
 GameObject:
@@ -103850,6 +104675,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1197412472
 GameObject:
@@ -103898,6 +104724,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1197905399
 GameObject:
@@ -103946,6 +104773,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1198177539
 GameObject:
@@ -104180,6 +105008,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1199679365
 GameObject:
@@ -104523,6 +105352,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1203800909
 GameObject:
@@ -104571,6 +105401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1204026029
 GameObject:
@@ -104852,6 +105683,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1205579494
 GameObject:
@@ -105407,6 +106239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1212518495
 GameObject:
@@ -105564,6 +106397,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1215802307
 GameObject:
@@ -106142,6 +106976,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1223206394
 GameObject:
@@ -106252,6 +107087,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1226606697
 GameObject:
@@ -106394,6 +107230,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1227652446
 GameObject:
@@ -106442,6 +107279,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1228815047
 GameObject:
@@ -106490,6 +107328,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1229988604
 GameObject:
@@ -106565,6 +107404,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 03-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1232544072
 GameObject:
@@ -106702,6 +107542,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 05-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1234075227
 GameObject:
@@ -106936,6 +107777,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1236977987
 GameObject:
@@ -107328,6 +108170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1242067244
 GameObject:
@@ -107500,6 +108343,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1243468696
 GameObject:
@@ -107610,6 +108454,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1244039647
 GameObject:
@@ -107752,6 +108597,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1245440174
 GameObject:
@@ -108132,6 +108978,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1248614016
 GameObject:
@@ -108366,6 +109213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1250395068
 GameObject:
@@ -108476,6 +109324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1251552502
 GameObject:
@@ -108524,6 +109373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1251665207
 GameObject:
@@ -108723,6 +109573,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 05-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1253675826
 GameObject:
@@ -108771,6 +109622,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1255443435
 GameObject:
@@ -109067,6 +109919,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1260163244
 GameObject:
@@ -109125,7 +109978,7 @@ Transform:
   m_GameObject: {fileID: 1260587333}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.12200004, z: -4.52}
+  m_LocalPosition: {x: 0, y: -0.12200004, z: -6.3100004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -109180,6 +110033,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1261139344
 GameObject:
@@ -109260,6 +110114,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1264232046
 GameObject:
@@ -109526,6 +110381,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1268848508
 GameObject:
@@ -109574,6 +110430,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1272019083
 GameObject:
@@ -109622,6 +110479,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1272313287
 GameObject:
@@ -109858,6 +110716,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1273235194
 GameObject:
@@ -109906,6 +110765,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1273769169
 GameObject:
@@ -109954,6 +110814,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1274054695
 GameObject:
@@ -110291,6 +111152,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1278431121
 GameObject:
@@ -110371,6 +111233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1279916836
 GameObject:
@@ -110446,6 +111309,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 03-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1281696553
 GameObject:
@@ -110615,6 +111479,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 02-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1282697536
 GameObject:
@@ -110976,6 +111841,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1284224303
 GameObject:
@@ -111086,6 +111952,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1285525519
 GameObject:
@@ -111258,6 +112125,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1286844002
 GameObject:
@@ -111430,6 +112298,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1290295574
 GameObject:
@@ -111478,6 +112347,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1291603643
 GameObject:
@@ -111771,6 +112641,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 14-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1292245579
 GameObject:
@@ -111986,6 +112857,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1293777831
 GameObject:
@@ -112316,6 +113188,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1300295832
 GameObject:
@@ -112364,6 +113237,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1300923669
 GameObject:
@@ -112444,6 +113318,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1303259444
 GameObject:
@@ -112648,6 +113523,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1308616402
 GameObject:
@@ -112978,6 +113854,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1313443470
 GameObject:
@@ -113090,6 +113967,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1315217627
 GameObject:
@@ -113200,6 +114078,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1316297298
 GameObject:
@@ -113466,6 +114345,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1318183851
 GameObject:
@@ -113576,6 +114456,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1318679689
 GameObject:
@@ -113810,6 +114691,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1324126896
 GameObject:
@@ -113858,6 +114740,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1324625315
 GameObject:
@@ -114062,6 +114945,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1326680107
 GameObject:
@@ -114640,6 +115524,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1336573072
 GameObject:
@@ -114688,6 +115573,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1336852509
 GameObject:
@@ -115241,6 +116127,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1344646116
 GameObject:
@@ -115657,6 +116544,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1348499992
 GameObject:
@@ -115705,6 +116593,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1349677309
 GameObject:
@@ -115894,6 +116783,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1350665292
 GameObject:
@@ -116036,6 +116926,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1352172876
 GameObject:
@@ -116084,6 +116975,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1352377371
 GameObject:
@@ -116541,8 +117433,8 @@ Transform:
   m_GameObject: {fileID: 1354927121}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 18.99, y: 1.5, z: 29.81}
-  m_LocalScale: {x: 3, y: 0.3, z: 12.905822}
+  m_LocalPosition: {x: 18.99, y: 2.38, z: 29.81}
+  m_LocalScale: {x: 6.8150997, y: 0.3, z: 12.905822}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -116879,6 +117771,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1358289001
 GameObject:
@@ -116989,6 +117882,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1358397311
 GameObject:
@@ -117158,6 +118052,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 12-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1360096774
 GameObject:
@@ -117206,6 +118101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1360585414
 GameObject:
@@ -117680,6 +118576,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1366027582
 GameObject:
@@ -117822,6 +118719,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1367915322
 GameObject:
@@ -118103,6 +119001,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1371408953
 GameObject:
@@ -118386,6 +119285,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1375639014
 GameObject:
@@ -118496,6 +119396,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1376647936
 GameObject:
@@ -119089,6 +119990,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1380359707
 GameObject:
@@ -119513,6 +120415,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 14-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1383276092
 GameObject:
@@ -119702,6 +120605,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1385801630
 GameObject:
@@ -119812,6 +120716,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1386492705
 GameObject:
@@ -119860,6 +120765,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1386506282
 GameObject:
@@ -120353,6 +121259,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1391159843
 GameObject:
@@ -120644,7 +121551,7 @@ Transform:
   m_GameObject: {fileID: 1392907475}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.4, y: -0.12200004, z: -1.48}
+  m_LocalPosition: {x: -9.4, y: -0.12200004, z: -2.49}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -120699,6 +121606,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1394598371
 GameObject:
@@ -120774,6 +121682,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 08-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1395187756
 GameObject:
@@ -121194,6 +122103,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1400026404
 GameObject:
@@ -121269,6 +122179,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 08-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1400095557
 GameObject:
@@ -121379,6 +122290,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1401858395
 GameObject:
@@ -121704,6 +122616,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 09-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1406551340
 GameObject:
@@ -122151,6 +123064,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 09-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1410747598
 GameObject:
@@ -122536,6 +123450,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 03-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1416480527
 GameObject:
@@ -123003,6 +123918,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1420066086
 GameObject:
@@ -123113,6 +124029,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1421525755
 GameObject:
@@ -123230,6 +124147,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1423776892
 GameObject:
@@ -123436,6 +124354,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1428711970
 GameObject:
@@ -123669,6 +124588,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 13-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1433757127
 GameObject:
@@ -123717,6 +124637,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1433909640
 GameObject:
@@ -123928,6 +124849,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 16-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1435796452
 GameObject:
@@ -124008,6 +124930,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1437244787
 GameObject:
@@ -124150,6 +125073,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1437490185
 GameObject:
@@ -124606,6 +125530,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1440744476
 GameObject:
@@ -124654,6 +125579,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1442608060
 GameObject:
@@ -124702,6 +125628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1443118775
 GameObject:
@@ -124844,6 +125771,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1446810918
 GameObject:
@@ -124986,6 +125914,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1449110876
 GameObject:
@@ -125158,6 +126087,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1452206938
 GameObject:
@@ -125300,6 +126230,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1453784121
 GameObject:
@@ -125566,6 +126497,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1460184765
 GameObject:
@@ -125683,6 +126615,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1462797152
 GameObject:
@@ -125731,6 +126664,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1463233844
 GameObject:
@@ -125965,6 +126899,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1466476956
 GameObject:
@@ -126013,6 +126948,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1467023490
 GameObject:
@@ -126061,6 +126997,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1467054727
 GameObject:
@@ -126230,6 +127167,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 15-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1469774764
 GameObject:
@@ -126402,6 +127340,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1470842986
 GameObject:
@@ -126698,6 +127637,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1474120731
 GameObject:
@@ -127129,6 +128069,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1479726232
 GameObject:
@@ -127546,6 +128487,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 08-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1483533721
 GameObject:
@@ -127688,6 +128630,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1486378640
 GameObject:
@@ -127798,6 +128741,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1487091931
 GameObject:
@@ -128004,6 +128948,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1488983640
 GameObject:
@@ -128208,6 +129153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1494649913
 GameObject:
@@ -128520,6 +129466,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1499071710
 GameObject:
@@ -128595,6 +129542,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 02-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1499411170
 GameObject:
@@ -128675,6 +129623,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1500651594
 GameObject:
@@ -128847,6 +129796,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1501147833
 GameObject:
@@ -129019,6 +129969,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1504255979
 GameObject:
@@ -129067,6 +130018,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1505316163
 GameObject:
@@ -129115,6 +130067,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1505966763
 GameObject:
@@ -129225,6 +130178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1507331368
 GameObject:
@@ -130199,6 +131153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1517729965
 GameObject:
@@ -130279,6 +131234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1519460683
 GameObject:
@@ -130327,6 +131283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1519518034
 GameObject:
@@ -130573,6 +131530,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1521287245
 GameObject:
@@ -130742,6 +131700,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 04-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1521742504
 GameObject:
@@ -130946,6 +131905,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1526405040
 GameObject:
@@ -130994,6 +131954,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1527480981
 GameObject:
@@ -131042,6 +132003,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1527777339
 GameObject:
@@ -131152,6 +132114,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1527805252
 GameObject:
@@ -131200,6 +132163,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1529309662
 GameObject:
@@ -131781,6 +132745,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1533953627
 GameObject:
@@ -131829,6 +132794,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1534166264
 GameObject:
@@ -131939,6 +132905,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1535278480
 GameObject:
@@ -132170,6 +133137,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1537391497
 GameObject:
@@ -132218,6 +133186,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1538100542
 GameObject:
@@ -132233,7 +133202,7 @@ GameObject:
   - component: {fileID: 1538100544}
   - component: {fileID: 1538100543}
   - component: {fileID: 1538100548}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Package (15)
   m_TagString: Package
   m_Icon: {fileID: 0}
@@ -132418,6 +133387,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1538666560
 GameObject:
@@ -132466,6 +133436,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1539584161
 GameObject:
@@ -132638,6 +133609,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1540794488
 GameObject:
@@ -132934,6 +133906,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1543542207
 GameObject:
@@ -133081,6 +134054,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1545808166
 GameObject:
@@ -133156,6 +134130,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 17-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1546320581
 GameObject:
@@ -133298,6 +134273,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1548325274
 GameObject:
@@ -133913,6 +134889,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1554306963
 GameObject:
@@ -133988,6 +134965,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 04-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1554485404
 GameObject:
@@ -134036,6 +135014,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1554491668
 GameObject:
@@ -134146,6 +135125,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1554899624
 GameObject:
@@ -134253,6 +135233,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1555413417
 GameObject:
@@ -134955,6 +135936,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1564682369
 GameObject:
@@ -135191,6 +136173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1568091938
 GameObject:
@@ -135271,6 +136254,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1569209516
 GameObject:
@@ -135445,6 +136429,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1570411194
 GameObject:
@@ -135493,6 +136478,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1572027744
 GameObject:
@@ -135665,6 +136651,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1573170981
 GameObject:
@@ -135713,6 +136700,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1575030252
 GameObject:
@@ -135850,6 +136838,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 12-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1577050763
 GameObject:
@@ -136302,6 +137291,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1583104798
 GameObject:
@@ -136350,6 +137340,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1584038211
 GameObject:
@@ -136470,7 +137461,7 @@ Transform:
   m_GameObject: {fileID: 1584660697}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.4, y: -0.12200004, z: -4.5299997}
+  m_LocalPosition: {x: -9.4, y: -0.12200004, z: -6.32}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -136651,6 +137642,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1589143565
 GameObject:
@@ -137320,6 +138312,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1594758787
 GameObject:
@@ -137462,6 +138455,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1597730993
 GameObject:
@@ -138301,6 +139295,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1605838046
 GameObject:
@@ -138523,6 +139518,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 09-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1607382376
 GameObject:
@@ -138571,6 +139567,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1607932156
 GameObject:
@@ -138837,6 +139834,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1612760567
 GameObject:
@@ -139246,6 +140244,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1618437192
 GameObject:
@@ -139544,6 +140543,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1620859955
 GameObject:
@@ -139592,6 +140592,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1621460020
 GameObject:
@@ -139764,6 +140765,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1624847138
 GameObject:
@@ -139812,6 +140814,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1625327458
 GameObject:
@@ -139922,6 +140925,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1625493174
 GameObject:
@@ -139970,6 +140974,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1625888743
 GameObject:
@@ -140080,6 +141085,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1627190359
 GameObject:
@@ -140187,6 +141193,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 02-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1628075218
 GameObject:
@@ -140458,6 +141465,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1629757964
 GameObject:
@@ -140602,6 +141610,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1630715878
 GameObject:
@@ -140650,6 +141659,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1631202937
 GameObject:
@@ -140698,6 +141708,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1632611576
 GameObject:
@@ -140993,6 +142004,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 06-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1637209247
 GameObject:
@@ -141227,6 +142239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1638990006
 GameObject:
@@ -141275,6 +142288,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1640926782
 GameObject:
@@ -141385,6 +142399,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1643238697
 GameObject:
@@ -141495,6 +142510,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1645266220
 GameObject:
@@ -141605,6 +142621,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1646646840
 GameObject:
@@ -141680,6 +142697,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 14-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1647825992
 GameObject:
@@ -141755,6 +142773,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 13-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1650138604
 GameObject:
@@ -141989,6 +143008,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1652092481
 GameObject:
@@ -142037,6 +143057,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1653064252
 GameObject:
@@ -142303,6 +143324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1656668318
 GameObject:
@@ -142351,6 +143373,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1656767458
 GameObject:
@@ -142377,7 +143400,7 @@ Transform:
   m_GameObject: {fileID: 1656767458}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.6, z: 0}
+  m_LocalPosition: {x: 0, y: 1.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -142431,6 +143454,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1657944415
 GameObject:
@@ -142479,6 +143503,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1659197036
 GameObject:
@@ -142527,6 +143552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1659237947
 GameObject:
@@ -142637,6 +143663,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1660525606
 GameObject:
@@ -142841,6 +143868,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1662934535
 GameObject:
@@ -142983,6 +144011,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1663250558
 GameObject:
@@ -143192,6 +144221,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1666540888
 GameObject:
@@ -143272,6 +144302,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1668153781
 GameObject:
@@ -143538,6 +144569,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1676729154
 GameObject:
@@ -143712,6 +144744,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1679147208
 GameObject:
@@ -143822,6 +144855,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1680183522
 GameObject:
@@ -143870,6 +144904,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1680293990
 GameObject:
@@ -143918,6 +144953,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1681537202
 GameObject:
@@ -144028,6 +145064,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1684643271
 GameObject:
@@ -144170,6 +145207,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1685827699
 GameObject:
@@ -144466,6 +145504,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1688784653
 GameObject:
@@ -144737,6 +145776,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1690394935
 GameObject:
@@ -144785,6 +145825,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1691326988
 GameObject:
@@ -144895,6 +145936,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1692153386
 GameObject:
@@ -144943,6 +145985,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1692530040
 GameObject:
@@ -145209,6 +146252,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1694287380
 GameObject:
@@ -145445,6 +146489,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1697971355
 GameObject:
@@ -145555,6 +146600,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1699377967
 GameObject:
@@ -145630,6 +146676,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 16-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1699734065
 GameObject:
@@ -145678,6 +146725,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1701607431
 GameObject:
@@ -145897,6 +146945,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1703571190
 GameObject:
@@ -146252,6 +147301,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 07-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1707520618
 GameObject:
@@ -146337,6 +147387,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1708582830
 GameObject:
@@ -146385,6 +147436,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1709482231
 GameObject:
@@ -146433,6 +147485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1709966468
 GameObject:
@@ -146791,6 +147844,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1712654793
 GameObject:
@@ -146866,6 +147920,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 11-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1713494727
 GameObject:
@@ -146914,6 +147969,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1713743543
 GameObject:
@@ -147098,6 +148154,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 11-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1715030738
 GameObject:
@@ -147146,6 +148203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1715214400
 GameObject:
@@ -147194,6 +148252,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1715858742
 GameObject:
@@ -147242,6 +148301,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1717261274
 GameObject:
@@ -147414,6 +148474,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1721301094
 GameObject:
@@ -147956,6 +149017,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1726462355
 GameObject:
@@ -148004,6 +149066,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1727839060
 GameObject:
@@ -148052,6 +149115,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1728830614
 GameObject:
@@ -148100,6 +149164,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1729248087
 GameObject:
@@ -148148,6 +149213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1729320498
 GameObject:
@@ -148196,6 +149262,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1729415893
 GameObject:
@@ -148417,6 +149484,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1731915451
 GameObject:
@@ -148607,6 +149675,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1734861653
 GameObject:
@@ -149098,6 +150167,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1738433186
 GameObject:
@@ -149178,6 +150248,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1739284944
 GameObject:
@@ -149414,6 +150485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1742459048
 GameObject:
@@ -149462,6 +150534,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1743241280
 GameObject:
@@ -149510,6 +150583,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1744730471
 GameObject:
@@ -149838,6 +150912,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1747242178
 GameObject:
@@ -149871,6 +150946,59 @@ Transform:
   - {fileID: 1049751363}
   m_Father: {fileID: 1033862570}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1747537352
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1747537353}
+  - component: {fileID: 1747537354}
+  m_Layer: 0
+  m_Name: Front
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1747537353
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747537352}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.538, z: 0.648}
+  m_LocalScale: {x: 0.5266466, y: 0.026557, z: 0.46775144}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 567338859}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &1747537354
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1747537352}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1748775568
 GameObject:
   m_ObjectHideFlags: 0
@@ -150074,6 +151202,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1752150407
 GameObject:
@@ -150417,6 +151546,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1757007126
 GameObject:
@@ -150616,6 +151746,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 17-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1759513481
 GameObject:
@@ -151318,6 +152449,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1764340962
 GameObject:
@@ -151963,6 +153095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1767556481
 GameObject:
@@ -152011,6 +153144,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1768306656
 GameObject:
@@ -152433,6 +153567,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1774332580
 GameObject:
@@ -152543,6 +153678,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1775211714
 GameObject:
@@ -152591,6 +153727,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1775292791
 GameObject:
@@ -152639,6 +153776,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1775595257
 GameObject:
@@ -152719,6 +153857,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1775890491
 GameObject:
@@ -152829,6 +153968,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1776344157
 GameObject:
@@ -153033,6 +154173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1780770836
 GameObject:
@@ -153170,6 +154311,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 17-03-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1781542163
 GameObject:
@@ -153250,6 +154392,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1783130488
 GameObject:
@@ -153563,6 +154706,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1785998768
 GameObject:
@@ -153713,7 +154857,7 @@ Transform:
   m_GameObject: {fileID: 1788077076}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.977, y: -0.12200004, z: 3.89}
+  m_LocalPosition: {x: 8.977, y: -0.12200004, z: 5.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -153847,6 +154991,37 @@ Transform:
   - {fileID: 495208466}
   m_Father: {fileID: 864868383}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1791844878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1791844879}
+  m_Layer: 0
+  m_Name: CartHandle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1791844879
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1791844878}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.7016039, y: 0.0000000023283064, z: 0.0000000023283064, w: 0.71256727}
+  m_LocalPosition: {x: -0.0069999555, y: -0.67500037, z: 1.077}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 567338859}
+  m_LocalEulerAnglesHint: {x: -89.112, y: 0, z: 0}
 --- !u!1 &1791994121
 GameObject:
   m_ObjectHideFlags: 0
@@ -153956,6 +155131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1793539061
 GameObject:
@@ -154004,6 +155180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1794776047
 GameObject:
@@ -154277,6 +155454,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1799972805
 GameObject:
@@ -154325,6 +155503,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1800449486
 GameObject:
@@ -154373,6 +155552,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1801722670
 GameObject:
@@ -154436,6 +155616,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1801722670}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1802060878
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1802060879}
+  - component: {fileID: 1802060880}
+  m_Layer: 0
+  m_Name: Side-R
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1802060879
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802060878}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.0052845175, y: 0.00021418926, z: -0.040505793, w: 0.9991653}
+  m_LocalPosition: {x: -0.31000012, y: 0.032000385, z: 0.648}
+  m_LocalScale: {x: 0.022171628, y: 1, z: 0.541834}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 567338859}
+  m_LocalEulerAnglesHint: {x: 0.606, y: 0, z: -4.643}
+--- !u!65 &1802060880
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802060878}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1802840786
 GameObject:
   m_ObjectHideFlags: 0
@@ -154483,6 +155716,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1803300945
 GameObject:
@@ -154739,8 +155973,8 @@ Transform:
   m_GameObject: {fileID: 1810038720}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 5.14, y: 1.51, z: -16.45}
-  m_LocalScale: {x: 3, y: 0.3, z: 39.25598}
+  m_LocalPosition: {x: 5.14, y: 2.81, z: -16.45}
+  m_LocalScale: {x: 5.811681, y: 0.3, z: 39.25598}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -155109,6 +156343,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1815182254
 GameObject:
@@ -155997,6 +157232,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1825991993
 GameObject:
@@ -156169,6 +157405,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1828215858
 GameObject:
@@ -156373,6 +157610,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1833164169
 GameObject:
@@ -156483,6 +157721,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1833464997
 GameObject:
@@ -156593,6 +157832,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1833725286
 GameObject:
@@ -156827,6 +158067,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1840396411
 GameObject:
@@ -156937,6 +158178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1841105154
 GameObject:
@@ -157074,6 +158316,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 17-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1842056905
 GameObject:
@@ -157622,6 +158865,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1850353984
 GameObject:
@@ -157732,6 +158976,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1852191697
 GameObject:
@@ -157780,6 +159025,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1852909971
 GameObject:
@@ -157860,6 +159106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1854672524
 GameObject:
@@ -158440,6 +159687,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1865401846
 GameObject:
@@ -158939,6 +160187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1872175053
 GameObject:
@@ -158987,6 +160236,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1873442500
 GameObject:
@@ -159035,6 +160285,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1874506982
 GameObject:
@@ -159457,6 +160708,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1880594192
 GameObject:
@@ -159505,6 +160757,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1880815712
 GameObject:
@@ -159771,6 +161024,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1882971988
 GameObject:
@@ -159819,6 +161073,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1882986252
 GameObject:
@@ -160508,6 +161763,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1891652678
 GameObject:
@@ -161001,6 +162257,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1895879983
 GameObject:
@@ -161388,6 +162645,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 07-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1900887367
 GameObject:
@@ -161463,6 +162721,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 10-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1901139850
 GameObject:
@@ -161511,6 +162770,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1901249249
 GameObject:
@@ -161559,6 +162819,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1901415917
 GameObject:
@@ -161768,6 +163029,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1906357257
 GameObject:
@@ -162071,6 +163333,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1910874577
 GameObject:
@@ -162213,6 +163476,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1911559352
 GameObject:
@@ -162320,6 +163584,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 06-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1912671059
 GameObject:
@@ -162492,6 +163757,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1913330151
 GameObject:
@@ -162726,6 +163992,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1915585003
 GameObject:
@@ -163024,6 +164291,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1918580362
 GameObject:
@@ -163228,6 +164496,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1921340034
 GameObject:
@@ -163338,6 +164607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1922857215
 GameObject:
@@ -163448,6 +164718,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1923853792
 GameObject:
@@ -163684,6 +164955,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 14-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1926701788
 GameObject:
@@ -164018,6 +165290,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1930602513
 GameObject:
@@ -164961,6 +166234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1938969328
 GameObject:
@@ -165195,6 +166469,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1941684182
 GameObject:
@@ -165275,6 +166550,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1944664506
 GameObject:
@@ -165826,6 +167102,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1950127593
 GameObject:
@@ -166032,6 +167309,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 11-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1952782136
 GameObject:
@@ -166080,6 +167358,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1953343796
 GameObject:
@@ -166165,6 +167444,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1956654389
 GameObject:
@@ -166369,6 +167649,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1960449342
 GameObject:
@@ -166417,6 +167698,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1961449816
 GameObject:
@@ -166777,6 +168059,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1966350130
 GameObject:
@@ -166825,6 +168108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1966501242
 GameObject:
@@ -166873,6 +168157,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1967334899
 GameObject:
@@ -166921,6 +168206,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1967725834
 GameObject:
@@ -167001,7 +168287,61 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
+--- !u!1 &1968007286
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1968007287}
+  - component: {fileID: 1968007288}
+  m_Layer: 0
+  m_Name: Back
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1968007287
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968007286}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.14151564, y: -0, z: -0, w: 0.9899361}
+  m_LocalPosition: {x: 0, y: -0.45399967, z: 0.648}
+  m_LocalScale: {x: 0.5266466, y: 0.026557, z: 0.7658495}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 567338859}
+  m_LocalEulerAnglesHint: {x: 16.271, y: 0, z: 0}
+--- !u!65 &1968007288
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968007286}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1968157062
 GameObject:
   m_ObjectHideFlags: 0
@@ -167267,6 +168607,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1969506956
 GameObject:
@@ -167377,6 +168718,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1970841921
 GameObject:
@@ -167440,6 +168782,59 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1970841921}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1970904973
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1970904974}
+  - component: {fileID: 1970904975}
+  m_Layer: 0
+  m_Name: BasketFloor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1970904974
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1970904973}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.06876281, y: -0, z: -0, w: 0.9976331}
+  m_LocalPosition: {x: 0, y: 0.086, z: 0.361}
+  m_LocalScale: {x: 0.54167, y: 0.9133677, z: -0.035823215}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 567338859}
+  m_LocalEulerAnglesHint: {x: 7.886, y: 0, z: 0}
+--- !u!65 &1970904975
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1970904973}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1971799688
 GameObject:
   m_ObjectHideFlags: 0
@@ -167589,7 +168984,7 @@ Transform:
   m_GameObject: {fileID: 1972407906}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.12200004, z: -8}
+  m_LocalPosition: {x: 0, y: -0.12200004, z: -10.20715}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -167703,6 +169098,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 05-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1978103930
 GameObject:
@@ -167813,6 +169209,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1980953277
 GameObject:
@@ -167923,6 +169320,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1981642184
 GameObject:
@@ -168033,6 +169431,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1984348667
 GameObject:
@@ -168205,6 +169604,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1986005522
 GameObject:
@@ -168563,6 +169963,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1988189113
 GameObject:
@@ -168735,6 +170136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1989748245
 GameObject:
@@ -168783,6 +170185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1990002939
 GameObject:
@@ -168893,6 +170296,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1991521861
 GameObject:
@@ -169030,6 +170434,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 04-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1993089699
 GameObject:
@@ -169078,6 +170483,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1993708840
 GameObject:
@@ -169588,6 +170994,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1997110385
 GameObject:
@@ -169762,6 +171169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &1999545988
 GameObject:
@@ -170000,6 +171408,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 16-01-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2002659546
 GameObject:
@@ -170370,6 +171779,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 13-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2007434082
 GameObject:
@@ -170418,6 +171828,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2008246938
 GameObject:
@@ -170622,6 +172033,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2010346747
 GameObject:
@@ -170670,6 +172082,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2010404573
 GameObject:
@@ -170812,6 +172225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2014966077
 GameObject:
@@ -170892,6 +172306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2015685778
 GameObject:
@@ -171002,6 +172417,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2017052294
 GameObject:
@@ -171295,6 +172711,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 07-01-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2019068133
 GameObject:
@@ -171402,6 +172819,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 13-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2021834478
 GameObject:
@@ -171512,6 +172930,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2022689578
 GameObject:
@@ -171560,6 +172979,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2022816310
 GameObject:
@@ -171754,6 +173174,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2024710808
 GameObject:
@@ -171834,6 +173255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2025234028
 GameObject:
@@ -172315,6 +173737,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2032300256
 GameObject:
@@ -172628,6 +174051,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2034429049
 GameObject:
@@ -172676,6 +174100,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2034696777
 GameObject:
@@ -172751,6 +174176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 06-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2035055822
 GameObject:
@@ -172893,6 +174319,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2037721253
 GameObject:
@@ -172941,6 +174368,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2037769754
 GameObject:
@@ -173160,6 +174588,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2039940222
 GameObject:
@@ -173768,6 +175197,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 06-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2047285455
 GameObject:
@@ -173816,6 +175246,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2047519302
 GameObject:
@@ -173864,6 +175295,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2047529995
 GameObject:
@@ -174006,6 +175438,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2048949895
 GameObject:
@@ -174304,6 +175737,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2052573318
 GameObject:
@@ -174352,6 +175786,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2053280079
 GameObject:
@@ -174551,6 +175986,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 10-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2054103547
 GameObject:
@@ -174636,6 +176072,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2054145698
 GameObject:
@@ -174995,6 +176432,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 16-02-R
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2059429017
 GameObject:
@@ -175137,6 +176575,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2060117535
 GameObject:
@@ -175185,6 +176624,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2060502905
 GameObject:
@@ -175233,6 +176673,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2060904813
 GameObject:
@@ -175390,6 +176831,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2062558453
 GameObject:
@@ -175500,6 +176942,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2066133650
 GameObject:
@@ -175771,6 +177214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2069528252
 GameObject:
@@ -175908,6 +177352,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 11-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2071057051
 GameObject:
@@ -175956,6 +177401,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2072424957
 GameObject:
@@ -176378,6 +177824,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2076009169
 GameObject:
@@ -176830,6 +178277,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2082547622
 GameObject:
@@ -176878,6 +178326,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2082673766
 GameObject:
@@ -177077,6 +178526,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 17-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2085170342
 GameObject:
@@ -177471,6 +178921,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2088716206
 GameObject:
@@ -177519,6 +178970,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2088985208
 GameObject:
@@ -177723,6 +179175,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2091338793
 GameObject:
@@ -178167,6 +179620,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2096125589
 GameObject:
@@ -178371,6 +179825,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2099409952
 GameObject:
@@ -178745,6 +180200,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2103036302
 GameObject:
@@ -178793,6 +180249,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2103533852
 GameObject:
@@ -179128,6 +180585,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2107163915
 GameObject:
@@ -179176,6 +180634,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2109265757
 GameObject:
@@ -179256,6 +180715,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2111397652
 GameObject:
@@ -179455,6 +180915,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 03-03-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2112048623
 GameObject:
@@ -179928,6 +181389,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2118030225
 GameObject:
@@ -180226,6 +181688,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2123791790
 GameObject:
@@ -180648,6 +182111,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2126587802
 GameObject:
@@ -181162,6 +182626,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2132514923
 GameObject:
@@ -181210,6 +182675,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2135242477
 GameObject:
@@ -181290,6 +182756,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2135856206
 GameObject:
@@ -181338,6 +182805,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2137350406
 GameObject:
@@ -181413,6 +182881,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 01-02-L
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2138488697
 GameObject:
@@ -181461,6 +182930,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2139287132
 GameObject:
@@ -181509,6 +182979,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2140119218
 GameObject:
@@ -181844,6 +183315,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2143054191
 GameObject:
@@ -181986,6 +183458,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2143997957
 GameObject:
@@ -182128,6 +183601,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   slotID: 
   isOccupied: 0
+  isClaimed: 0
   currentPackage: {fileID: 0}
 --- !u!1 &2146013633
 GameObject:
@@ -182190,3 +183664,4 @@ SceneRoots:
   - {fileID: 775504550}
   - {fileID: 397363464}
   - {fileID: 2114139815}
+  - {fileID: 504136828}

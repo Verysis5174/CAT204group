@@ -12,6 +12,13 @@ public class CustomerAI : MonoBehaviour
     private Transform checkoutZone;
     private Transform playerTransform;
     private TextMeshPro textBubble;
+    private TextMeshPro patienceBubble;
+    private float helpWaitTime;
+    private bool leftBecauseOfWait;
+
+    private const float HelpWaitLimit = 30f;
+    private const float PatienceWarningTime = 10f;
+    private const float AngryWarningTime = 20f;
     private Vector3 homePosition;
     private Transform entrancePoint;
 
@@ -31,6 +38,12 @@ public class CustomerAI : MonoBehaviour
     private float wanderTimer = 4f;
     private Vector3 wanderTargetPos;
 
+    // ===== 侧步绕行相关（新增） =====
+    private Vector3 lastCheckPos;
+    private float stuckTimer = 0f;
+    private float sideStepTimer = 0f;
+    private Vector3 sideStepDir = Vector3.zero;
+
     public void Setup(CustomerType type, string slotID, Package pkg, Transform checkout, Transform player, Vector3 spawnPos, Transform entrance)
     {
         customerType = type;
@@ -44,7 +57,7 @@ public class CustomerAI : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         if (rb == null) rb = gameObject.AddComponent<Rigidbody>();
         rb.isKinematic = true;
-        rb.useGravity = false; // 平时不开启重力
+        rb.useGravity = false;
 
         col = GetComponent<Collider>();
         if (col == null) col = gameObject.AddComponent<CapsuleCollider>();
@@ -59,7 +72,20 @@ public class CustomerAI : MonoBehaviour
         textBubble.fontSize = 2;
         textBubble.color = Color.black;
 
+        if (customerType == CustomerType.NeedsHelpAtDoor || customerType == CustomerType.FollowsPlayer)
+        {
+            GameObject patienceObject = new GameObject("PatienceBubble");
+            patienceObject.transform.SetParent(transform, false);
+            patienceObject.transform.localPosition = new Vector3(0f, 2.65f, 0f);
+
+            patienceBubble = patienceObject.AddComponent<TextMeshPro>();
+            patienceBubble.alignment = TextAlignmentOptions.Center;
+            patienceBubble.fontSize = 2f;
+            patienceObject.SetActive(false);
+        }
+
         currentState = AIState.MoveToEntrance;
+        lastCheckPos = spawnPos;   // ← 新增：初始化卡住检测基准点
 
         if (customerType == CustomerType.SelfService) textBubble.text = $"Self Pickup\n{wantedSlotID}";
         else if (customerType == CustomerType.NeedsHelpAtDoor) textBubble.text = $"Need Help\n{wantedSlotID}";
@@ -74,7 +100,6 @@ public class CustomerAI : MonoBehaviour
 
         if (currentState == AIState.Thrown)
         {
-            // 【修复】落地判定：只要在地面附近（Y < 1.5）且速度变慢，或者时间超过2.5秒，就爬起来
             if (Time.time - thrownTime > 2.5f || (transform.position.y <= 1.5f && rb.velocity.magnitude < 1.0f))
             {
                 StopBeingThrown();
@@ -133,6 +158,13 @@ public class CustomerAI : MonoBehaviour
 
             case AIState.MoveToPlayer:
             case AIState.WaitForPlayer:
+                helpWaitTime += Time.deltaTime;
+                if (helpWaitTime >= HelpWaitLimit)
+                {
+                    LeaveBecauseOfWait();
+                    break;
+                }
+
                 HandleHelpStates();
                 break;
 
@@ -179,6 +211,63 @@ public class CustomerAI : MonoBehaviour
                 if (Vector3.Distance(transform.position, leaveTarget) < 1.5f) Destroy(gameObject);
                 break;
         }
+    }
+
+    private void LeaveBecauseOfWait()
+    {
+        leftBecauseOfWait = true;
+        currentState = AIState.Leave;
+        textBubble.text = string.Empty;
+
+        if (targetPackage == null)
+            return;
+
+        foreach (ShelfSlot slot in FindObjectsOfType<ShelfSlot>())
+        {
+            if (slot.currentPackage == targetPackage.gameObject)
+            {
+                slot.isClaimed = false;
+                break;
+            }
+        }
+    }
+
+    private void LateUpdate()
+    {
+        // Keep the existing request text facing the camera, like the patience text.
+        Camera view = Camera.main;
+        if (view != null && textBubble != null)
+            textBubble.transform.rotation = view.transform.rotation;
+
+        if (patienceBubble == null)
+            return;
+
+        bool isWaitingForHelp = currentState == AIState.MoveToPlayer
+            || currentState == AIState.WaitForPlayer;
+        bool showPatience = leftBecauseOfWait
+            || (isWaitingForHelp && helpWaitTime >= PatienceWarningTime);
+
+        patienceBubble.gameObject.SetActive(showPatience);
+        if (!showPatience)
+            return;
+
+        if (leftBecauseOfWait)
+        {
+            patienceBubble.text = "I waited too long!";
+            patienceBubble.color = Color.red;
+        }
+        else
+        {
+            int secondsLeft = Mathf.CeilToInt(HelpWaitLimit - helpWaitTime);
+            bool isAngry = helpWaitTime >= AngryWarningTime;
+            patienceBubble.text = isAngry
+                ? $"Angry: {secondsLeft}s"
+                : $"Getting impatient: {secondsLeft}s";
+            patienceBubble.color = isAngry ? Color.red : new Color(1f, 0.55f, 0f);
+        }
+
+        if (view != null)
+            patienceBubble.transform.rotation = view.transform.rotation;
     }
 
     private void EnterPostEntranceState()
@@ -244,7 +333,7 @@ public class CustomerAI : MonoBehaviour
         if (rb != null)
         {
             rb.isKinematic = false;
-            rb.useGravity = true; // 【修复】确保扔出去时受重力影响，会往下掉
+            rb.useGravity = true;
             rb.velocity = Vector3.zero;
             rb.AddForce(force, ForceMode.Impulse);
             rb.AddTorque(Random.insideUnitSphere * 15f, ForceMode.Impulse);
@@ -265,7 +354,6 @@ public class CustomerAI : MonoBehaviour
             rb.useGravity = false;
         }
 
-        // 【修复】安全网：如果不知道为什么飞太高了，强行拉回地面，防止悬浮
         if (transform.position.y > 2.0f)
         {
             transform.position = new Vector3(transform.position.x, 1.0f, transform.position.z);
@@ -463,26 +551,103 @@ public class CustomerAI : MonoBehaviour
             }
         }
         stareTimer = 6f;
-        textBubble.text = $"Help me!\n{wantedSlotID}";
+        if (currentState == AIState.MoveToPlayer)
+            textBubble.text = $"Help me!\n{wantedSlotID}";
         isStaring = false;
     }
 
+    // ============================================================
+    // MoveTowards：方案 A（Default 层）+ 沿墙滑 + 卡住检测 + 侧步绕行
+    // ============================================================
     void MoveTowards(Vector3 targetPos, float speed = 3f)
     {
         Vector3 dir = (targetPos - transform.position).normalized;
         dir.y = 0;
-        transform.position += dir * Time.deltaTime * speed;
+        if (dir.sqrMagnitude < 0.0001f) return;
+
+        Vector3 origin = transform.position + Vector3.up * 0.9f;
+        float checkRadius = 0.35f;
+        int obstacleMask = LayerMask.GetMask("Default");
+        float frameMove = speed * Time.deltaTime;
+
+        // ========== 阶段 1：侧步绕行中 ==========
+        if (sideStepTimer > 0f)
+        {
+            sideStepTimer -= Time.deltaTime;
+
+            float sideDist = 3f * Time.deltaTime + 0.05f;
+            if (!Physics.SphereCast(origin, checkRadius, sideStepDir, out _, sideDist, obstacleMask, QueryTriggerInteraction.Ignore))
+            {
+                transform.position += sideStepDir * 3f * Time.deltaTime;
+            }
+            else
+            {
+                sideStepDir = -sideStepDir;
+                sideStepTimer = Mathf.Min(sideStepTimer, 0.3f);
+            }
+
+            transform.LookAt(new Vector3(targetPos.x, transform.position.y, targetPos.z));
+            lastCheckPos = transform.position;
+            return;
+        }
+
+        // ========== 阶段 2：常规前进 + 沿墙滑 ==========
+        Vector3 moveDir = dir;
+        float checkDist = frameMove + 0.05f;
+
+        if (Physics.SphereCast(origin, checkRadius, dir, out RaycastHit hit, checkDist, obstacleMask, QueryTriggerInteraction.Ignore))
+        {
+            Vector3 slideDir = Vector3.ProjectOnPlane(dir, hit.normal).normalized;
+            slideDir.y = 0;
+
+            if (slideDir.sqrMagnitude < 0.01f ||
+                Physics.SphereCast(origin, checkRadius, slideDir, out _, checkDist, obstacleMask, QueryTriggerInteraction.Ignore))
+            {
+                moveDir = Vector3.zero;
+            }
+            else
+            {
+                moveDir = slideDir;
+            }
+        }
+
+        transform.position += moveDir * frameMove;
         transform.LookAt(new Vector3(targetPos.x, transform.position.y, targetPos.z));
+
+        // ========== 阶段 3：卡住检测 ==========
+        float actual = (transform.position - lastCheckPos).magnitude;
+
+        if (actual < frameMove * 0.3f)
+        {
+            stuckTimer += Time.deltaTime;
+
+            if (stuckTimer > 0.4f)
+            {
+                Vector3 right = Vector3.Cross(Vector3.up, dir).normalized;
+                Vector3 left = -right;
+
+                bool rightBlocked = Physics.SphereCast(origin, checkRadius, right, out _, 1.2f, obstacleMask, QueryTriggerInteraction.Ignore);
+
+                sideStepDir = rightBlocked ? left : right;
+                sideStepTimer = 0.6f;
+                stuckTimer = 0f;
+            }
+        }
+        else
+        {
+            stuckTimer = 0f;
+        }
+
+        lastCheckPos = transform.position;
     }
 
     void TakePackage(Package pkg)
     {
-        targetPackage = pkg;
-        pkg.holder = this;
         pkg.currentState = PackageState.HeldByCustomer;
+        pkg.holder = this;                     // ← 关键：标记包裹在本顾客身上
 
-        Rigidbody pkgRb = pkg.GetComponent<Rigidbody>();
-        if (pkgRb != null) pkgRb.isKinematic = true;
+        Rigidbody rb = pkg.GetComponent<Rigidbody>();
+        if (rb != null) rb.isKinematic = true;
 
         pkg.transform.SetParent(transform);
         pkg.transform.localPosition = new Vector3(0, 1f, 0.5f);
@@ -494,6 +659,7 @@ public class CustomerAI : MonoBehaviour
             {
                 slot.isOccupied = false;
                 slot.currentPackage = null;
+                slot.isClaimed = false;
                 break;
             }
         }
@@ -509,7 +675,7 @@ public class CustomerAI : MonoBehaviour
 
     public bool TryReceiveFromPlayer(PlayerController pc)
     {
-        if (giveCooldown > 0) return false;
+        if (giveCooldown > 0 || leftBecauseOfWait) return false;
         Package heldPkg = pc.GetHeldPackage();
         if (heldPkg != null && heldPkg.targetSlotID == wantedSlotID)
         {

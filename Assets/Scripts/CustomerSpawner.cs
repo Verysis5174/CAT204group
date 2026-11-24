@@ -9,27 +9,51 @@ public class CustomerSpawner : MonoBehaviour
     [Header("生成与进门")]
     public BoxCollider spawnArea;
     public Transform entrancePoint;
-    public float spawnInterval = 10f;
-    private float timer;
+
+    [Header("顾客生成时间（秒）")]
+    [SerializeField, Min(0f)] private float firstSpawnDelay = 60f;
+    [SerializeField, Min(0.1f)] private float minSpawnInterval = 2f;
+    [SerializeField, Min(0.1f)] private float maxSpawnInterval = 30f;
+
+    private float nextSpawnTime;
+
+    void Start()
+    {
+        nextSpawnTime = Time.time + firstSpawnDelay;
+    }
 
     void Update()
     {
-        timer += Time.deltaTime;
-        if (timer >= spawnInterval)
+        if (Time.time < nextSpawnTime)
+            return;
+
+        int roll = Random.Range(0, 100);
+        int customerCount = 1;
+
+        if (roll >= 95)
+            customerCount = 3;
+        else if (roll >= 80)
+            customerCount = 2;
+
+        for (int i = 0; i < customerCount; i++)
         {
-            timer = 0;
-            SpawnCustomer();
+            // 没有包裹可认领时，结束这一批。
+            if (!TrySpawnCustomer())
+                break;
         }
+
+        float longestInterval = Mathf.Max(minSpawnInterval, maxSpawnInterval);
+        nextSpawnTime = Time.time + Random.Range(minSpawnInterval, longestInterval);
     }
 
-    void SpawnCustomer()
+    bool TrySpawnCustomer()
     {
         ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
         ShelfSlot targetSlot = null;
 
         foreach (var slot in allSlots)
         {
-            if (slot.isOccupied && slot.currentPackage != null)
+            if (slot.isOccupied && slot.currentPackage != null && !slot.isClaimed)
             {
                 targetSlot = slot;
                 break;
@@ -37,10 +61,10 @@ public class CustomerSpawner : MonoBehaviour
         }
 
         if (targetSlot == null)
-        {
-            Debug.Log("❌ 没找到已入库的包裹，停止生成。");
-            return;
-        }
+            return false;
+
+        // 同一批的下一位顾客会跳过这个包裹。
+        targetSlot.isClaimed = true;
 
         Vector3 spawnPos = new Vector3(0, 0, 10);
         if (spawnArea != null)
@@ -52,22 +76,8 @@ public class CustomerSpawner : MonoBehaviour
         }
 
         GameObject customerObj = Instantiate(customerPrefab, spawnPos, Quaternion.identity);
-        CustomerAI ai = customerObj.GetComponent<CustomerAI>();
-        if (ai == null) ai = customerObj.AddComponent<CustomerAI>();
-
-        // 【新增】决定顾客类型（概率控制）
-        CustomerType type;
-        float roll = Random.value; // 生成 0.0 到 1.0 之间的随机数
-
-        if (roll < 0.08f) // 8% 的概率生成小偷
-        {
-            type = CustomerType.Thief;
-        }
-        else
-        {
-            // 剩下的概率，在原来的 0, 1, 2 里面随机挑一个
-            type = (CustomerType)Random.Range(0, 3);
-        }
+        CustomerAI ai = customerObj.AddComponent<CustomerAI>();
+        CustomerType type = (CustomerType)Random.Range(0, 3);
 
         Transform randomCheckout = null;
         if (checkoutZones != null && checkoutZones.Length > 0)
@@ -76,6 +86,10 @@ public class CustomerSpawner : MonoBehaviour
             randomCheckout = checkoutZones[randomIndex];
         }
 
-        ai.Setup(type, targetSlot.slotID, targetSlot.currentPackage.GetComponent<Package>(), randomCheckout, player, spawnPos, entrancePoint);
+        ai.Setup(
+            type, targetSlot.slotID, targetSlot.currentPackage.GetComponent<Package>(),
+            randomCheckout, player, spawnPos, entrancePoint);
+
+        return true;
     }
 }

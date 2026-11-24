@@ -50,7 +50,6 @@ public class PlayerController : MonoBehaviour
 
     private float pickupCooldown = 0f;
 
-    // 举起的顾客
     private CustomerAI carriedCustomer;
 
     void Start()
@@ -79,7 +78,7 @@ public class PlayerController : MonoBehaviour
     {
         if (pickupCooldown > 0) pickupCooldown -= Time.deltaTime;
 
-        Look(); // 【修复】补上了丢失的 Look 方法
+        Look();
         Move();
         HandleInteraction();
 
@@ -89,7 +88,6 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // 【修复】补上了视角控制
     void Look()
     {
         if (holdToLook && !Input.GetMouseButton(0)) return;
@@ -129,7 +127,6 @@ public class PlayerController : MonoBehaviour
 
         float currentSpeed = isCrouching ? crouchSpeed : (Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed);
 
-        // 如果举着顾客，速度减半
         if (carriedCustomer != null) currentSpeed *= 0.2f;
 
         controller.Move(move * currentSpeed * Time.deltaTime);
@@ -145,7 +142,6 @@ public class PlayerController : MonoBehaviour
     {
         if (cam == null) return;
 
-        // 如果举着顾客，按E放下，按Q扔出
         if (carriedCustomer != null)
         {
             rayDebug = "举着顾客！← 按 E 放下 | 按 Q 扔出";
@@ -156,10 +152,10 @@ public class PlayerController : MonoBehaviour
             }
             else if (Input.GetKeyDown(KeyCode.Q))
             {
-                carriedCustomer.BeThrown(cam.transform.forward * 4.5f + Vector3.up * 1f); // 抛物线扔出
+                carriedCustomer.BeThrown(cam.transform.forward * 4.5f + Vector3.up * 1f);
                 carriedCustomer = null;
             }
-            return; // 举着人的时候，不执行捡快递逻辑
+            return;
         }
 
         if (heldObject == null)
@@ -179,12 +175,9 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            // 没包裹，看看面前有没有人
-            // 【修复】这里改为 RaycastHit[]
             RaycastHit[] hits = Physics.SphereCastAll(cam.transform.position, 1f, cam.transform.forward, 2.5f);
             foreach (var hit in hits)
             {
-                // 【修复】改用 hit.transform 获取组件，避免过时警告
                 CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
                 if (ai != null && ai.currentState != CustomerAI.AIState.Carried && ai.currentState != CustomerAI.AIState.Thrown)
                 {
@@ -211,7 +204,6 @@ public class PlayerController : MonoBehaviour
             Collider[] hits = Physics.OverlapSphere(transform.position, 3f);
             foreach (var hit in hits)
             {
-                // 【修复】用 hit.transform
                 CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
                 if (ai != null && ai.TryReceiveFromPlayer(this))
                 {
@@ -255,7 +247,6 @@ public class PlayerController : MonoBehaviour
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
         if (Physics.SphereCast(ray, 0.5f, out RaycastHit hit, attackRange))
         {
-            // 【修复】用 hit.transform
             CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
             if (ai != null)
             {
@@ -307,6 +298,7 @@ public class PlayerController : MonoBehaviour
             {
                 slot.isOccupied = false;
                 slot.currentPackage = null;
+                slot.isClaimed = false;      // ← 本次唯一新增行
                 break;
             }
         }

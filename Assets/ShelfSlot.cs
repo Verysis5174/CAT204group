@@ -7,6 +7,7 @@ public class ShelfSlot : MonoBehaviour
 
     [Header("状态")]
     public bool isOccupied = false;
+    public bool isClaimed = false;   // 是否已被某个顾客认领
     public GameObject currentPackage;
 
     // 物理触发器：包裹掉进来就会触发
