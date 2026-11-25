@@ -126,24 +126,57 @@ public class CustomerSpawner : MonoBehaviour
 
     bool TrySpawnCustomer()
     {
-        ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
-        ShelfSlot targetSlot = null;
+        // 先决定生成哪种顾客。
+        CustomerType type;
 
-        foreach (var slot in allSlots)
+        if (Random.value < 0.08f)
+            type = CustomerType.Thief;
+        else
+            type = (CustomerType)Random.Range(0, 3);
+
+        ShelfSlot targetSlot = null;
+        Package targetPackage = null;
+        string targetSlotID = string.Empty;
+
+        // 普通顾客生成时就认领包裹。
+        // 小偷生成时不认领，等巡逻结束后再随机找已入库包裹。
+        if (type != CustomerType.Thief)
         {
-            if (slot.isOccupied && slot.currentPackage != null && !slot.isClaimed)
+            ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
+
+            foreach (var slot in allSlots)
             {
+                if (slot == null ||
+                    !slot.isOccupied ||
+                    slot.currentPackage == null ||
+                    slot.isClaimed)
+                {
+                    continue;
+                }
+
+                Package package = slot.currentPackage.GetComponent<Package>();
+
+                if (package == null ||
+                    !package.gameObject.activeInHierarchy ||
+                    package.holder != null)
+                {
+                    continue;
+                }
+
                 targetSlot = slot;
+                targetPackage = package;
                 break;
             }
+
+            if (targetSlot == null)
+                return false;
+
+            targetSlot.isClaimed = true;
+            targetSlotID = targetSlot.slotID;
         }
 
-        if (targetSlot == null)
-            return false;
-
-        targetSlot.isClaimed = true;
-
         Vector3 spawnPos = new Vector3(0, 0, 10);
+
         if (spawnArea != null)
         {
             Bounds bounds = spawnArea.bounds;
@@ -152,16 +185,13 @@ public class CustomerSpawner : MonoBehaviour
             spawnPos = new Vector3(randomX, bounds.min.y + 0.1f, randomZ);
         }
 
-        GameObject customerObj = Instantiate(customerPrefab, spawnPos, Quaternion.identity);
+        GameObject customerObj =
+            Instantiate(customerPrefab, spawnPos, Quaternion.identity);
+
         CustomerAI ai = customerObj.AddComponent<CustomerAI>();
 
-        CustomerType type;
-        if (Random.value < 0.08f)
-            type = CustomerType.Thief;
-        else
-            type = (CustomerType)Random.Range(0, 3);
-
         Transform randomCheckout = null;
+
         if (checkoutZones != null && checkoutZones.Length > 0)
         {
             int randomIndex = Random.Range(0, checkoutZones.Length);
@@ -170,14 +200,15 @@ public class CustomerSpawner : MonoBehaviour
 
         ai.Setup(
             type,
-            targetSlot.slotID,
-            targetSlot.currentPackage.GetComponent<Package>(),
+            targetSlotID,
+            targetPackage,
             randomCheckout,
             player,
             spawnPos,
             entrancePoint);
 
-        ai.SetClaimedSlot(targetSlot);
+        if (targetSlot != null)
+            ai.SetClaimedSlot(targetSlot);
 
         return true;
     }

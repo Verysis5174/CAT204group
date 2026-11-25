@@ -416,14 +416,86 @@ public class CustomerAI : MonoBehaviour
 
     private Vector3 GetThiefPatrolPoint()
     {
-        ShelfSlot[] slots = FindObjectsOfType<ShelfSlot>();
-        if (slots == null || slots.Length == 0)
-            return GetNearbyWanderPoint();
+        if (navAgent == null || !navAgent.enabled || !navAgent.isOnNavMesh)
+            return transform.position;
 
-        ShelfSlot slot = slots[Random.Range(0, slots.Length)];
-        Vector2 offset = Random.insideUnitCircle.normalized * Random.Range(1.25f, 2f);
-        return new Vector3(slot.transform.position.x + offset.x, transform.position.y,
-            slot.transform.position.z + offset.y);
+        ShelfSlot[] slots = FindObjectsOfType<ShelfSlot>();
+
+        // 先尝试找货架周围、并且有完整 NavMesh 路径可到达的位置。
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            Vector3 candidate;
+
+            if (slots.Length > 0)
+            {
+                ShelfSlot slot = slots[Random.Range(0, slots.Length)];
+
+                if (slot == null)
+                    continue;
+
+                Vector2 offset =
+                    Random.insideUnitCircle.normalized * Random.Range(1.25f, 2f);
+
+                candidate = new Vector3(
+                    slot.transform.position.x + offset.x,
+                    navAgent.nextPosition.y,
+                    slot.transform.position.z + offset.y);
+            }
+            else
+            {
+                Vector2 offset =
+                    Random.insideUnitCircle.normalized * Random.Range(2f, 4f);
+
+                candidate = new Vector3(
+                    transform.position.x + offset.x,
+                    navAgent.nextPosition.y,
+                    transform.position.z + offset.y);
+            }
+
+            if (NavMesh.SamplePosition(
+                    candidate,
+                    out NavMeshHit hit,
+                    2f,
+                    navAgent.areaMask))
+            {
+                NavMeshPath path = new NavMeshPath();
+
+                if (navAgent.CalculatePath(hit.position, path) &&
+                    path.status == NavMeshPathStatus.PathComplete)
+                {
+                    return hit.position;
+                }
+            }
+        }
+
+        // 货架附近没有合适路线时，尝试找小偷周围可到达的位置。
+        for (int attempt = 0; attempt < 12; attempt++)
+        {
+            Vector2 offset =
+                Random.insideUnitCircle.normalized * Random.Range(2f, 4f);
+
+            Vector3 candidate = new Vector3(
+                transform.position.x + offset.x,
+                navAgent.nextPosition.y,
+                transform.position.z + offset.y);
+
+            if (NavMesh.SamplePosition(
+                    candidate,
+                    out NavMeshHit hit,
+                    2f,
+                    navAgent.areaMask))
+            {
+                NavMeshPath path = new NavMeshPath();
+
+                if (navAgent.CalculatePath(hit.position, path) &&
+                    path.status == NavMeshPathStatus.PathComplete)
+                {
+                    return hit.position;
+                }
+            }
+        }
+
+        return navAgent.nextPosition;
     }
 
     private bool TryClaimAvailablePackage()
