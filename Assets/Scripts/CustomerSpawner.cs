@@ -17,6 +17,7 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField, Min(0.1f)] private float maxSpawnInterval = 30f;
 
     private float nextSpawnTime;
+    private bool isSpawnTimerStarted;
 
     void Start()
     {
@@ -24,7 +25,14 @@ public class CustomerSpawner : MonoBehaviour
             spawnArea.gameObject.AddComponent<CustomerSpawnArea>();
 
         GenerateRandomPickupCodes();
+    }
 
+    public void BeginSpawning()
+    {
+        if (isSpawnTimerStarted)
+            return;
+
+        isSpawnTimerStarted = true;
         nextSpawnTime = Time.time + firstSpawnDelay;
     }
 
@@ -92,6 +100,9 @@ public class CustomerSpawner : MonoBehaviour
 
     void Update()
     {
+        if (!isSpawnTimerStarted)
+            return;
+
         if (Time.time < nextSpawnTime)
             return;
 

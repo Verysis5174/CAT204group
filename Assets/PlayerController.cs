@@ -6,7 +6,10 @@ public class PlayerController : MonoBehaviour
     public Transform playerHoldPoint;
     public Package heldPackage;
     public GameObject scannerView;
+    public FlyerPageController flyerPageController;
+
     private bool hasScanner = false;
+    private Quaternion flyerOriginalRotation;
 
     public bool HasScanner
     {
@@ -54,10 +57,10 @@ public class PlayerController : MonoBehaviour
     private GameObject heldObject;
     private Rigidbody heldRb;
     private ScannerPickup highlightedScannerPickup;
+    private FlyerHighlight highlightedFlyer;
     private string rayDebug = "";
 
     private float pickupCooldown = 0f;
-
     private CustomerAI carriedCustomer;
 
     public bool IsCarryingCustomer
@@ -81,7 +84,9 @@ public class PlayerController : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         cam = GetComponentInChildren<Camera>();
-        if (cam == null) cam = Camera.main;
+
+        if (cam == null)
+            cam = Camera.main;
 
         if (cameraHolder == null && cam != null)
             cameraHolder = cam.transform.parent;
@@ -89,8 +94,10 @@ public class PlayerController : MonoBehaviour
         GameObject hp = new GameObject("HoldPoint");
         hp.transform.SetParent(cam.transform);
         hp.transform.localPosition = new Vector3(0, 0, 1.2f);
+
         holdPoint = hp.transform;
         playerHoldPoint = holdPoint;
+
         if (scannerView != null)
             scannerView.SetActive(IsScannerSelected);
 
@@ -103,7 +110,15 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (pickupCooldown > 0) pickupCooldown -= Time.deltaTime;
+        if (pickupCooldown > 0)
+            pickupCooldown -= Time.deltaTime;
+
+        if (flyerPageController != null && flyerPageController.IsOpen)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            return;
+        }
 
         HandleInventoryInput();
 
@@ -111,7 +126,9 @@ public class PlayerController : MonoBehaviour
         Move();
         HandleInteraction();
 
-        if (Input.GetMouseButtonDown(0) && Time.time >= nextAttackTime && carriedCustomer == null)
+        if (Input.GetMouseButtonDown(0) &&
+            Time.time >= nextAttackTime &&
+            carriedCustomer == null)
         {
             Attack();
         }
@@ -121,7 +138,7 @@ public class PlayerController : MonoBehaviour
     {
         CartGrab cartGrab = GetComponent<CartGrab>();
 
-        // 正拿着包裹、顾客或推车时，不切换手持道具
+        // 正拿着物体、顾客或推车时，不切换手持道具
         if (heldObject != null ||
             carriedCustomer != null ||
             (cartGrab != null && cartGrab.IsHoldingCart))
@@ -148,29 +165,33 @@ public class PlayerController : MonoBehaviour
             float scroll = Input.GetAxis("Mouse ScrollWheel");
 
             if (hasScanner && scroll != 0f)
-            {
                 targetSlot = selectedSlot == 0 ? 1 : 0;
-            }
         }
 
         if (targetSlot != selectedSlot)
         {
             selectedSlot = targetSlot;
+
             if (scannerView != null)
                 scannerView.SetActive(IsScannerSelected);
+
             Debug.Log(selectedSlot == 0 ? "当前选择：空手" : "当前选择：扫描枪");
         }
     }
 
     void Look()
     {
-        if (holdToLook && !Input.GetMouseButton(0)) return;
+        if (holdToLook && !Input.GetMouseButton(0))
+            return;
+
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * mouseSensitivity;
+
         transform.Rotate(Vector3.up * mouseX);
 
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -maxLookAngle, maxLookAngle);
+
         if (cameraHolder != null)
             cameraHolder.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
     }
@@ -180,33 +201,53 @@ public class PlayerController : MonoBehaviour
         bool isCrouching = Input.GetKey(KeyCode.LeftControl);
 
         float targetHeight = isCrouching ? crouchHeight : standHeight;
-        controller.height = Mathf.Lerp(controller.height, targetHeight, Time.deltaTime * 10f);
+        controller.height = Mathf.Lerp(
+            controller.height,
+            targetHeight,
+            Time.deltaTime * 10f);
+
         controller.center = new Vector3(0, controller.height / 2f, 0);
 
         if (cameraHolder != null)
         {
             float targetCamY = isCrouching ? crouchCamY : standCamY;
             Vector3 camLocalPos = cameraHolder.localPosition;
-            camLocalPos.y = Mathf.Lerp(camLocalPos.y, targetCamY, Time.deltaTime * 10f);
+            camLocalPos.y = Mathf.Lerp(
+                camLocalPos.y,
+                targetCamY,
+                Time.deltaTime * 10f);
             cameraHolder.localPosition = camLocalPos;
         }
 
         bool grounded = controller.isGrounded;
-        if (grounded && verticalVelocity.y < 0f) verticalVelocity.y = -2f;
+
+        if (grounded && verticalVelocity.y < 0f)
+            verticalVelocity.y = -2f;
 
         float h = Input.GetAxis("Horizontal");
         float v = Input.GetAxis("Vertical");
+
         Vector3 move = transform.right * h + transform.forward * v;
-        if (move.magnitude > 1f) move.Normalize();
 
-        float currentSpeed = isCrouching ? crouchSpeed : (Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed);
+        if (move.magnitude > 1f)
+            move.Normalize();
 
-        if (carriedCustomer != null) currentSpeed *= 0.25f;
+        float currentSpeed = isCrouching
+            ? crouchSpeed
+            : (Input.GetKey(KeyCode.LeftShift) ? runSpeed : walkSpeed);
+
+        if (carriedCustomer != null)
+            currentSpeed *= 0.25f;
 
         controller.Move(move * currentSpeed * Time.deltaTime);
 
-        if (Input.GetButtonDown("Jump") && grounded && !isCrouching && carriedCustomer == null)
+        if (Input.GetButtonDown("Jump") &&
+            grounded &&
+            !isCrouching &&
+            carriedCustomer == null)
+        {
             verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+        }
 
         verticalVelocity.y += gravity * Time.deltaTime;
         controller.Move(verticalVelocity * Time.deltaTime);
@@ -214,11 +255,16 @@ public class PlayerController : MonoBehaviour
 
     void HandleInteraction()
     {
-        if (cam == null) return;
+        if (cam == null)
+            return;
 
         if (carriedCustomer != null)
         {
+            SetScannerPickupHighlight(null);
+            SetFlyerHighlight(null);
+
             rayDebug = "举着顾客！← 按 E 放下 | 按 Q 扔出";
+
             if (Input.GetKeyDown(KeyCode.E))
             {
                 carriedCustomer.StopBeingCarried();
@@ -226,14 +272,20 @@ public class PlayerController : MonoBehaviour
             }
             else if (Input.GetKeyDown(KeyCode.Q))
             {
-                carriedCustomer.BeThrown(cam.transform.forward * 4.5f + Vector3.up * 1f);
+                carriedCustomer.BeThrown(
+                    cam.transform.forward * 4.5f + Vector3.up * 1f);
+
                 carriedCustomer = null;
             }
+
             return;
         }
 
         if (IsScannerSelected)
         {
+            SetScannerPickupHighlight(null);
+            SetFlyerHighlight(null);
+
             rayDebug = "当前选择：扫描枪";
             return;
         }
@@ -263,6 +315,7 @@ public class PlayerController : MonoBehaviour
 
         if (aimedScannerPickup != null)
         {
+            SetFlyerHighlight(null);
             rayDebug = "扫描枪 - 按 E 拾取";
 
             if (Input.GetKeyDown(KeyCode.E))
@@ -275,11 +328,45 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        FlyerHighlight aimedFlyer = null;
+
+        if (Physics.Raycast(
+                cam.transform.position,
+                cam.transform.forward,
+                out RaycastHit flyerHit,
+                interactDistance))
+        {
+            aimedFlyer =
+                flyerHit.collider.GetComponentInParent<FlyerHighlight>();
+        }
+
+        SetFlyerHighlight(aimedFlyer);
+
+        if (aimedFlyer != null)
+        {
+            rayDebug = "传单 - 按 E 拿起并查看";
+
+            if (Input.GetKeyDown(KeyCode.E))
+            {
+                SetFlyerHighlight(null);
+                Pickup(aimedFlyer.gameObject);
+
+                if (flyerPageController != null)
+                    flyerPageController.OpenFlyer();
+                else
+                    Debug.LogError(
+                        "PlayerController 没有设置 Flyer Page Controller。");
+            }
+
+            return;
+        }
+
         GameObject target = FindPackageUnderAim();
 
         if (target != null)
         {
             rayDebug = "瞄准：" + target.name + "  ← 按 E 拾取";
+
             if (Input.GetKeyDown(KeyCode.E))
                 Pickup(target);
 
@@ -287,7 +374,10 @@ public class PlayerController : MonoBehaviour
         }
 
         RaycastHit[] hits = Physics.SphereCastAll(
-            cam.transform.position, 1f, cam.transform.forward, 2.5f);
+            cam.transform.position,
+            1f,
+            cam.transform.forward,
+            2.5f);
 
         foreach (var hit in hits)
         {
@@ -340,6 +430,20 @@ public class PlayerController : MonoBehaviour
             highlightedScannerPickup.SetHighlighted(true);
     }
 
+    private void SetFlyerHighlight(FlyerHighlight target)
+    {
+        if (highlightedFlyer == target)
+            return;
+
+        if (highlightedFlyer != null)
+            highlightedFlyer.SetHighlighted(false);
+
+        highlightedFlyer = target;
+
+        if (highlightedFlyer != null)
+            highlightedFlyer.SetHighlighted(true);
+    }
+
     void HandleHoldState()
     {
         rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放置/递交 | 按 Q 投掷";
@@ -347,19 +451,24 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E))
         {
             Collider[] hits = Physics.OverlapSphere(transform.position, 3f);
+
             foreach (var hit in hits)
             {
                 CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
+
                 if (ai != null && ai.TryReceiveFromPlayer(this))
-                {
                     return;
-                }
             }
 
             GameObject obj = heldObject;
             Package pkg = obj.GetComponent<Package>();
+            bool isFlyerItem = obj.GetComponent<FlyerHighlight>() != null;
 
             obj.transform.SetParent(null, true);
+
+            if (isFlyerItem)
+                obj.transform.rotation = flyerOriginalRotation;
+
             if (pkg != null)
             {
                 pkg.isPlaced = false;
@@ -378,6 +487,7 @@ public class PlayerController : MonoBehaviour
 
             heldObject = null;
             heldRb = null;
+
             Debug.Log("包裹已放置（地面/货架）。");
         }
         else if (Input.GetKeyDown(KeyCode.Q))
@@ -389,15 +499,19 @@ public class PlayerController : MonoBehaviour
     void Attack()
     {
         nextAttackTime = Time.time + attackCooldown;
+
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+
         if (Physics.SphereCast(ray, 0.5f, out RaycastHit hit, attackRange))
         {
             CustomerAI ai = hit.transform.GetComponentInParent<CustomerAI>();
+
             if (ai != null)
             {
                 Vector3 pushDir = ai.transform.position - transform.position;
                 pushDir.y = 0;
                 pushDir.Normalize();
+
                 ai.OnHit(pushDir, 0.6f);
                 rayDebug = "推搡了顾客！";
             }
@@ -407,27 +521,31 @@ public class PlayerController : MonoBehaviour
     GameObject FindPackageUnderAim()
     {
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
+
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
             if (hit.collider.CompareTag("Package"))
                 return hit.collider.gameObject;
         }
 
-        RaycastHit[] hits = Physics.SphereCastAll(ray, aimRadius, interactDistance);
+        RaycastHit[] hits = Physics.SphereCastAll(
+            ray,
+            aimRadius,
+            interactDistance);
+
         GameObject nearest = null;
         float nearestDist = float.MaxValue;
 
-        foreach (var h in hits)
+        foreach (var hitInfo in hits)
         {
-            if (h.collider.CompareTag("Package"))
+            if (hitInfo.collider.CompareTag("Package") &&
+                hitInfo.distance < nearestDist)
             {
-                if (h.distance < nearestDist)
-                {
-                    nearestDist = h.distance;
-                    nearest = h.collider.gameObject;
-                }
+                nearestDist = hitInfo.distance;
+                nearest = hitInfo.collider.gameObject;
             }
         }
+
         return nearest;
     }
 
@@ -436,7 +554,13 @@ public class PlayerController : MonoBehaviour
         heldObject = obj;
         heldRb = obj.GetComponent<Rigidbody>();
 
+        bool isFlyerItem = obj.GetComponent<FlyerHighlight>() != null;
+
+        if (isFlyerItem)
+            flyerOriginalRotation = obj.transform.rotation;
+
         ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
+
         foreach (var slot in allSlots)
         {
             if (slot.currentPackage == obj)
@@ -448,37 +572,77 @@ public class PlayerController : MonoBehaviour
         }
 
         Package pkg = obj.GetComponent<Package>();
-        CustomerAI robbedCustomer = pkg != null ? pkg.holder as CustomerAI : null;
-        if (pkg != null) pkg.OnPickedUp();
+        CustomerAI robbedCustomer =
+            pkg != null ? pkg.holder as CustomerAI : null;
 
-        if (heldRb != null) heldRb.isKinematic = true;
+        if (pkg != null)
+            pkg.OnPickedUp();
+
+        if (heldRb != null)
+            heldRb.isKinematic = true;
 
         obj.transform.SetParent(holdPoint, true);
         obj.transform.localPosition = Vector3.zero;
-        obj.transform.localRotation = Quaternion.identity;
 
-        if (pkg != null) pkg.HandOverTo(this, holdPoint);
+        if (isFlyerItem)
+        {
+            Canvas flyerFaceCanvas = obj.GetComponentInChildren<Canvas>();
 
-        // Notify the previous owner after the package has transferred to the player.
-        if (robbedCustomer != null) robbedCustomer.OnPackageStolen(pkg);
+            if (flyerFaceCanvas != null)
+            {
+                Quaternion faceOffset =
+                    Quaternion.Inverse(obj.transform.rotation) *
+                    flyerFaceCanvas.transform.rotation;
+
+                Quaternion facePlayer =
+                    Quaternion.LookRotation(
+                        -cam.transform.forward,
+                        cam.transform.up);
+
+                obj.transform.rotation =
+                    facePlayer * Quaternion.Inverse(faceOffset);
+            }
+            else
+            {
+                obj.transform.localRotation = Quaternion.identity;
+            }
+        }
+        else
+        {
+            obj.transform.localRotation = Quaternion.identity;
+        }
+
+        if (pkg != null)
+            pkg.HandOverTo(this, holdPoint);
+
+        if (robbedCustomer != null)
+            robbedCustomer.OnPackageStolen(pkg);
 
         pickupCooldown = 0.5f;
     }
 
     public Package GetHeldPackage()
     {
-        if (heldObject == null) return null;
+        if (heldObject == null)
+            return null;
+
         return heldObject.GetComponent<Package>();
     }
 
     public Package GivePackageToCustomer()
     {
-        if (heldObject == null) return null;
+        if (heldObject == null)
+            return null;
+
         Package pkg = heldObject.GetComponent<Package>();
         heldObject.transform.SetParent(null, true);
-        if (pkg != null) pkg.holder = null;
+
+        if (pkg != null)
+            pkg.holder = null;
+
         heldObject = null;
         heldRb = null;
+
         return pkg;
     }
 
@@ -491,10 +655,17 @@ public class PlayerController : MonoBehaviour
     {
         GameObject obj = heldObject;
         Rigidbody rb = heldRb;
-        obj.transform.SetParent(null);
+        bool isFlyerItem = obj.GetComponent<FlyerHighlight>() != null;
+
+        obj.transform.SetParent(null, true);
+
+        if (isFlyerItem)
+            obj.transform.rotation = flyerOriginalRotation;
 
         Package pkg = obj.GetComponent<Package>();
-        if (pkg != null) pkg.holder = null;
+
+        if (pkg != null)
+            pkg.holder = null;
 
         if (rb != null)
         {
@@ -519,8 +690,9 @@ public class PlayerController : MonoBehaviour
 
     public void PickUpPackage(Package pkg)
     {
-        if (pkg == null) return;
-        if (HasPackage()) return;
+        if (pkg == null || HasPackage())
+            return;
+
         heldPackage = pkg;
         pkg.HandOverTo(this, playerHoldPoint);
     }
