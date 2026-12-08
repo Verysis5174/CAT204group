@@ -24,7 +24,6 @@ public class StationShift : MonoBehaviour
     private TextMeshProUGUI watchClock;
     private Transform leftHand;
     private Transform rightHand;
-    private float watchUntil;
 
     public static bool IsClosed => current != null && current.closed;
 
@@ -43,7 +42,10 @@ public class StationShift : MonoBehaviour
             new Vector3(0.107f, 0.084f, 0.031f), new Color32(27, 32, 36, 255));
         watchClock = CreateClock("Wristwatch", leftHand, new Vector3(0, 0.049f, -0.046f),
             Quaternion.Euler(65, 0, 0), new Vector2(0.103f, 0.055f));
-        PositionHands(true);
+        leftHand.localPosition = new Vector3(-0.29f, -0.25f, 0.55f);
+        leftHand.localRotation = Quaternion.Euler(4f, -10f, 0);
+        rightHand.localPosition = new Vector3(0.29f, -0.25f, 0.55f);
+        rightHand.localRotation = Quaternion.Euler(4f, 10f, 0);
         RefreshClocks(480);
     }
 
@@ -56,12 +58,6 @@ public class StationShift : MonoBehaviour
         service = Mathf.Max(1f, serviceSeconds);
         startedAt = Time.time;
         started = true;
-    }
-
-    public static void RaiseWatch()
-    {
-        if (current != null)
-            current.watchUntil = Time.time + 2.8f;
     }
 
     public static void MissedHelp(CustomerType type)
@@ -111,26 +107,6 @@ public class StationShift : MonoBehaviour
         RefreshClocks(Mathf.Min(1199, minute));
     }
 
-    private void LateUpdate()
-    {
-        PositionHands(false);
-    }
-
-    private void PositionHands(bool immediate)
-    {
-        if (leftHand == null || rightHand == null)
-            return;
-
-        bool raised = Time.time < watchUntil && !closed;
-        Vector3 left = raised ? new Vector3(-0.18f, -0.14f, 0.45f) : new Vector3(-0.29f, -0.25f, 0.55f);
-        Quaternion angle = Quaternion.Euler(raised ? 12f : 4f, raised ? -7f : -10f, 0);
-        float blend = immediate ? 1f : 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime);
-        leftHand.localPosition = Vector3.Lerp(leftHand.localPosition, left, blend);
-        leftHand.localRotation = Quaternion.Slerp(leftHand.localRotation, angle, blend);
-        rightHand.localPosition = new Vector3(0.29f, -0.25f, 0.55f);
-        rightHand.localRotation = Quaternion.Euler(4f, 10f, 0);
-    }
-
     private void RefreshClocks(int minute)
     {
         if (minute == lastMinute)
@@ -156,7 +132,7 @@ public class StationShift : MonoBehaviour
             {
                 checkedOut++;
             }
-            else if (package.gameObject.activeInHierarchy && !shelved.Contains(package))
+            else if ((package.gameObject.activeInHierarchy || package.holder is PlayerController) && !shelved.Contains(package))
             {
                 unstocked++;
             }

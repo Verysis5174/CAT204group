@@ -17,6 +17,7 @@ public class CustomerSpawner : MonoBehaviour
     [InspectorName("准备时间（秒）")]
     [Tooltip("开始游戏后，第一批顾客可以进店前留给玩家的备货时间。")]
     [SerializeField, Min(0f)] private float preparationSeconds = 60f;
+    [SerializeField] private bool startShiftOnLoad;
 
     [Header("顾客生成间隔（秒）")]
     [SerializeField, Min(0.1f)] private float minSpawnInterval = 2f;
@@ -26,13 +27,23 @@ public class CustomerSpawner : MonoBehaviour
     [SerializeField] private Transform warehouse;
     [SerializeField] private Transform openingStock;
     [SerializeField, Min(1)] private int openingPackageCount = 32;
+    [SerializeField] private OpeningPackageAppearance[] openingAppearances;
 
     [Header("班次和墙钟")]
-    [SerializeField, Min(1f)] private float serviceSeconds = 660f;
+    [SerializeField, Min(1f)]
+    [InspectorName("整局时长（秒，含准备）")]
+    [Tooltip("从游戏内 08:00 到 20:00 的现实秒数。整局时长至少比准备时间多 1 秒。")]
+    private float totalShiftSeconds = 720f;
+
+    private void OnValidate()
+    {
+        totalShiftSeconds = Mathf.Max(preparationSeconds + 1f, totalShiftSeconds);
+    }
     [SerializeField] private Vector3 wallClockPosition = new Vector3(-4.09f, 2.55f, -16.035f);
     [SerializeField] private float wallClockYaw = 180f;
 
     private StationShift shift;
+    private StationVisuals stationVisuals;
     private float nextSpawnTime;
     private bool isSpawnTimerStarted;
     private bool preparationFinished;
@@ -43,24 +54,36 @@ public class CustomerSpawner : MonoBehaviour
             spawnArea.gameObject.AddComponent<CustomerSpawnArea>();
 
         shift = gameObject.AddComponent<StationShift>();
-        Camera view = player != null ? player.GetComponentInChildren<Camera>() : null;
+        PlayerController controller = player != null ? player.GetComponent<PlayerController>() : null;
+        Camera view = controller != null ? controller.ViewCamera : null;
         if (view == null)
             view = Camera.main;
         shift.Initialize(view != null ? view.transform : null, wallClockPosition, wallClockYaw);
+        stationVisuals = GetComponent<StationVisuals>();
+        if (stationVisuals != null)
+            stationVisuals.Initialize(player, view);
 
         PrepareOpeningStock();
         GenerateRandomPickupCodes();
+        ApplyOpeningAppearances();
         ShelfWayfinding.AddLabels(warehouse);
+        if (startShiftOnLoad)
+            BeginSpawning();
+    }
+
+    public bool TryUseWarehouseDoor(Transform view)
+    {
+        return stationVisuals != null && stationVisuals.TryUseDoor(view);
     }
 
     public void BeginSpawning()
     {
-        if (isSpawnTimerStarted)
+        if (isSpawnTimerStarted || shift == null)
             return;
 
         isSpawnTimerStarted = true;
         nextSpawnTime = Time.time + Mathf.Max(0f, preparationSeconds);
-        shift.StartShift(preparationSeconds, serviceSeconds);
+        shift.StartShift(preparationSeconds, totalShiftSeconds - preparationSeconds);
     }
 
     private void PrepareOpeningStock()
@@ -68,10 +91,9 @@ public class CustomerSpawner : MonoBehaviour
         if (warehouse == null || openingStock == null)
             return;
 
-        Package template = openingStock.GetComponentInChildren<Package>();
-        if (template == null)
-            return;
-
+        openingStock.SetParent(warehouse, true);
+        openingStock.localPosition = Vector3.zero;
+        int packageLayer = LayerMask.NameToLayer("Package");
         var stock = new List<Package>();
         foreach (Transform child in openingStock)
         {
@@ -80,27 +102,51 @@ public class CustomerSpawner : MonoBehaviour
 
             // Some of the original scene boxes only have physics and rendering.
             if (!child.TryGetComponent(out Package package))
-            {
                 package = child.gameObject.AddComponent<Package>();
-                child.gameObject.layer = template.gameObject.layer;
-            }
 
+            if (packageLayer >= 0)
+                child.gameObject.layer = packageLayer;
             stock.Add(package);
         }
 
+        // The scene can use an empty container. Build the gameplay box before applying its visual.
+        if (stock.Count == 0)
+        {
+            GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            box.name = "Warehouse Package 01";
+            box.tag = "Package";
+            if (packageLayer >= 0)
+                box.layer = packageLayer;
+            box.transform.SetParent(openingStock, false);
+            box.transform.localScale = Vector3.one * 0.3f;
+            box.AddComponent<Rigidbody>();
+            stock.Add(box.AddComponent<Package>());
+            box.transform.localPosition = new Vector3(-4.55f, -0.67f, -5.1f);
+        }
+
+        int existingCount = stock.Count;
         while (stock.Count < openingPackageCount)
         {
-            Package copy = Instantiate(template, openingStock);
+            Package copy = Instantiate(stock[0], openingStock);
             copy.name = $"Warehouse Package {stock.Count + 1:00}";
             stock.Add(copy);
         }
 
-        for (int i = 0; i < stock.Count; i++)
+        for (int i = existingCount; i < stock.Count; i++)
         {
             // Four columns between the warehouse racks, with the adjacent aisle free.
             Vector3 offset = new Vector3(-4.55f + i % 4 * 0.62f, -0.67f, -5.1f + i / 4 * 0.72f);
             stock[i].transform.position = warehouse.TransformPoint(offset);
         }
+    }
+
+    private void ApplyOpeningAppearances()
+    {
+        if (openingStock == null || openingAppearances == null || openingAppearances.Length == 0)
+            return;
+
+        foreach (Package package in openingStock.GetComponentsInChildren<Package>())
+            openingAppearances[Random.Range(0, openingAppearances.Length)]?.Apply(package);
     }
 
     private void GenerateRandomPickupCodes()
@@ -214,6 +260,8 @@ public class CustomerSpawner : MonoBehaviour
         GameObject customerObj =
             Instantiate(customerPrefab, spawnPos, Quaternion.identity);
 
+        if (stationVisuals != null)
+            stationVisuals.ApplyCustomer(customerObj);
         CustomerAI ai = customerObj.AddComponent<CustomerAI>();
 
         Transform randomCheckout = null;

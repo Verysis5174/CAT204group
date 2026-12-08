@@ -64,6 +64,7 @@
     <Compile Include="Assets\UI\StartScreen.cs" />
     <Compile Include="Assets\Scripts\FlyerPageController.cs" />
     <Compile Include="Assets\Scripts\PickupCodeCanvas.cs" />
+    <Compile Include="Assets\Scripts\StationDoor.cs" />
     <Compile Include="Assets\Scenes\MinimapCameraFollow.cs" />
     <Compile Include="Assets\PlayerController.cs" />
     <Compile Include="Assets\Scripts\Package.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="Assets\Scripts\HeadBob.cs" />
     <Compile Include="Assets\UI\KeyGuide.cs" />
     <Compile Include="Assets\Scripts\StationShift.cs" />
+    <Compile Include="Assets\Scripts\OpeningPackageAppearance.cs" />
     <Compile Include="Assets\Scenes\MinimapIcon.cs" />
     <Compile Include="Assets\Scripts\ScannerViewMotion.cs" />
     <Compile Include="Assets\Scripts\InventoryBarUI.cs" />
@@ -78,11 +80,13 @@
     <Compile Include="Assets\Scripts\CartGrab.cs" />
     <Compile Include="Assets\Scripts\CustomerType.cs" />
     <Compile Include="Assets\Scripts\ShelfWayfinding.cs" />
+    <Compile Include="Assets\Scripts\CustomerMotion.cs" />
     <Compile Include="Assets\Scripts\FlyerHighlight.cs" />
     <Compile Include="Assets\Scripts\CustomerSpawner.cs" />
     <Compile Include="Assets\Scripts\ScannerPickup.cs" />
     <Compile Include="Assets\UI\DepotUIFlow.cs" />
     <Compile Include="Assets\Scripts\CustomerSpawnArea.cs" />
+    <Compile Include="Assets\Scripts\StationVisuals.cs" />
     <Compile Include="Assets\Scripts\PushCart.cs" />
     <Compile Include="Assets\Scenes\MenuController.cs" />
     <Compile Include="Assets\Scripts\StationAudio.cs" />

@@ -13,22 +13,20 @@ public class CartGrab : MonoBehaviour
     [SerializeField] private float packagePushForce = 8f;
     [SerializeField] private float maxPackagePushSpeed = 3f;
 
-    private Camera playerCamera;
     private bool isHolding;
     public bool IsHoldingCart => isHolding;
 
     private bool cartSetupValid;
     private Vector3 handleOffset;
     private Quaternion uprightRotationOffset;
-    private float uprightCartHeight;
+    private float wheelOffset;
+    private readonly RaycastHit[] floorHits = new RaycastHit[24];
 
     private readonly HashSet<Package> pushedPackagesThisStep =
         new HashSet<Package>();
 
     private void Awake()
     {
-        playerCamera = GetComponentInChildren<Camera>();
-
         if (cart == null || cartHandle == null)
             return;
 
@@ -44,27 +42,24 @@ public class CartGrab : MonoBehaviour
         uprightRotationOffset = Quaternion.Inverse(cartHeading) * cart.rotation;
         handleOffset = Quaternion.Inverse(cart.rotation) *
                        (cartHandle.position - cart.position);
-        uprightCartHeight = cart.position.y;
+
         cartSetupValid = true;
     }
 
-    private void Update()
+    public bool TryTogglePush(Camera viewCamera)
     {
-        if (!Input.GetKeyDown(KeyCode.F))
-            return;
-
         if (isHolding)
         {
             Release();
             StationAudio.Play("cart");
-            return;
+            return true;
         }
 
-        if (!cartSetupValid || cart == null || playerCamera == null ||
+        if (!cartSetupValid || cart == null || viewCamera == null ||
             cart.isKinematic)
-            return;
+            return false;
 
-        Transform view = playerCamera.transform;
+        Transform view = viewCamera.transform;
 
         if (!Physics.Raycast(
                 view.position,
@@ -74,13 +69,22 @@ public class CartGrab : MonoBehaviour
                 Physics.DefaultRaycastLayers,
                 QueryTriggerInteraction.Ignore)
             || hit.rigidbody != cart)
-            return;
+            return false;
+
+        float bottom = cart.position.y;
+        foreach (MeshRenderer part in cart.GetComponentsInChildren<MeshRenderer>())
+        {
+            if (part.enabled && part.GetComponentInParent<Package>() == null)
+                bottom = Mathf.Min(bottom, part.bounds.min.y);
+        }
+        wheelOffset = cart.position.y - bottom;
 
         cart.velocity = Vector3.zero;
         cart.angularVelocity = Vector3.zero;
         cart.isKinematic = true;
         isHolding = true;
         StationAudio.Play("cart");
+        return true;
     }
 
     private void FixedUpdate()
@@ -94,12 +98,12 @@ public class CartGrab : MonoBehaviour
         Quaternion targetRotation = heading * uprightRotationOffset;
 
         Vector3 targetHandlePosition =
-            playerCamera.transform.position + heading * holdOffset;
+            transform.position + heading * holdOffset;
 
         Vector3 targetPosition =
             targetHandlePosition - targetRotation * handleOffset;
 
-        targetPosition.y = uprightCartHeight;
+        targetPosition.y = cart.position.y;
 
         Vector3 movement = targetPosition - cart.position;
         float maxStepDistance = maxFollowSpeed * Time.fixedDeltaTime;
@@ -152,10 +156,34 @@ public class CartGrab : MonoBehaviour
             targetPosition = cart.position + direction * allowedDistance;
         }
 
+        if (!TryFindGround(targetPosition, out float ground))
+            return;
+
+        targetPosition.y = ground + wheelOffset + 0.005f;
         if (!blocked)
             cart.MoveRotation(targetRotation);
 
         cart.MovePosition(targetPosition);
+    }
+
+    private bool TryFindGround(Vector3 position, out float height)
+    {
+        Vector3 origin = new Vector3(position.x, cart.position.y - wheelOffset + 0.35f, position.z);
+        int count = Physics.RaycastNonAlloc(origin, Vector3.down, floorHits, 0.55f,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        height = float.NegativeInfinity;
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit hit = floorHits[i];
+            if (hit.normal.y < 0.7f || hit.rigidbody != null ||
+                hit.collider.transform.IsChildOf(transform) ||
+                hit.collider.transform.IsChildOf(cart.transform))
+                continue;
+
+            height = Mathf.Max(height, hit.point.y);
+        }
+
+        return !float.IsNegativeInfinity(height);
     }
 
     private void PushLoosePackage(

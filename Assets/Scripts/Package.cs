@@ -27,12 +27,24 @@ public class Package : MonoBehaviour
     private Collider[] storedPackageColliders;
     private Collider[] storedCartColliders;
     private Canvas pickupCodeCanvas;
+    private float? labelHeight;
     private TextMeshProUGUI pickupCodeText;
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
         CreatePickupCodeLabel();
+    }
+
+    public void SetLabelHeight(float height)
+    {
+        labelHeight = height;
+        if (pickupCodeCanvas != null)
+        {
+            Vector3 position = pickupCodeCanvas.transform.localPosition;
+            position.y = height;
+            pickupCodeCanvas.transform.localPosition = position;
+        }
     }
 
     private void CreatePickupCodeLabel()
@@ -58,7 +70,7 @@ public class Package : MonoBehaviour
         {
             canvasRect.localPosition = new Vector3(
                 packageBox.center.x,
-                packageBox.center.y,
+                labelHeight ?? packageBox.center.y,
                 packageBox.center.z - packageBox.size.z * 0.5f - 0.005f);
         }
         else

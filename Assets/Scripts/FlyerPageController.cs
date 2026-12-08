@@ -10,6 +10,8 @@ public class FlyerPageController : MonoBehaviour
     [Header("第一次确认时触发")]
     [SerializeField] private UnityEvent onFirstAcknowledge = new UnityEvent();
 
+    [SerializeField] private bool openOnStart = true;
+
     private int currentPage;
     private bool gameStarted;
     public bool IsOpen
@@ -19,7 +21,10 @@ public class FlyerPageController : MonoBehaviour
 
     private void Start()
     {
-        OpenFlyer();
+        if (openOnStart)
+            OpenFlyer();
+        else if (flyerPanel != null)
+            flyerPanel.SetActive(false);
     }
 
     public void OpenFlyer()

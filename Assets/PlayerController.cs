@@ -49,11 +49,15 @@ public class PlayerController : MonoBehaviour
     private float nextAttackTime = 0f;
 
     private CharacterController controller;
-    private Camera cam;
+    [SerializeField] private Camera cam;
+    public Camera ViewCamera => cam;
     private Transform holdPoint;
     private Vector3 verticalVelocity;
     private float xRotation = 0f;
 
+    private readonly GameObject[] backpack = new GameObject[3];
+    private readonly Quaternion[] backpackDropRotations = new Quaternion[3];
+    private int backpackSlot;
     private GameObject heldObject;
     private Rigidbody heldRb;
     private ScannerPickup highlightedScannerPickup;
@@ -80,16 +84,44 @@ public class PlayerController : MonoBehaviour
         get { return selectedSlot == 1; }
     }
 
-    void Start()
+    private void Awake()
     {
         controller = GetComponent<CharacterController>();
-        cam = GetComponentInChildren<Camera>();
-
+        pushCart = GetComponent<CartGrab>();
+        if (cam == null && cameraHolder != null)
+            cam = cameraHolder.GetComponentInChildren<Camera>();
         if (cam == null)
             cam = Camera.main;
 
-        if (cameraHolder == null && cam != null)
-            cameraHolder = cam.transform.parent;
+        if (cam == null)
+            return;
+
+        if (cameraHolder == null || !cameraHolder.IsChildOf(transform))
+        {
+            cameraHolder = new GameObject("CameraHolder").transform;
+            cameraHolder.SetParent(transform, false);
+            cameraHolder.localPosition = Vector3.up * 1.72f;
+        }
+
+        if (cam.transform.parent != cameraHolder)
+        {
+            cam.transform.SetParent(cameraHolder, false);
+            cam.transform.SetLocalPositionAndRotation(new Vector3(0f, -0.21f, -0.05f), Quaternion.identity);
+        }
+
+        cam.enabled = true;
+        cam.targetTexture = null;
+        cam.targetDisplay = 0;
+    }
+
+    void Start()
+    {
+        if (cam == null)
+        {
+            Debug.LogError("Player view camera is missing.", this);
+            enabled = false;
+            return;
+        }
 
         GameObject hp = new GameObject("HoldPoint");
         hp.transform.SetParent(cam.transform);
@@ -107,6 +139,9 @@ public class PlayerController : MonoBehaviour
         if (cameraHolder != null)
             standCamY = cameraHolder.localPosition.y;
     }
+
+    private CustomerSpawner stationSpawner;
+    private CartGrab pushCart;
 
     public bool IsTurningToCustomer { get; set; }
     public bool CanStartHelpDialogue => !IsTurningToCustomer && !CustomerHelpUI.IsOpen &&
@@ -137,9 +172,25 @@ public class PlayerController : MonoBehaviour
         if (IsTurningToCustomer || CustomerHelpUI.IsOpen)
             return;
 
+        if (Input.GetKeyDown(KeyCode.E) && pushCart != null && pushCart.IsHoldingCart &&
+            pushCart.TryTogglePush(cam))
+            return;
+
         if (heldObject == null && CanStartHelpDialogue && Input.GetKeyDown(KeyCode.E) &&
             CustomerAI.TryTalkToWaitingCustomer(this))
             return;
+
+        if (Input.GetKeyDown(KeyCode.E) && cam != null)
+        {
+            if (stationSpawner == null)
+                stationSpawner = FindObjectOfType<CustomerSpawner>();
+            if (stationSpawner != null && stationSpawner.TryUseWarehouseDoor(cam.transform))
+                return;
+
+            if (heldObject == null && carriedCustomer == null && !IsScannerSelected &&
+                pushCart != null && pushCart.TryTogglePush(cam))
+                return;
+        }
 
         HandleInventoryInput();
 
@@ -159,13 +210,25 @@ public class PlayerController : MonoBehaviour
     {
         CartGrab cartGrab = GetComponent<CartGrab>();
 
-        // 正拿着物体、顾客或推车时，不切换手持道具
-        if (heldObject != null ||
-            carriedCustomer != null ||
+        if (carriedCustomer != null ||
             (cartGrab != null && cartGrab.IsHoldingCart))
         {
             return;
         }
+
+        if (!Input.GetKey(KeyCode.Tab))
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1))
+                SelectBackpackSlot(0);
+            else if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2))
+                SelectBackpackSlot(1);
+            else if (Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3))
+                SelectBackpackSlot(2);
+            return;
+        }
+
+        if (heldObject != null)
+            return;
 
         int targetSlot = selectedSlot;
 
@@ -199,6 +262,36 @@ public class PlayerController : MonoBehaviour
 
             Debug.Log(selectedSlot == 0 ? "当前选择：空手" : "当前选择：扫描枪");
         }
+    }
+
+    private void SelectBackpackSlot(int index)
+    {
+        if (backpackSlot == index && !IsScannerSelected)
+            return;
+
+        if (heldObject != null)
+            heldObject.SetActive(false);
+
+        selectedSlot = 0;
+        if (scannerView != null)
+            scannerView.SetActive(false);
+
+        backpackSlot = index;
+        heldObject = backpack[index];
+        heldRb = heldObject != null ? heldObject.GetComponent<Rigidbody>() : null;
+        flyerOriginalRotation = backpackDropRotations[index];
+
+        if (heldObject != null)
+            heldObject.SetActive(true);
+
+        StationAudio.Play("button", 0.22f);
+    }
+
+    private void ClearSelectedBackpackSlot()
+    {
+        backpack[backpackSlot] = null;
+        heldObject = null;
+        heldRb = null;
     }
 
     void Look()
@@ -326,8 +419,6 @@ public class PlayerController : MonoBehaviour
             SetFlyerHighlight(null);
 
             rayDebug = "当前选择：扫描枪";
-            if (Input.GetKeyDown(KeyCode.E))
-                StationShift.RaiseWatch();
             return;
         }
 
@@ -457,8 +548,6 @@ public class PlayerController : MonoBehaviour
         }
 
         rayDebug = "准星附近空无一物";
-        if (Input.GetKeyDown(KeyCode.E))
-            StationShift.RaiseWatch();
     }
 
     private void SetScannerPickupHighlight(ScannerPickup target)
@@ -530,8 +619,7 @@ public class PlayerController : MonoBehaviour
                 heldRb.AddForce(cam.transform.forward * 1.5f, ForceMode.Impulse);
             }
 
-            heldObject = null;
-            heldRb = null;
+            ClearSelectedBackpackSlot();
 
             StationAudio.Play("drop");
             Debug.Log("包裹已放置（地面/货架）。");
@@ -607,6 +695,8 @@ public class PlayerController : MonoBehaviour
         if (isFlyerItem)
             flyerOriginalRotation = obj.transform.rotation;
 
+        backpack[backpackSlot] = obj;
+        backpackDropRotations[backpackSlot] = flyerOriginalRotation;
         ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
 
         foreach (var slot in allSlots)
@@ -688,8 +778,7 @@ public class PlayerController : MonoBehaviour
         if (pkg != null)
             pkg.holder = null;
 
-        heldObject = null;
-        heldRb = null;
+        ClearSelectedBackpackSlot();
 
         return pkg;
     }
@@ -722,14 +811,35 @@ public class PlayerController : MonoBehaviour
             rb.AddForce(cam.transform.forward * throwForce, ForceMode.Impulse);
         }
 
-        heldObject = null;
-        heldRb = null;
+        ClearSelectedBackpackSlot();
     }
 
     void OnGUI()
     {
         GUI.color = Color.yellow;
         GUI.Label(new Rect(20, 20, 900, 40), rayDebug);
+
+        GUI.color = Color.white;
+        float cellWidth = Mathf.Clamp((Screen.width - 40f) / 3f, 80f, 134f);
+        for (int i = 0; i < backpack.Length; i++)
+        {
+            GameObject item = backpack[i];
+            string itemName = "Empty";
+            if (item != null)
+            {
+                Package package = item.GetComponent<Package>();
+                itemName = package != null ? package.DisplayPickupCode :
+                    (item.GetComponent<FlyerHighlight>() != null ? "Flyer" : item.name);
+            }
+
+            Color color = i == backpackSlot && !IsScannerSelected
+                ? new Color(0.96f, 0.79f, 0.34f) : new Color(0.65f, 0.68f, 0.72f);
+            GUI.backgroundColor = color;
+            GUI.Box(new Rect(16f + i * (cellWidth + 5f), Screen.height - 63f, cellWidth, 47f),
+                $"{i + 1}\n{itemName}");
+        }
+
+        GUI.backgroundColor = Color.white;
     }
 
     public bool HasPackage()
