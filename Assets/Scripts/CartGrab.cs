@@ -56,6 +56,7 @@ public class CartGrab : MonoBehaviour
         if (isHolding)
         {
             Release();
+            StationAudio.Play("cart");
             return;
         }
 
@@ -79,6 +80,7 @@ public class CartGrab : MonoBehaviour
         cart.angularVelocity = Vector3.zero;
         cart.isKinematic = true;
         isHolding = true;
+        StationAudio.Play("cart");
     }
 
     private void FixedUpdate()

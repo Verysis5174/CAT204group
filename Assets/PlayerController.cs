@@ -108,8 +108,22 @@ public class PlayerController : MonoBehaviour
             standCamY = cameraHolder.localPosition.y;
     }
 
+    public bool IsTurningToCustomer { get; set; }
+    public bool CanStartHelpDialogue => !IsTurningToCustomer && !CustomerHelpUI.IsOpen &&
+        (flyerPageController == null || !flyerPageController.IsOpen) && carriedCustomer == null;
+
+    public void FinishCustomerTurn()
+    {
+        IsTurningToCustomer = false;
+        if (cameraHolder != null)
+            xRotation = Mathf.DeltaAngle(0f, cameraHolder.localEulerAngles.x);
+    }
+
     void Update()
     {
+        if (StationShift.IsClosed)
+            return;
+
         if (pickupCooldown > 0)
             pickupCooldown -= Time.deltaTime;
 
@@ -119,6 +133,13 @@ public class PlayerController : MonoBehaviour
             Cursor.visible = true;
             return;
         }
+
+        if (IsTurningToCustomer || CustomerHelpUI.IsOpen)
+            return;
+
+        if (heldObject == null && CanStartHelpDialogue && Input.GetKeyDown(KeyCode.E) &&
+            CustomerAI.TryTalkToWaitingCustomer(this))
+            return;
 
         HandleInventoryInput();
 
@@ -171,6 +192,7 @@ public class PlayerController : MonoBehaviour
         if (targetSlot != selectedSlot)
         {
             selectedSlot = targetSlot;
+            StationAudio.Play("button", 0.22f);
 
             if (scannerView != null)
                 scannerView.SetActive(IsScannerSelected);
@@ -196,6 +218,8 @@ public class PlayerController : MonoBehaviour
             cameraHolder.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
     }
 
+    private float stepDistance;
+
     void Move()
     {
         bool isCrouching = Input.GetKey(KeyCode.LeftControl);
@@ -220,6 +244,7 @@ public class PlayerController : MonoBehaviour
         }
 
         bool grounded = controller.isGrounded;
+        Vector3 movementStart = transform.position;
 
         if (grounded && verticalVelocity.y < 0f)
             verticalVelocity.y = -2f;
@@ -240,17 +265,29 @@ public class PlayerController : MonoBehaviour
             currentSpeed *= 0.25f;
 
         controller.Move(move * currentSpeed * Time.deltaTime);
+        if (grounded)
+        {
+            stepDistance += Vector3.ProjectOnPlane(transform.position - movementStart, Vector3.up).magnitude;
+            if (stepDistance >= (isCrouching ? 0.93f : 1.35f))
+            {
+                stepDistance = 0f;
+                StationAudio.Play("step", isCrouching ? 0.12f : 0.24f);
+            }
+        }
 
         if (Input.GetButtonDown("Jump") &&
             grounded &&
             !isCrouching &&
             carriedCustomer == null)
         {
+            StationAudio.Play("jump", 0.23f);
             verticalVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
 
         verticalVelocity.y += gravity * Time.deltaTime;
         controller.Move(verticalVelocity * Time.deltaTime);
+        if (!grounded && controller.isGrounded && verticalVelocity.y < 0f)
+            StationAudio.Play("land", 0.29f);
     }
 
     void HandleInteraction()
@@ -268,10 +305,12 @@ public class PlayerController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.E))
             {
                 carriedCustomer.StopBeingCarried();
+                StationAudio.Play("drop");
                 carriedCustomer = null;
             }
             else if (Input.GetKeyDown(KeyCode.Q))
             {
+                StationAudio.Play("throw");
                 carriedCustomer.BeThrown(
                     cam.transform.forward * 4.5f + Vector3.up * 1f);
 
@@ -287,6 +326,8 @@ public class PlayerController : MonoBehaviour
             SetFlyerHighlight(null);
 
             rayDebug = "当前选择：扫描枪";
+            if (Input.GetKeyDown(KeyCode.E))
+                StationShift.RaiseWatch();
             return;
         }
 
@@ -321,6 +362,7 @@ public class PlayerController : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.E))
             {
                 hasScanner = true;
+                StationAudio.Play("pickup");
                 aimedScannerPickup.gameObject.SetActive(false);
                 rayDebug = "扫描枪已加入物品栏";
             }
@@ -408,12 +450,15 @@ public class PlayerController : MonoBehaviour
             {
                 carriedCustomer = ai;
                 ai.StartBeingCarried(playerHoldPoint);
+                StationAudio.Play("pickup");
             }
 
             return;
         }
 
         rayDebug = "准星附近空无一物";
+        if (Input.GetKeyDown(KeyCode.E))
+            StationShift.RaiseWatch();
     }
 
     private void SetScannerPickupHighlight(ScannerPickup target)
@@ -488,6 +533,7 @@ public class PlayerController : MonoBehaviour
             heldObject = null;
             heldRb = null;
 
+            StationAudio.Play("drop");
             Debug.Log("包裹已放置（地面/货架）。");
         }
         else if (Input.GetKeyDown(KeyCode.Q))
@@ -513,6 +559,7 @@ public class PlayerController : MonoBehaviour
                 pushDir.Normalize();
 
                 ai.OnHit(pushDir, 0.6f);
+                StationAudio.Play("bump");
                 rayDebug = "推搡了顾客！";
             }
         }
@@ -551,6 +598,7 @@ public class PlayerController : MonoBehaviour
 
     void Pickup(GameObject obj)
     {
+        StationAudio.Play(obj.GetComponent<FlyerHighlight>() != null ? "page" : "pickup");
         heldObject = obj;
         heldRb = obj.GetComponent<Rigidbody>();
 
@@ -653,6 +701,7 @@ public class PlayerController : MonoBehaviour
 
     void Throw()
     {
+        StationAudio.Play("throw");
         GameObject obj = heldObject;
         Rigidbody rb = heldRb;
         bool isFlyerItem = obj.GetComponent<FlyerHighlight>() != null;

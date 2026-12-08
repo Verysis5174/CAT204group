@@ -22,6 +22,7 @@ public class CustomerAI : MonoBehaviour
     private TextMeshPro patienceBubble;
     private float helpWaitTime;
     private bool leftBecauseOfWait;
+    private bool thiefReachedEntrance;
 
     private const float HelpWaitLimit = 30f;
     private const float PatienceWarningTime = 10f;
@@ -29,11 +30,14 @@ public class CustomerAI : MonoBehaviour
     private Vector3 homePosition;
     private Transform entrancePoint;
 
-    public enum AIState { MoveToEntrance, Wander, MoveToShelf, MoveToPlayer, WaitForPlayer, MoveToCheckout, ChasePlayer, Leave, Stunned, Carried, Thrown }
+    public enum AIState { MoveToEntrance, Wander, MoveToShelf, MoveToPlayer, WaitForPlayer, MoveToCheckout, ChasePlayer, Leave, Stunned, Carried, Thrown, FollowGuide, WaitForParcel }
     public AIState currentState;
 
-    private float stareTimer = 5f;
+    private float stareTimer;
     private bool isStaring = false;
+    private Transform helpArrow;
+    private PlayerController turningPlayer;
+    private bool NeedsHelp => currentState == AIState.MoveToPlayer || currentState == AIState.WaitForPlayer;
     private float giveCooldown = 0f;
     private bool isKnockedBack = false;
 
@@ -71,7 +75,7 @@ public class CustomerAI : MonoBehaviour
         customerType = type;
         wantedSlotID = slotID;
         targetPackage = pkg;
-        wantedPickupCode = pkg != null ? pkg.pickupCode : string.Empty;
+        wantedPickupCode = pkg != null ? pkg.DisplayPickupCode : string.Empty;
         checkoutZone = checkout;
         playerTransform = player;
         homePosition = spawnPos;
@@ -136,8 +140,8 @@ public class CustomerAI : MonoBehaviour
         lastCheckPos = spawnPos;   // ← 新增：初始化卡住检测基准点
 
         if (customerType == CustomerType.SelfService) textBubble.text = $"Self Pickup\n{wantedPickupCode}";
-        else if (customerType == CustomerType.NeedsHelpAtDoor) textBubble.text = $"Need Help\n{wantedPickupCode}";
-        else if (customerType == CustomerType.FollowsPlayer) textBubble.text = $"Help me!\n{wantedPickupCode}";
+        else if (customerType == CustomerType.NeedsHelpAtDoor) textBubble.text = "Need help";
+        else if (customerType == CustomerType.FollowsPlayer) textBubble.text = "Need help";
         else if (customerType == CustomerType.Thief) textBubble.text = "";
     }
 
@@ -161,6 +165,16 @@ public class CustomerAI : MonoBehaviour
         claimedSlot = null;
     }
 
+    private void OnDisable()
+    {
+        CustomerHelpUI.Close(this);
+        if (turningPlayer != null)
+        {
+            turningPlayer.FinishCustomerTurn();
+            turningPlayer = null;
+        }
+    }
+
     private void OnDestroy()
     {
         ReleaseClaim();
@@ -168,6 +182,13 @@ public class CustomerAI : MonoBehaviour
 
     void Update()
     {
+        if (StationShift.IsClosed)
+        {
+            if (navAgent != null && navAgent.enabled && navAgent.isOnNavMesh)
+                navAgent.isStopped = true;
+            return;
+        }
+
         if (giveCooldown > 0) giveCooldown -= Time.deltaTime;
         if (isKnockedBack) return;
 
@@ -225,6 +246,16 @@ public class CustomerAI : MonoBehaviour
                 break;
 
             case AIState.MoveToShelf:
+                if (claimedSlot == null || !claimedSlot.ContainsShelvedPackage(targetPackage))
+                {
+                    ReleaseClaim();
+                    if (customerType == CustomerType.Thief)
+                        BeginThiefPatrol(true);
+                    else
+                        currentState = AIState.Leave;
+                    break;
+                }
+
                 if (targetPackage != null)
                 {
                     float speed = (customerType == CustomerType.Thief) ? 2f : 3f;
@@ -238,6 +269,7 @@ public class CustomerAI : MonoBehaviour
                         TakePackage(targetPackage);
                         if (customerType == CustomerType.Thief)
                         {
+                            thiefReachedEntrance = false;
                             textBubble.text = "Hehe...";
                             textBubble.color = Color.magenta;
                             currentState = AIState.Leave;
@@ -253,6 +285,9 @@ public class CustomerAI : MonoBehaviour
 
             case AIState.MoveToPlayer:
             case AIState.WaitForPlayer:
+                if (CustomerHelpUI.IsSpeaker(this) || isStaring)
+                    break;
+
                 helpWaitTime += Time.deltaTime;
                 if (helpWaitTime >= HelpWaitLimit)
                 {
@@ -261,6 +296,17 @@ public class CustomerAI : MonoBehaviour
                 }
 
                 HandleHelpStates();
+                break;
+
+            case AIState.FollowGuide:
+                if (playerTransform != null &&
+                    Vector3.Distance(transform.position, playerTransform.position) > 1.7f)
+                {
+                    MoveTowards(playerTransform.position);
+                }
+                break;
+
+            case AIState.WaitForParcel:
                 break;
 
             case AIState.MoveToCheckout:
@@ -292,6 +338,7 @@ public class CustomerAI : MonoBehaviour
                             targetPackage.gameObject.SetActive(false);
                             targetPackage = null;
                         }
+                        StationAudio.PlayAt("checkout", checkoutZone.position);
                         textBubble.text = "Done!";
                         currentState = AIState.Leave;
                     }
@@ -306,10 +353,21 @@ public class CustomerAI : MonoBehaviour
                 if (customerType == CustomerType.Thief)
                 {
                     float fleeSpeed = GetSpeedWhileCarrying(3.5f);
-                    if (entrancePoint != null && Vector3.Distance(transform.position, entrancePoint.position) >= 1f)
+                    if (!thiefReachedEntrance && entrancePoint != null &&
+                        Vector3.Distance(transform.position, entrancePoint.position) >= 1f)
+                    {
                         MoveTowards(entrancePoint.position, fleeSpeed);
-                    else
-                        MoveTowards(homePosition, fleeSpeed);
+                        break;
+                    }
+
+                    thiefReachedEntrance = true;
+                    MoveTowards(homePosition, fleeSpeed);
+                    if (Vector3.Distance(transform.position, homePosition) < 1.5f)
+                    {
+                        if (targetPackage != null && targetPackage.holder == this)
+                            StationShift.ThiefResult(false);
+                        Destroy(gameObject);
+                    }
                 }
                 else
                 {
@@ -341,6 +399,7 @@ public class CustomerAI : MonoBehaviour
 
     private void LeaveBecauseOfWait()
     {
+        StationShift.MissedHelp(customerType);
         leftBecauseOfWait = true;
         currentState = AIState.Leave;
         textBubble.text = string.Empty;
@@ -353,6 +412,15 @@ public class CustomerAI : MonoBehaviour
         Camera view = Camera.main;
         if (view != null && textBubble != null)
             textBubble.transform.rotation = view.transform.rotation;
+
+        if (NeedsHelp && helpArrow == null)
+            helpArrow = CustomerHelpUI.CreateArrow(transform);
+        if (helpArrow != null)
+        {
+            helpArrow.gameObject.SetActive(NeedsHelp);
+            if (NeedsHelp)
+                helpArrow.Rotate(0f, 100f * Time.deltaTime, 0f, Space.World);
+        }
 
         if (patienceBubble == null)
             return;
@@ -500,27 +568,14 @@ public class CustomerAI : MonoBehaviour
 
     private bool TryClaimAvailablePackage()
     {
-        ShelfSlot[] slots = FindObjectsOfType<ShelfSlot>();
-        System.Collections.Generic.List<ShelfSlot> available = new System.Collections.Generic.List<ShelfSlot>();
-
-        foreach (ShelfSlot slot in slots)
-        {
-            if (slot == null || !slot.isOccupied || slot.currentPackage == null || slot.isClaimed)
-                continue;
-
-            Package package = slot.currentPackage.GetComponent<Package>();
-            if (package != null && package.gameObject.activeInHierarchy && package.holder == null)
-                available.Add(slot);
-        }
-
-        if (available.Count == 0)
+        ShelfSlot chosen = ShelfSlot.FindAvailableSlot(out Package package);
+        if (chosen == null)
             return false;
 
-        ShelfSlot chosen = available[Random.Range(0, available.Count)];
         ReleaseClaim();
-        targetPackage = chosen.currentPackage.GetComponent<Package>();
+        targetPackage = package;
         wantedSlotID = chosen.slotID;
-        wantedPickupCode = targetPackage != null ? targetPackage.pickupCode : string.Empty;
+        wantedPickupCode = targetPackage != null ? targetPackage.DisplayPickupCode : string.Empty;
         SetClaimedSlot(chosen);
         return targetPackage != null;
     }
@@ -541,6 +596,9 @@ public class CustomerAI : MonoBehaviour
             currentState == AIState.Thrown ||
             currentState == AIState.Carried)
             return;
+
+        if (customerType == CustomerType.Thief && currentState == AIState.Leave)
+            StationShift.ThiefResult(true);
 
         stateBeforePackageStun = currentState;
         packageStunTimer = 0.5f;
@@ -668,6 +726,7 @@ public class CustomerAI : MonoBehaviour
 
     public void BeThrown(Vector3 force)
     {
+        StationShift.ThrewCustomer(customerType);
         PauseNavAgent();
         currentState = AIState.Thrown;
         thrownTime = Time.time;
@@ -793,7 +852,7 @@ public class CustomerAI : MonoBehaviour
             if (distToPlayer > 1.5f) MoveTowards(playerTransform.position);
             else transform.LookAt(new Vector3(playerTransform.position.x, transform.position.y, playerTransform.position.z));
 
-            if (distToPlayer < 3f && !isStaring)
+            if (distToPlayer < 1.8f && !isStaring && !CustomerHelpUI.IsOpen)
             {
                 stareTimer -= Time.deltaTime;
                 if (stareTimer <= 0) StartCoroutine(ForcePlayerLook());
@@ -811,12 +870,16 @@ public class CustomerAI : MonoBehaviour
                 textBubble.text = "Press E to give!";
                 textBubble.color = Color.green;
             }
-            else if (heldPkg == null && textBubble.text == "Press E to give!")
+            else
             {
-                if (customerType == CustomerType.FollowsPlayer) textBubble.text = $"Help me!\n{wantedPickupCode}";
-                else textBubble.text = $"Need Help\n{wantedPickupCode}";
+                textBubble.text = currentState == AIState.WaitForPlayer ? "E - Talk" : "Need help";
                 textBubble.color = Color.black;
             }
+        }
+        else if (currentState == AIState.WaitForPlayer)
+        {
+            textBubble.text = "Need help";
+            textBubble.color = Color.black;
         }
     }
 
@@ -870,48 +933,100 @@ public class CustomerAI : MonoBehaviour
         }
     }
 
+    public static bool TryTalkToWaitingCustomer(PlayerController player)
+    {
+        CustomerAI nearest = null;
+        float bestDistance = 2.5f * 2.5f;
+        foreach (CustomerAI customer in FindObjectsOfType<CustomerAI>())
+        {
+            if (customer.currentState != AIState.WaitForPlayer || customer.playerTransform != player.transform)
+                continue;
+
+            float distance = (customer.transform.position - player.transform.position).sqrMagnitude;
+            if (distance < bestDistance)
+            {
+                nearest = customer;
+                bestDistance = distance;
+            }
+        }
+
+        return nearest != null && nearest.OpenHelpDialogue();
+    }
+
+    private bool OpenHelpDialogue()
+    {
+        if (!NeedsHelp || targetPackage == null)
+            return false;
+
+        string[] location = wantedSlotID.Split('-');
+        string request = $"Customer: I need help finding parcel {wantedPickupCode}.";
+        if (location.Length == 3 && int.TryParse(location[1], out int level))
+        {
+            string side = location[2] == "R" ? "right" : "left";
+            request += $" It's on shelf {location[0]}, level {level}, {side} side.";
+        }
+
+        return CustomerHelpUI.Open(this, request);
+    }
+
+    public void AcceptHelpRequest()
+    {
+        if (!NeedsHelp)
+            return;
+
+        currentState = customerType == CustomerType.NeedsHelpAtDoor
+            ? AIState.WaitForParcel
+            : AIState.FollowGuide;
+        string[] location = wantedSlotID.Split('-');
+        textBubble.text = location.Length == 3 && int.TryParse(location[1], out int level)
+            ? $"Shelf {location[0]}{location[2]} | Level {level}\n{wantedPickupCode}"
+            : wantedPickupCode;
+        textBubble.color = Color.black;
+    }
+
     IEnumerator ForcePlayerLook()
     {
         isStaring = true;
-        textBubble.text = "Look at me!";
-        PlayerController pc = playerTransform.GetComponent<PlayerController>();
-
-        if (pc != null && pc.cameraHolder != null)
+        var player = playerTransform.GetComponent<PlayerController>();
+        if (player != null && player.CanStartHelpDialogue)
         {
-            Quaternion originalPlayerRot = playerTransform.rotation;
-            Quaternion originalCamRot = pc.cameraHolder.localRotation;
-            Vector3 dirToCustomer = (transform.position - playerTransform.position).normalized;
-            dirToCustomer.y = 0;
-            Quaternion targetPlayerRot = Quaternion.LookRotation(dirToCustomer);
-            Vector3 localTargetDir = playerTransform.InverseTransformDirection(transform.position - pc.cameraHolder.position);
-            float pitchAngle = -Mathf.Atan2(localTargetDir.y, new Vector2(localTargetDir.x, localTargetDir.z).magnitude) * Mathf.Rad2Deg;
-            pitchAngle = Mathf.Clamp(pitchAngle, -60f, 60f);
-            Quaternion targetCamRot = Quaternion.Euler(pitchAngle, 0, 0);
-
-            float duration = 0.3f;
-            float t = 0;
-            while (t < duration)
+            Quaternion initialBody = playerTransform.rotation;
+            Quaternion initialCamera = player.cameraHolder != null
+                ? player.cameraHolder.localRotation : Quaternion.identity;
+            Vector3 direction = textBubble.transform.position -
+                (player.cameraHolder != null ? player.cameraHolder.position : playerTransform.position);
+            Vector3 flatDirection = Vector3.ProjectOnPlane(direction, Vector3.up);
+            Quaternion facing = flatDirection.sqrMagnitude > 0.001f
+                ? Quaternion.LookRotation(flatDirection) : initialBody;
+            float pitch = -Mathf.Atan2(direction.y, flatDirection.magnitude) * Mathf.Rad2Deg;
+            turningPlayer = player;
+            player.IsTurningToCustomer = true;
+            for (float elapsed = 0; elapsed < 0.3f && NeedsHelp && turningPlayer != null; elapsed += Time.deltaTime)
             {
-                t += Time.deltaTime;
-                float percent = t / duration;
-                playerTransform.rotation = Quaternion.Slerp(originalPlayerRot, targetPlayerRot, percent);
-                pc.cameraHolder.localRotation = Quaternion.Slerp(originalCamRot, targetCamRot, percent);
+                float progress = Mathf.Clamp01(elapsed / 0.3f);
+                playerTransform.rotation = Quaternion.Slerp(initialBody, facing, progress);
+                if (player.cameraHolder != null)
+                    player.cameraHolder.localRotation =
+                        Quaternion.Slerp(initialCamera, Quaternion.Euler(pitch, 0, 0), progress);
                 yield return null;
             }
-            yield return new WaitForSeconds(1.4f);
-            t = 0;
-            while (t < duration)
+
+            if (turningPlayer != null)
             {
-                t += Time.deltaTime;
-                float percent = t / duration;
-                Quaternion currentCamRot = pc.cameraHolder.localRotation;
-                pc.cameraHolder.localRotation = Quaternion.Slerp(currentCamRot, originalCamRot, percent);
-                yield return null;
+                if (NeedsHelp)
+                {
+                    playerTransform.rotation = facing;
+                    if (player.cameraHolder != null)
+                        player.cameraHolder.localRotation = Quaternion.Euler(pitch, 0, 0);
+                }
+
+                player.FinishCustomerTurn();
+                turningPlayer = null;
+                OpenHelpDialogue();
             }
         }
-        stareTimer = 6f;
-        if (currentState == AIState.MoveToPlayer)
-            textBubble.text = $"Help me!\n{wantedPickupCode}";
+
+        stareTimer = 1f;
         isStaring = false;
     }
 
@@ -988,6 +1103,7 @@ public class CustomerAI : MonoBehaviour
         TakePackage(pkg);
         currentState = AIState.MoveToCheckout;
         textBubble.text = "Thanks!";
+        StationAudio.Play("thanks", 0.75f);
         textBubble.color = Color.black;
     }
 
@@ -1003,7 +1119,9 @@ public class CustomerAI : MonoBehaviour
                 TakePackage(pkg);
                 currentState = AIState.MoveToCheckout;
                 textBubble.text = "Thanks!";
+                StationAudio.Play("thanks", 0.75f);
                 textBubble.color = Color.black;
+                StationAudio.Play("handoff");
                 giveCooldown = 0.5f;
                 return true;
             }

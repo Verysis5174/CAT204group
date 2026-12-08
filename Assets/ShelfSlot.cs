@@ -1,9 +1,8 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 public class ShelfSlot : MonoBehaviour
 {
-    private const int MaxPackages = 4;
+    public const int MaxPackages = 4;
 
     [Header("货架编号")]
     public string slotID;
@@ -18,7 +17,59 @@ public class ShelfSlot : MonoBehaviour
     public GameObject currentPackage;
 
     // 记录这个货架层实际登记的包裹。
-    private readonly List<GameObject> packagesOnSlot = new List<GameObject>();
+    private readonly Package[] packagesOnSlot = new Package[MaxPackages];
+
+    public static ShelfSlot FindAvailableSlot(out Package package)
+    {
+        ShelfSlot chosen = null;
+        package = null;
+        int eligibleCount = 0;
+
+        foreach (ShelfSlot slot in FindObjectsOfType<ShelfSlot>())
+        {
+            if (!slot.isActiveAndEnabled || slot.isClaimed)
+                continue;
+
+            slot.RefreshTrackedPackages();
+            foreach (Package candidate in slot.packagesOnSlot)
+            {
+                if (!slot.ContainsShelvedPackage(candidate))
+                    continue;
+
+                eligibleCount++;
+                if (Random.Range(0, eligibleCount) == 0)
+                {
+                    chosen = slot;
+                    package = candidate;
+                }
+            }
+        }
+
+        return chosen;
+    }
+
+    public void AddShelvedPackages(System.Collections.Generic.ISet<Package> result)
+    {
+        foreach (Package package in packagesOnSlot)
+        {
+            if (ContainsShelvedPackage(package))
+                result.Add(package);
+        }
+    }
+
+    public bool ContainsShelvedPackage(Package package)
+    {
+        return isActiveAndEnabled &&
+            package != null &&
+            package.gameObject.activeInHierarchy &&
+            package.holder == null &&
+            package.transform.parent == null &&
+            package.isPlaced &&
+            package.currentState == PackageState.OnShelf &&
+            !string.IsNullOrEmpty(package.pickupCode) &&
+            package.targetSlotID == slotID &&
+            System.Array.IndexOf(packagesOnSlot, package) >= 0;
+    }
 
     private void Update()
     {
@@ -27,75 +78,79 @@ public class ShelfSlot : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Package pkg = other.GetComponent<Package>();
-        if (pkg == null)
-            return;
+        TrySnapPackage(other);
+    }
 
-        // 不接收玩家手里拿着的包裹，或已经登记过的包裹。
-        if (other.transform.parent != null || pkg.isPlaced)
-            return;
+    private void OnTriggerStay(Collider other)
+    {
+        // A package may already overlap the shelf when the player releases it.
+        TrySnapPackage(other);
+    }
 
-        // 仍然只接收目标编号与这个货架层相同的包裹。
-        if (pkg.targetSlotID != slotID)
+    private void TrySnapPackage(Collider other)
+    {
+        if (!isActiveAndEnabled || !(other is BoxCollider packageBox) || !other.TryGetComponent(out Package package) ||
+            package.transform.parent != null || package.holder != null ||
+            package.isPlaced || string.IsNullOrEmpty(package.pickupCode) ||
+            package.targetSlotID != slotID || !TryGetComponent(out BoxCollider shelf))
             return;
 
         RefreshTrackedPackages();
 
-        if (packagesOnSlot.Contains(pkg.gameObject))
+        Vector3 row = Vector3.ProjectOnPlane(transform.TransformVector(Vector3.up), Vector3.up);
+        float rowWidth = row.magnitude * shelf.size.y;
+        if (rowWidth <= 0f)
             return;
 
-        if (packagesOnSlot.Count >= MaxPackages)
+        row.Normalize();
+        Quaternion rotation = Quaternion.LookRotation(-ShelfWayfinding.GetOutward(this, shelf), Vector3.up);
+        Vector3 center = shelf.transform.TransformPoint(shelf.center);
+        Vector3 packageScale = package.transform.lossyScale;
+        Vector3 boxSize = Vector3.Scale(packageScale, packageBox.size);
+        Vector3 boxCenter = rotation * Vector3.Scale(packageScale, packageBox.center);
+        center.y = shelf.bounds.max.y + Mathf.Abs(boxSize.y) * 0.5f + 0.002f;
+        center -= boxCenter;
+
+        int best = -1;
+        float bestDistance = float.PositiveInfinity;
+        Vector3 bestPosition = center;
+        for (int i = 0; i < packagesOnSlot.Length; i++)
         {
-            Debug.Log($"货架层 {slotID} 已满，最多放 {MaxPackages} 个包裹。");
-            return;
+            if (packagesOnSlot[i] != null)
+                continue;
+
+            float offset = ((i + 0.5f) / MaxPackages - 0.5f) * rowWidth;
+            Vector3 position = center + row * offset;
+            float distance = (position - package.transform.position).sqrMagnitude;
+            if (distance < bestDistance)
+            {
+                best = i;
+                bestDistance = distance;
+                bestPosition = position;
+            }
         }
 
-        packagesOnSlot.Add(pkg.gameObject);
-        isOccupied = true;
+        if (best < 0)
+            return;
 
-        if (currentPackage == null)
-            currentPackage = pkg.gameObject;
-
-        // 保留玩家放下包裹的位置，不将包裹挪到货架中心。
-        pkg.FreezeOnShelf(transform.position);
-
-        Debug.Log($"包裹已登记到货架层 {slotID}，当前数量：{packagesOnSlot.Count}/{MaxPackages}");
+        package.FreezeOnShelf(bestPosition, rotation);
+        StationAudio.PlayAt("snap", bestPosition);
+        packagesOnSlot[best] = package;
+        RefreshTrackedPackages();
     }
 
     private void RefreshTrackedPackages()
     {
-        for (int i = packagesOnSlot.Count - 1; i >= 0; i--)
+        currentPackage = null;
+        for (int i = 0; i < packagesOnSlot.Length; i++)
         {
-            GameObject packageObject = packagesOnSlot[i];
-
-            if (packageObject == null)
-            {
-                packagesOnSlot.RemoveAt(i);
-                continue;
-            }
-
-            Package pkg = packageObject.GetComponent<Package>();
-
-            // 包裹被玩家拿走、被顾客拿走、送达或移出货架后，
-            // 从这个货架层的登记列表中移除。
-            bool isStillOnShelf =
-                packageObject.activeInHierarchy &&
-                packageObject.transform.parent == null &&
-                pkg != null &&
-                pkg.isPlaced &&
-                pkg.currentState == PackageState.OnShelf;
-
-            if (!isStillOnShelf)
-                packagesOnSlot.RemoveAt(i);
+            Package package = packagesOnSlot[i];
+            if (!ContainsShelvedPackage(package))
+                packagesOnSlot[i] = null;
+            else if (currentPackage == null)
+                currentPackage = package.gameObject;
         }
 
-        if (currentPackage == null || !packagesOnSlot.Contains(currentPackage))
-        {
-            currentPackage = packagesOnSlot.Count > 0
-                ? packagesOnSlot[0]
-                : null;
-        }
-
-        isOccupied = packagesOnSlot.Count > 0;
+        isOccupied = currentPackage != null;
     }
 }

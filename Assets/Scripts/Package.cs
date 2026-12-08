@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
@@ -118,11 +117,34 @@ public class Package : MonoBehaviour
         {
             pickupCodeText.text = string.IsNullOrEmpty(pickupCode)
                 ? "..."
-                : pickupCode;
+                : DisplayPickupCode;
         }
 
         if (pickupCodeCanvas != null && pickupCodeCanvas.worldCamera == null)
             pickupCodeCanvas.worldCamera = Camera.main;
+    }
+
+    public string DisplayPickupCode => $"{pickupCode}  {ShelfSideLabel()}".TrimEnd();
+
+    private string ShelfSideLabel()
+    {
+        if (string.IsNullOrEmpty(targetSlotID))
+            return string.Empty;
+        if (targetSlotID.EndsWith("-L"))
+            return "L";
+        return targetSlotID.EndsWith("-R") ? "R" : string.Empty;
+    }
+
+    private float nextImpactSound;
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (Time.time < nextImpactSound || holder != null ||
+            currentState == PackageState.OnShelf || collision.relativeVelocity.sqrMagnitude < 6.25f)
+            return;
+
+        nextImpactSound = Time.time + 0.25f;
+        StationAudio.PlayAt("bump", transform.position, 0.24f);
     }
 
     public void StoreInCart(Transform cartRoot, Transform packageParent)
@@ -232,45 +254,31 @@ public class Package : MonoBehaviour
         }
     }
 
-    public void FreezeOnShelf(Vector3 slotCenterPos)
+    public void FreezeOnShelf(Vector3 position, Quaternion rotation)
     {
-        if (isPlaced) return;
+        if (isPlaced)
+            return;
 
         isPlaced = true;
         currentState = PackageState.OnShelf;
 
+        if (rb == null)
+            rb = GetComponent<Rigidbody>();
+
         if (rb != null)
         {
-            rb.isKinematic = false;
-            rb.velocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
+            if (!rb.isKinematic)
+            {
+                rb.velocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+            }
+
             rb.isKinematic = true;
+            rb.position = position;
+            rb.rotation = rotation;
         }
 
-        StartCoroutine(SnapToShelfRoutine(slotCenterPos));
-    }
-
-    private IEnumerator SnapToShelfRoutine(Vector3 slotCenterPos)
-    {
-        Vector3 startPos = transform.position;
-        Quaternion startRot = transform.rotation;
-        Vector3 targetPos = Vector3.Lerp(startPos, slotCenterPos, snapCenterRatio);
-        Quaternion targetRot = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
-
-        float t = 0f;
-        float duration = 0.15f;
-
-        while (t < 1f)
-        {
-            t += Time.deltaTime / duration;
-            float smoothT = Mathf.SmoothStep(0f, 1f, t);
-            transform.position = Vector3.Lerp(startPos, targetPos, smoothT);
-            transform.rotation = Quaternion.Slerp(startRot, targetRot, smoothT);
-            yield return null;
-        }
-
-        transform.position = targetPos;
-        transform.rotation = targetRot;
+        transform.SetPositionAndRotation(position, rotation);
     }
 
     public void HandOverTo(MonoBehaviour newHolder, Transform newHoldPoint)

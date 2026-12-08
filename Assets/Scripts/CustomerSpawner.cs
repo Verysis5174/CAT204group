@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class CustomerSpawner : MonoBehaviour
 {
@@ -11,20 +12,45 @@ public class CustomerSpawner : MonoBehaviour
     public BoxCollider spawnArea;
     public Transform entrancePoint;
 
-    [Header("顾客生成时间（秒）")]
-    [SerializeField, Min(0f)] private float firstSpawnDelay = 60f;
+    [Header("开局准备")]
+    [FormerlySerializedAs("firstSpawnDelay")]
+    [InspectorName("准备时间（秒）")]
+    [Tooltip("开始游戏后，第一批顾客可以进店前留给玩家的备货时间。")]
+    [SerializeField, Min(0f)] private float preparationSeconds = 60f;
+
+    [Header("顾客生成间隔（秒）")]
     [SerializeField, Min(0.1f)] private float minSpawnInterval = 2f;
     [SerializeField, Min(0.1f)] private float maxSpawnInterval = 30f;
 
+    [Header("Opening stock")]
+    [SerializeField] private Transform warehouse;
+    [SerializeField] private Transform openingStock;
+    [SerializeField, Min(1)] private int openingPackageCount = 32;
+
+    [Header("班次和墙钟")]
+    [SerializeField, Min(1f)] private float serviceSeconds = 660f;
+    [SerializeField] private Vector3 wallClockPosition = new Vector3(-4.09f, 2.55f, -16.035f);
+    [SerializeField] private float wallClockYaw = 180f;
+
+    private StationShift shift;
     private float nextSpawnTime;
     private bool isSpawnTimerStarted;
+    private bool preparationFinished;
 
     void Start()
     {
         if (spawnArea != null && spawnArea.GetComponent<CustomerSpawnArea>() == null)
             spawnArea.gameObject.AddComponent<CustomerSpawnArea>();
 
+        shift = gameObject.AddComponent<StationShift>();
+        Camera view = player != null ? player.GetComponentInChildren<Camera>() : null;
+        if (view == null)
+            view = Camera.main;
+        shift.Initialize(view != null ? view.transform : null, wallClockPosition, wallClockYaw);
+
+        PrepareOpeningStock();
         GenerateRandomPickupCodes();
+        ShelfWayfinding.AddLabels(warehouse);
     }
 
     public void BeginSpawning()
@@ -33,78 +59,108 @@ public class CustomerSpawner : MonoBehaviour
             return;
 
         isSpawnTimerStarted = true;
-        nextSpawnTime = Time.time + firstSpawnDelay;
+        nextSpawnTime = Time.time + Mathf.Max(0f, preparationSeconds);
+        shift.StartShift(preparationSeconds, serviceSeconds);
+    }
+
+    private void PrepareOpeningStock()
+    {
+        if (warehouse == null || openingStock == null)
+            return;
+
+        Package template = openingStock.GetComponentInChildren<Package>();
+        if (template == null)
+            return;
+
+        var stock = new List<Package>();
+        foreach (Transform child in openingStock)
+        {
+            if (!child.gameObject.activeInHierarchy || !child.CompareTag("Package"))
+                continue;
+
+            // Some of the original scene boxes only have physics and rendering.
+            if (!child.TryGetComponent(out Package package))
+            {
+                package = child.gameObject.AddComponent<Package>();
+                child.gameObject.layer = template.gameObject.layer;
+            }
+
+            stock.Add(package);
+        }
+
+        while (stock.Count < openingPackageCount)
+        {
+            Package copy = Instantiate(template, openingStock);
+            copy.name = $"Warehouse Package {stock.Count + 1:00}";
+            stock.Add(copy);
+        }
+
+        for (int i = 0; i < stock.Count; i++)
+        {
+            // Four columns between the warehouse racks, with the adjacent aisle free.
+            Vector3 offset = new Vector3(-4.55f + i % 4 * 0.62f, -0.67f, -5.1f + i / 4 * 0.72f);
+            stock[i].transform.position = warehouse.TransformPoint(offset);
+        }
     }
 
     private void GenerateRandomPickupCodes()
     {
-        ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
-        Package[] allPackages = FindObjectsOfType<Package>();
-
-        HashSet<string> slotIDs = new HashSet<string>();
-
-        foreach (ShelfSlot slot in allSlots)
+        var slotIDs = new HashSet<string>();
+        var availableSlots = new List<string>();
+        foreach (ShelfSlot slot in FindObjectsOfType<ShelfSlot>())
         {
-            if (slot != null && !string.IsNullOrWhiteSpace(slot.slotID))
-                slotIDs.Add(slot.slotID);
-        }
-
-        if (slotIDs.Count == 0)
-        {
-            Debug.LogError("没有找到带有有效 slotID 的 ShelfSlot，无法生成包裹取件码。");
-            return;
-        }
-
-        // 每个货架层最多准备 4 个编号位置。
-        // 例如：04-02-L-01 到 04-02-L-04。
-        List<string> availableCodes = new List<string>();
-
-        foreach (string slotID in slotIDs)
-        {
-            for (int position = 1; position <= 4; position++)
-                availableCodes.Add($"{slotID}-{position:00}");
-        }
-
-        if (allPackages.Length > availableCodes.Count)
-        {
-            Debug.LogError(
-                $"包裹数量为 {allPackages.Length}，超过可用的唯一取件码数量 {availableCodes.Count}。");
-            return;
-        }
-
-        // 打乱全部编号，避免包裹每次都按固定顺序分配。
-        for (int i = availableCodes.Count - 1; i > 0; i--)
-        {
-            int randomIndex = Random.Range(0, i + 1);
-            string temp = availableCodes[i];
-            availableCodes[i] = availableCodes[randomIndex];
-            availableCodes[randomIndex] = temp;
-        }
-
-        for (int i = 0; i < allPackages.Length; i++)
-        {
-            Package package = allPackages[i];
-            if (package == null)
+            if (!slot.isActiveAndEnabled ||
+                (warehouse != null && slot.transform.IsChildOf(warehouse)) ||
+                string.IsNullOrWhiteSpace(slot.slotID) ||
+                !slotIDs.Add(slot.slotID))
                 continue;
 
-            string pickupCode = availableCodes[i];
-            int lastDash = pickupCode.LastIndexOf('-');
+            for (int position = 0; position < ShelfSlot.MaxPackages; position++)
+                availableSlots.Add(slot.slotID);
+        }
 
-            package.pickupCode = pickupCode;
-            package.targetSlotID = pickupCode.Substring(0, lastDash);
+        Package[] packages = FindObjectsOfType<Package>();
+        if (packages.Length > availableSlots.Count || packages.Length > 9000)
+        {
+            Debug.LogError($"Cannot assign {packages.Length} packages to {availableSlots.Count} shelf positions.");
+            return;
+        }
 
-            Debug.Log(
-                $"包裹 {package.name}：取件码 {package.pickupCode}，目标货架层 {package.targetSlotID}");
+        var serials = new HashSet<int>();
+        foreach (Package package in packages)
+        {
+            int index = Random.Range(0, availableSlots.Count);
+            string slotID = availableSlots[index];
+            int lastIndex = availableSlots.Count - 1;
+            availableSlots[index] = availableSlots[lastIndex];
+            availableSlots.RemoveAt(lastIndex);
+
+            int serial = Random.Range(1000, 10000);
+            while (!serials.Add(serial))
+                serial = serial == 9999 ? 1000 : serial + 1;
+
+            package.targetSlotID = slotID;
+            string[] parts = slotID.Split('-');
+            string location = parts.Length == 3 && int.TryParse(parts[1], out int level)
+                ? $"{parts[0]}-{level}"
+                : slotID;
+            package.pickupCode = $"{location}-{serial}";
         }
     }
 
     void Update()
     {
-        if (!isSpawnTimerStarted)
+        if (!isSpawnTimerStarted || StationShift.IsClosed)
             return;
 
         if (Time.time < nextSpawnTime)
             return;
+
+        if (!preparationFinished)
+        {
+            preparationFinished = true;
+            StationAudio.Play("start");
+        }
 
         int roll = Random.Range(0, 100);
         int customerCount = 1;
@@ -134,46 +190,16 @@ public class CustomerSpawner : MonoBehaviour
         else
             type = (CustomerType)Random.Range(0, 3);
 
-        ShelfSlot targetSlot = null;
-        Package targetPackage = null;
-        string targetSlotID = string.Empty;
+        ShelfSlot targetSlot = ShelfSlot.FindAvailableSlot(out Package availablePackage);
+        if (targetSlot == null)
+            return false;
 
-        // 普通顾客生成时就认领包裹。
-        // 小偷生成时不认领，等巡逻结束后再随机找已入库包裹。
-        if (type != CustomerType.Thief)
-        {
-            ShelfSlot[] allSlots = FindObjectsOfType<ShelfSlot>();
+        // Thieves still choose their package after patrolling.
+        Package targetPackage = type == CustomerType.Thief ? null : availablePackage;
+        if (targetPackage == null)
+            targetSlot = null;
 
-            foreach (var slot in allSlots)
-            {
-                if (slot == null ||
-                    !slot.isOccupied ||
-                    slot.currentPackage == null ||
-                    slot.isClaimed)
-                {
-                    continue;
-                }
-
-                Package package = slot.currentPackage.GetComponent<Package>();
-
-                if (package == null ||
-                    !package.gameObject.activeInHierarchy ||
-                    package.holder != null)
-                {
-                    continue;
-                }
-
-                targetSlot = slot;
-                targetPackage = package;
-                break;
-            }
-
-            if (targetSlot == null)
-                return false;
-
-            targetSlot.isClaimed = true;
-            targetSlotID = targetSlot.slotID;
-        }
+        string targetSlotID = targetSlot != null ? targetSlot.slotID : string.Empty;
 
         Vector3 spawnPos = new Vector3(0, 0, 10);
 

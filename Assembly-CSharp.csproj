@@ -10,7 +10,7 @@
     <ProductVersion>10.0.20506</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <RootNamespace></RootNamespace>
-    <ProjectGuid>{2CADBE34-B3DD-7540-B128-E14FFB75D9C6}</ProjectGuid>
+    <ProjectGuid>{311ECFE1-4B72-FF18-3654-3BD185C83BB0}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <AssemblyName>Assembly-CSharp</AssemblyName>
@@ -60,11 +60,37 @@
     <Analyzer Include="D:\Unity\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scripts\CartPackageStorage.cs" />
+    <Compile Include="Assets\UI\StartScreen.cs" />
+    <Compile Include="Assets\Scripts\FlyerPageController.cs" />
+    <Compile Include="Assets\Scripts\PickupCodeCanvas.cs" />
     <Compile Include="Assets\Scenes\MinimapCameraFollow.cs" />
     <Compile Include="Assets\PlayerController.cs" />
+    <Compile Include="Assets\Scripts\Package.cs" />
+    <Compile Include="Assets\UI\InventoryBar.cs" />
+    <Compile Include="Assets\Scripts\HeadBob.cs" />
+    <Compile Include="Assets\UI\KeyGuide.cs" />
+    <Compile Include="Assets\Scripts\StationShift.cs" />
     <Compile Include="Assets\Scenes\MinimapIcon.cs" />
+    <Compile Include="Assets\Scripts\ScannerViewMotion.cs" />
+    <Compile Include="Assets\Scripts\InventoryBarUI.cs" />
     <Compile Include="Assets\ShelfSlot.cs" />
+    <Compile Include="Assets\Scripts\CartGrab.cs" />
+    <Compile Include="Assets\Scripts\CustomerType.cs" />
+    <Compile Include="Assets\Scripts\ShelfWayfinding.cs" />
+    <Compile Include="Assets\Scripts\FlyerHighlight.cs" />
+    <Compile Include="Assets\Scripts\CustomerSpawner.cs" />
+    <Compile Include="Assets\Scripts\ScannerPickup.cs" />
+    <Compile Include="Assets\UI\DepotUIFlow.cs" />
+    <Compile Include="Assets\Scripts\CustomerSpawnArea.cs" />
+    <Compile Include="Assets\Scripts\PushCart.cs" />
     <Compile Include="Assets\Scenes\MenuController.cs" />
+    <Compile Include="Assets\Scripts\StationAudio.cs" />
+    <Compile Include="Assets\UI\DepotUIDemo.cs" />
+    <Compile Include="Assets\Scripts\ScannerCounterDisplay.cs" />
+    <Compile Include="Assets\UI\ResultScreen.cs" />
+    <Compile Include="Assets\Scripts\CustomerHelpUI.cs" />
+    <Compile Include="Assets\Scripts\CustomerAI.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -73,6 +99,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
+    <None Include="Assets\model\shopping-cart\Materials\ShoppingCartCutout.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Custom-Atlas.shader" />
@@ -87,6 +114,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
+    <None Include="Assets\UI\FontLicense.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
   </ItemGroup>
   <ItemGroup>
@@ -428,18 +456,6 @@
     </Reference>
     <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
       <HintPath>Library\PackageCache\com.unity.visualscripting@1.9.4\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Android.Types">
-      <HintPath>D:\Unity\Editor\Data\PlaybackEngines\AndroidPlayer\Unity.Android.Types.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Android.Gradle">
-      <HintPath>D:\Unity\Editor\Data\PlaybackEngines\AndroidPlayer\Unity.Android.Gradle.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Android.GradleProject">
-      <HintPath>D:\Unity\Editor\Data\PlaybackEngines\AndroidPlayer\Unity.Android.GradleProject.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="netstandard">

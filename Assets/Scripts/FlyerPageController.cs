@@ -41,6 +41,7 @@ public class FlyerPageController : MonoBehaviour
         if (pages == null || currentPage >= pages.Length - 1)
             return;
 
+        StationAudio.Play("page", 0.25f);
         ShowPage(currentPage + 1);
     }
 
@@ -48,6 +49,8 @@ public class FlyerPageController : MonoBehaviour
     {
         if (pages == null || currentPage != pages.Length - 1)
             return;
+
+        StationAudio.Play("button", 0.25f);
 
         flyerPanel.SetActive(false);
         Cursor.lockState = CursorLockMode.Locked;
