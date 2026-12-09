@@ -1,0 +1,28 @@
+Parcel Please! ｜ UI 预制体接入说明
+
+打开演示
+使用 Unity 2022.3.62f3c1 打开 ParcelDepotUI。打开 Assets/DepotUI/Demo/DepotUIDemo.unity，按 Play。
+在首页选择 Select Level，再选 Level 1。初次进入依次显示立体键位图、老板的五条叮嘱和员工考核表。点 Done 进入操作画面。
+F1 可展开或收起键位图。Esc 打开游戏内设置。进入 Operations Guide 可分别重看 Controls 和 Station Rules。
+按住 Tab 滚动鼠标滚轮可切换右侧双格工具栏。左侧三格包裹栏支持数字行 1、2、3 和数字小键盘 1、2、3（打开 Num Lock），也可以点击格子。
+演示场景另有三个预览键。F6 显示开业通知，F7 向当前背包格填入示例编号 10-3，F8 显示结算单。演示默认 86 分，可在 Demo events 组件调整。
+
+接入游戏工程
+从 Assets > Import Package > Custom Package 导入 Parcel_Please_UI.unitypackage，或复制完整的 Assets/DepotUI 目录及对应 .meta。项目需具备 Unity UI（uGUI）。
+将 Assets/DepotUI/Prefabs/DepotUI.prefab 放入场景根节点。它自带 Canvas 和缩放设置。场景中使用一个 EventSystem，搭配游戏所用输入系统对应的 UI Input Module。
+总预制体内已连接八个界面。现有 Canvas 也可分别使用 StartScreen、InventoryBar、KeyGuide、RuleBook、ParcelBackpack、InGameSettings、BusinessNotice 和 ResultScreen。独立使用时，由场景管理器挂接按钮事件与显示时机。
+两张可独立使用的规则图位于 Assets/DepotUI/RuleSheets。RuleBook.prefab 中的文字、字号和页面布局均可编辑。
+
+对接入口
+以下 flow 指场景中的 DepotUI.DepotUIFlow。
+• flow.firstLevelRequested 在玩家选择第一关时发出。flow.introductionFinished 在玩家首次读完两页规则后发出，主游戏可在此启动准备阶段。
+• 营业开始时调用 flow.ShowBusinessNotice() 显示 “Open for Business!”。BusinessNotice 的 Display Seconds 调整展示时长。真实倒计时、营业触发、包裹交互及业务计分由主游戏负责。
+• flow.backpack.SetParcel(0, "10-3") 会在第一个格子显示 10 号货架第 3 层。三个格子的代码索引依次为 0、1、2，画面角标依次为 1、2、3。移出包裹时传入空字符串。selectionChanged 通知主游戏当前所选格。
+• flow.inventory.SetRemaining(count) 更新盘点机显示，flow.inventory.CanPushCart 表示当前是否空手。工具栏独立于包裹栏。
+• flow.ShowResult(totalScore) 显示 0 至 100 分，并按 0–39、40–59、60–79、80–100 分分别点亮 0、1、2、3 颗星。0 分时同样可以结算。
+• 主游戏可监听 flow.pauseChanged(bool) 处理暂停、输入与光标，监听 flow.homeRequested 处理退回标题后的关卡卸载。音量在首页和游戏内设置间同步，使用 AudioListener.volume 和 DepotUI.MasterVolume。
+• 已使用统一输入管理器的项目，可关闭对应组件的 Read Local Input，改由主游戏调用 flow.ToggleSettings()、flow.ToggleControls()、flow.backpack.SelectSlot(index) 和 flow.inventory.SelectSlot(index)。
+
+员工考核表
+及时入库每件 +3，帮助顾客每次 +5，抓住小偷每次 +10。每次投诉扣 5 分，每次丢失包裹扣 10 分。
+
