@@ -36,6 +36,15 @@ public static class ShelfWayfinding
             if (level != 1)
                 continue;
 
+            Vector3 edgeNormal = Vector3.Cross(Vector3.up, outward);
+            Vector3 edge = shelfBounds.center + edgeNormal *
+                (Vector3.Dot(shelfBounds.extents, new Vector3(Mathf.Abs(edgeNormal.x), 0, Mathf.Abs(edgeNormal.z))) + 0.025f);
+            AddPaper(face, $"Side {rack} A", rack, edge,
+                Quaternion.LookRotation(-edgeNormal, Vector3.up), new Vector2(0.32f, 0.18f));
+            Vector3 oppositeEdge = shelfBounds.center * 2f - edge;
+            AddPaper(face, $"Side {rack} B", rack, oppositeEdge,
+                Quaternion.LookRotation(edgeNormal, Vector3.up), new Vector2(0.32f, 0.18f));
+
             Vector3 floor = board + outward * 0.52f;
             floor.y = shelfBounds.min.y + 0.25f;
             if (Physics.Raycast(floor, Vector3.down, out RaycastHit hit, 0.65f,

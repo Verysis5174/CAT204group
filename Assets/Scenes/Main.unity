@@ -2213,7 +2213,7 @@ GameObject:
   - component: {fileID: 23077593}
   - component: {fileID: 23077595}
   - component: {fileID: 23077594}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4712,7 +4712,7 @@ GameObject:
   - component: {fileID: 45051240}
   - component: {fileID: 45051242}
   - component: {fileID: 45051241}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9707,7 +9707,7 @@ Transform:
   m_GameObject: {fileID: 95427177}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: 1.7663615, y: -0.11, z: 0.0011499971}
+  m_LocalPosition: {x: -1.7, y: -0.11, z: 0.0011499971}
   m_LocalScale: {x: 1.0549846, y: 0.99742013, z: 0.81835216}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10080,7 +10080,7 @@ GameObject:
   - component: {fileID: 99555552}
   - component: {fileID: 99555554}
   - component: {fileID: 99555553}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10753,7 +10753,7 @@ GameObject:
   - component: {fileID: 106140834}
   - component: {fileID: 106140836}
   - component: {fileID: 106140835}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21232,7 +21232,7 @@ GameObject:
   - component: {fileID: 208089465}
   - component: {fileID: 208089467}
   - component: {fileID: 208089466}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25171,7 +25171,7 @@ GameObject:
   - component: {fileID: 255930639}
   - component: {fileID: 255930641}
   - component: {fileID: 255930640}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25883,7 +25883,7 @@ GameObject:
   - component: {fileID: 265113572}
   - component: {fileID: 265113574}
   - component: {fileID: 265113573}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27124,7 +27124,7 @@ GameObject:
   - component: {fileID: 283435570}
   - component: {fileID: 283435572}
   - component: {fileID: 283435571}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27295,6 +27295,8 @@ MonoBehaviour:
   attackRadius: 1.5
   attackCooldown: 0.5
   cam: {fileID: 963194227}
+  backpackViewPrefab: {fileID: 7262486309361765877, guid: 16e279bd838a3454581e57fa00f5ddfd, type: 3}
+  toolViewPrefab: {fileID: 8495886125980619240, guid: e3e61787af3803441a6fa4b5379f189c, type: 3}
 --- !u!114 &283967653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29743,7 +29745,7 @@ GameObject:
   - component: {fileID: 309078158}
   - component: {fileID: 309078160}
   - component: {fileID: 309078159}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34776,8 +34778,8 @@ Transform:
   m_GameObject: {fileID: 365287617}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071069, y: -0, z: -0, w: 0.70710677}
-  m_LocalPosition: {x: 0.0006146357, y: -3.23, z: 0.028692044}
-  m_LocalScale: {x: 1.8224922, y: 1.1511503, z: 1.3737301}
+  m_LocalPosition: {x: -0.02, y: -3.195, z: 0.03}
+  m_LocalScale: {x: 1.7931458, y: 1.29499, z: 1.1730672}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1297978222}
@@ -37278,7 +37280,7 @@ GameObject:
   - component: {fileID: 393895461}
   - component: {fileID: 393895463}
   - component: {fileID: 393895462}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41132,7 +41134,7 @@ GameObject:
   - component: {fileID: 430905119}
   - component: {fileID: 430905121}
   - component: {fileID: 430905120}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53269,8 +53271,8 @@ Transform:
   m_GameObject: {fileID: 547902396}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: -0, w: 0.7071067}
-  m_LocalPosition: {x: -0, y: 5.4, z: 0}
-  m_LocalScale: {x: 100, y: 100, z: 88.892}
+  m_LocalPosition: {x: -0.00099422, y: -5.840683, z: -0.18359}
+  m_LocalScale: {x: 97.054, y: 97.054, z: 86.27324}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2043089268}
@@ -60630,7 +60632,7 @@ GameObject:
   - component: {fileID: 629208849}
   - component: {fileID: 629208851}
   - component: {fileID: 629208850}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64387,7 +64389,7 @@ GameObject:
   - component: {fileID: 675016299}
   - component: {fileID: 675016301}
   - component: {fileID: 675016300}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67885,7 +67887,7 @@ GameObject:
   - component: {fileID: 707059585}
   - component: {fileID: 707059587}
   - component: {fileID: 707059586}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73519,11 +73521,11 @@ MonoBehaviour:
   entrancePoint: {fileID: 2114139815}
   preparationSeconds: 90
   startShiftOnLoad: 1
-  minSpawnInterval: 2
-  maxSpawnInterval: 2
+  minSpawnInterval: 9
+  maxSpawnInterval: 17
   warehouse: {fileID: 109554284}
   openingStock: {fileID: 1555771533}
-  openingPackageCount: 32
+  openingPackageCount: 84
   openingAppearances:
   - model: {fileID: 919132149155446097, guid: f601349727ae34e4c84a0e60df425bee, type: 3}
     texture: {fileID: 2800000, guid: 59e5560416c782c44b8a5992c2f259fd, type: 3}
@@ -73557,6 +73559,11 @@ MonoBehaviour:
   totalShiftSeconds: 360
   wallClockPosition: {x: -4.09, y: 2.55, z: -16.035}
   wallClockYaw: 180
+  keyGuidePrefab: {fileID: 7514555081802400133, guid: b2bff0bdd35f76648b0774bb6499a5f1, type: 3}
+  ruleBookPrefab: {fileID: 4514632977631756690, guid: 1ccd63a6328032d4da415c2501a3d756, type: 3}
+  businessNoticePrefab: {fileID: 8663817666225606251, guid: 55c9d4c82e98016489a5ede4ab41464d, type: 3}
+  settingsPrefab: {fileID: 1549011322021504234, guid: 0e86b9014708d0a44908e31c20e0d6b2, type: 3}
+  resultPrefab: {fileID: 1666011326646816225, guid: bd9cb6336be66864485f5708864fb44b, type: 3}
 --- !u!4 &775504550
 Transform:
   m_ObjectHideFlags: 0
@@ -75296,7 +75303,7 @@ GameObject:
   - component: {fileID: 797161770}
   - component: {fileID: 797161772}
   - component: {fileID: 797161771}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -80451,7 +80458,7 @@ GameObject:
   - component: {fileID: 844174713}
   - component: {fileID: 844174715}
   - component: {fileID: 844174714}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84514,6 +84521,7 @@ GameObject:
   - component: {fileID: 898158200}
   - component: {fileID: 898158199}
   - component: {fileID: 898158198}
+  - component: {fileID: 2058392010}
   m_Layer: 0
   m_Name: wall (1)
   m_TagString: Untagged
@@ -84601,12 +84609,28 @@ Transform:
   m_GameObject: {fileID: 898158197}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: -14.32, y: 1, z: 0.55}
+  m_LocalPosition: {x: -13.42, y: 1, z: 0.55}
   m_LocalScale: {x: 8.1573, y: 0.3, z: 35.494022}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+--- !u!208 &2058392010
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898158197}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.5, y: 2.5, z: 0.5}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 0
+  m_Center: {x: 0, y: 1.5, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &898687677
 GameObject:
   m_ObjectHideFlags: 0
@@ -85389,7 +85413,7 @@ GameObject:
   - component: {fileID: 907870759}
   - component: {fileID: 907870761}
   - component: {fileID: 907870760}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96260,13 +96284,13 @@ GameObject:
   - component: {fileID: 1027520947}
   - component: {fileID: 1027520946}
   - component: {fileID: 1027520945}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Floor (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 8
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!65 &1027520945
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -96347,8 +96371,8 @@ Transform:
   m_GameObject: {fileID: 1027520944}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.38, y: 2.94, z: -0.58}
-  m_LocalScale: {x: 39.0795, y: 0.3, z: 31.897093}
+  m_LocalPosition: {x: 5.83, y: 2.94, z: -0.58}
+  m_LocalScale: {x: 38.1795, y: 0.3, z: 31.897093}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -100560,7 +100584,7 @@ GameObject:
   - component: {fileID: 1071011504}
   - component: {fileID: 1071011506}
   - component: {fileID: 1071011505}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105236,8 +105260,8 @@ Transform:
   m_GameObject: {fileID: 1128408154}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 0.21, y: 1, z: 14.97}
-  m_LocalScale: {x: 7.8456, y: 0.3, z: 31.968}
+  m_LocalPosition: {x: 0.66, y: 1, z: 14.97}
+  m_LocalScale: {x: 7.8456, y: 0.3, z: 31.068}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -105932,8 +105956,8 @@ Transform:
   m_GameObject: {fileID: 1140716327}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.9, y: 1.1, z: 2.16}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 1.84, y: 0.98026, z: 2.16}
+  m_LocalScale: {x: 0.9541201, y: 0.99964875, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 661171701}
@@ -107504,7 +107528,7 @@ GameObject:
   - component: {fileID: 1156057154}
   - component: {fileID: 1156057156}
   - component: {fileID: 1156057155}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -114121,7 +114145,7 @@ GameObject:
   - component: {fileID: 1235776224}
   - component: {fileID: 1235776226}
   - component: {fileID: 1235776225}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -129680,7 +129704,7 @@ GameObject:
   - component: {fileID: 1407685122}
   - component: {fileID: 1407685124}
   - component: {fileID: 1407685123}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -133005,7 +133029,7 @@ GameObject:
   - component: {fileID: 1446919660}
   - component: {fileID: 1446919662}
   - component: {fileID: 1446919661}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -134174,7 +134198,7 @@ GameObject:
   - component: {fileID: 1465880529}
   - component: {fileID: 1465880528}
   - component: {fileID: 1465880527}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Floor (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -144193,7 +144217,7 @@ GameObject:
   - component: {fileID: 1573516123}
   - component: {fileID: 1573516125}
   - component: {fileID: 1573516124}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -148371,7 +148395,7 @@ GameObject:
   - component: {fileID: 1622732247}
   - component: {fileID: 1622732249}
   - component: {fileID: 1622732248}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -156003,7 +156027,7 @@ GameObject:
   - component: {fileID: 1709673521}
   - component: {fileID: 1709673523}
   - component: {fileID: 1709673522}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -164662,8 +164686,8 @@ Transform:
   m_GameObject: {fileID: 1810038720}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: 5.14, y: 1, z: -16.208}
-  m_LocalScale: {x: 5.811681, y: 0.3, z: 39.25598}
+  m_LocalPosition: {x: 5.59, y: 1, z: -16.208}
+  m_LocalScale: {x: 5.811681, y: 0.3, z: 38.35598}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -177364,7 +177388,7 @@ GameObject:
   - component: {fileID: 1969201154}
   - component: {fileID: 1969201156}
   - component: {fileID: 1969201155}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -179942,8 +179966,8 @@ Transform:
   m_GameObject: {fileID: 1996139725}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.38, y: -0.15, z: -0.58}
-  m_LocalScale: {x: 39.0795, y: 0.3, z: 31.897093}
+  m_LocalPosition: {x: 5.83, y: -0.15, z: -0.58}
+  m_LocalScale: {x: 38.1795, y: 0.3, z: 31.897093}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -182627,7 +182651,7 @@ GameObject:
   - component: {fileID: 2030811638}
   - component: {fileID: 2030811640}
   - component: {fileID: 2030811639}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -183216,7 +183240,7 @@ GameObject:
   - component: {fileID: 2033372637}
   - component: {fileID: 2033372639}
   - component: {fileID: 2033372638}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -185738,10 +185762,10 @@ MonoBehaviour:
   entrancePosition: {x: 24.65, y: 0, z: -11.55}
   warehouseDoorPosition: {x: 17.21, y: 0, z: 14.97}
   characterLooks:
-  - model: {fileID: -927199367670048503, guid: eb718c21e17848578eea0f9b18265fe9, type: 3}
+  - model: {fileID: 919132149155446097, guid: eb718c21e17848578eea0f9b18265fe9, type: 3}
     texture: {fileID: 2800000, guid: fcf162a52ce3ec54394ef9e7f3a3d861, type: 3}
     materialName: 
-  - model: {fileID: -927199367670048503, guid: 20b96267bcd6bd74397806cf09d63a7f, type: 3}
+  - model: {fileID: 919132149155446097, guid: 20b96267bcd6bd74397806cf09d63a7f, type: 3}
     texture: {fileID: 2800000, guid: 5c8a91156237d9f4f9c8a86429780bf1, type: 3}
     materialName: Face
   automaticDoor: {fileID: 1152626876}
@@ -190730,7 +190754,7 @@ GameObject:
   - component: {fileID: 2058691458}
   - component: {fileID: 2058691460}
   - component: {fileID: 2058691459}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Housing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -192520,7 +192544,7 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 3.531858, y: 2.9655948, z: 0.3872329}
-  m_Center: {x: 1.765929, y: 1.4827974, z: 0}
+  m_Center: {x: -1.765929, y: 1.4827974, z: 0}
 --- !u!4 &2078553205
 Transform:
   m_ObjectHideFlags: 0
@@ -192530,7 +192554,7 @@ Transform:
   m_GameObject: {fileID: 2078553203}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.7663615, y: 0.11720264, z: -0.0011499971}
+  m_LocalPosition: {x: 1.6775796, y: 0.11720264, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -195980,7 +196004,7 @@ GameObject:
   - component: {fileID: 2115737092}
   - component: {fileID: 2115737094}
   - component: {fileID: 2115737093}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Glowing Diffuser
   m_TagString: Untagged
   m_Icon: {fileID: 0}

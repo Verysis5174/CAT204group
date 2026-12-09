@@ -14,16 +14,51 @@ public class StationShift : MonoBehaviour
     private bool closed;
     private int missedRequests;
     private int ignoredWaitingCustomers;
-    private int throws;
     private int caught;
     private int escaped;
+    private readonly System.Collections.Generic.HashSet<Package> stocked = new System.Collections.Generic.HashSet<Package>();
+    public static void ParcelStocked(Package package)
+    {
+        if (current != null && !current.closed && current.stocked.Add(package))
+            AddReputation(1, "Parcel shelved");
+    }
+
+    private int reputationEvents;
+    private int Reputation { get; set; }
+    private readonly System.Collections.Generic.Queue<(string message, int delta, float expires)> recentScores =
+        new System.Collections.Generic.Queue<(string, int, float)>();
+
+    private void ShowScore(string reason, int delta, string score)
+    {
+        if (recentScores.Count == 3)
+            recentScores.Dequeue();
+        recentScores.Enqueue(($"{delta:+0;-0;0} {score}  {reason}", delta, Time.unscaledTime + 7f));
+    }
     private int unstocked;
+
+    public static void AddReputation(int points, string reason)
+    {
+        if (current != null && !current.closed)
+        {
+            int previous = current.Reputation;
+            current.Reputation = Mathf.Clamp(previous + points, 0, 100);
+            int applied = current.Reputation - previous;
+            current.reputationEvents += applied;
+            current.ShowScore(reason, applied, "Rep");
+        }
+    }
     private int checkedOut;
     private int lastMinute = -1;
     private TextMeshProUGUI wallClock;
     private TextMeshProUGUI watchClock;
     private Transform leftHand;
     private Transform rightHand;
+    private PlayerController player;
+    private float placeAnimationStart = float.NegativeInfinity;
+    private Vector3 releaseLeft;
+    private Vector3 releaseRight;
+    private static readonly Vector3 RestLeft = new Vector3(-0.29f, -0.25f, 0.55f);
+    private static readonly Vector3 RestRight = new Vector3(0.29f, -0.25f, 0.55f);
 
     public static bool IsClosed => current != null && current.closed;
 
@@ -36,6 +71,7 @@ public class StationShift : MonoBehaviour
         if (view == null)
             return;
 
+        player = view.GetComponentInParent<PlayerController>();
         leftHand = MakeHand(view, "Left Hand");
         rightHand = MakeHand(view, "Right Hand");
         Cube(leftHand, "Watch Strap", new Vector3(0, 0, -0.046f),
@@ -66,15 +102,15 @@ public class StationShift : MonoBehaviour
             return;
 
         if (type == CustomerType.NeedsHelpAtDoor)
+        {
             current.ignoredWaitingCustomers++;
+            AddReputation(-4, "Customer left");
+        }
         else if (type == CustomerType.FollowsPlayer)
+        {
             current.missedRequests++;
-    }
-
-    public static void ThrewCustomer(CustomerType type)
-    {
-        if (current != null && !current.closed && type != CustomerType.Thief)
-            current.throws++;
+            AddReputation(-3, "Customer left");
+        }
     }
 
     public static void ThiefResult(bool recovered)
@@ -83,9 +119,16 @@ public class StationShift : MonoBehaviour
             return;
 
         if (recovered)
+        {
             current.caught++;
+            current.ShowScore("Parcel recovered", 1, "Luck");
+        }
         else
+        {
             current.escaped++;
+            current.ShowScore("Thief escaped with parcel", -1, "Luck");
+            AddReputation(-10, "Theft");
+        }
     }
 
     private void Update()
@@ -120,6 +163,8 @@ public class StationShift : MonoBehaviour
             watchClock.text = clock;
     }
 
+    private bool usingResultScreen;
+
     private void CloseShift()
     {
         var shelved = new System.Collections.Generic.HashSet<Package>();
@@ -139,6 +184,9 @@ public class StationShift : MonoBehaviour
         }
 
         closed = true;
+        usingResultScreen = DepotUI.StationGuide.ShowResult(Reputation,
+            $"Luck {caught - escaped:+0;-0;0} (caught {caught}, escaped {escaped})   |   Checked out {checkedOut}\n" +
+            $"Unstocked {unstocked}   |   Missed help {missedRequests + ignoredWaitingCustomers}   |   Net reputation {reputationEvents:+0;-0;0}");
         CustomerHelpUI.Dismiss();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -148,28 +196,87 @@ public class StationShift : MonoBehaviour
     private void OnGUI()
     {
         if (!closed)
-            return;
+        {
+            while (recentScores.Count > 0 && recentScores.Peek().expires <= Time.unscaledTime)
+                recentScores.Dequeue();
 
-        int reputation = Mathf.Max(0, 100 - missedRequests * 3 - ignoredWaitingCustomers * 4 -
-            throws * 5 - Mathf.Min(20, unstocked * 2));
+            GUILayout.BeginArea(new Rect(Screen.width - 265f, Screen.height * 0.32f, 249f, 119f), GUI.skin.box);
+            GUILayout.Label($"Reputation {Reputation} / 100    Luck {caught - escaped:+0;-0;0}");
+            Color originalColor = GUI.contentColor;
+            foreach (var entry in recentScores)
+            {
+                GUI.contentColor = entry.delta == 0 ? originalColor : (entry.delta > 0 ? new Color(0.57f, 1f, 0.68f) : new Color(1f, 0.64f, 0.6f));
+                GUILayout.Label(entry.message);
+            }
+            GUI.contentColor = originalColor;
+            GUILayout.EndArea();
+            return;
+        }
+
+        if (usingResultScreen) return;
         float width = Mathf.Min(450f, Screen.width - 32f);
         var area = new Rect((Screen.width - width) / 2f, (Screen.height - 300f) / 2f, width, 300f);
         GUILayout.BeginArea(area, GUI.skin.box);
         GUILayout.Space(12);
         GUILayout.Label("20:00  |  SHIFT COMPLETE");
         GUILayout.Space(10);
-        GUILayout.Label($"Reputation  {reputation} / 100");
+        int stars = Reputation >= 80 ? 3 : Reputation >= 60 ? 2 : Reputation >= 40 ? 1 : 0;
+        GUILayout.Label($"Reputation  {Reputation} / 100  |  {stars} / 3 stars");
         GUILayout.Label($"Luck  {caught - escaped:+0;-0;0}   (caught {caught}, escaped {escaped})");
         GUILayout.Space(10);
         GUILayout.Label($"Checked-out parcels  {checkedOut}");
-        GUILayout.Label($"Unstocked parcels  {unstocked}   (-{Mathf.Min(20, unstocked * 2)})");
+        GUILayout.Label($"Unstocked parcels  {unstocked}");
         GUILayout.Label($"Missed help  {missedRequests + ignoredWaitingCustomers}   (-{missedRequests * 3 + ignoredWaitingCustomers * 4})");
-        GUILayout.Label($"Customers thrown  {throws}   (-{throws * 5})");
+        GUILayout.Label($"Net reputation change  {reputationEvents:+0;-0;0}");
         GUILayout.FlexibleSpace();
         if (GUILayout.Button("Play again", GUILayout.Height(32)))
             SceneManager.LoadScene(gameObject.scene.name);
         GUILayout.Space(8);
         GUILayout.EndArea();
+    }
+
+    public static void AnimateParcelPlacement()
+    {
+        if (current == null || current.leftHand == null || current.rightHand == null)
+            return;
+
+        current.placeAnimationStart = Time.time;
+        current.releaseLeft = current.leftHand.localPosition;
+        current.releaseRight = current.rightHand.localPosition;
+    }
+
+    private void LateUpdate()
+    {
+        if (leftHand == null || rightHand == null || player == null)
+            return;
+
+        Vector3 left = RestLeft, right = RestRight;
+        Package package = player.GetHeldPackage();
+        if (package != null && package.TryGetComponent(out BoxCollider box))
+        {
+            Vector3 half = box.size * 0.5f;
+            Transform view = leftHand.parent;
+            Vector3 grip = box.center + new Vector3(0, -half.y * 0.68f, -half.z * 0.46f);
+            left = view.InverseTransformPoint(box.transform.TransformPoint(grip - Vector3.right * half.x));
+            right = view.InverseTransformPoint(box.transform.TransformPoint(grip + Vector3.right * half.x));
+            left += new Vector3(-0.036f, -0.01f, -0.035f);
+            right += new Vector3(0.036f, -0.01f, -0.035f);
+        }
+        else
+        {
+            float t = (Time.time - placeAnimationStart) / 0.32f;
+            if (t >= 0f && t < 1f)
+            {
+                Vector3 lowering = new Vector3(0, -0.10f, 0.08f) * Mathf.Sin(Mathf.PI * t);
+                float blend = Mathf.SmoothStep(0f, 1f, t);
+                left = Vector3.Lerp(releaseLeft, RestLeft, blend) + lowering;
+                right = Vector3.Lerp(releaseRight, RestRight, blend) + lowering;
+            }
+        }
+
+        float follow = 1f - Mathf.Exp(-24f * Time.deltaTime);
+        leftHand.localPosition = Vector3.Lerp(leftHand.localPosition, left, follow);
+        rightHand.localPosition = Vector3.Lerp(rightHand.localPosition, right, follow);
     }
 
     private static Transform MakeHand(Transform view, string name)

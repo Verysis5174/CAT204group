@@ -24,13 +24,27 @@ public class CustomerAI : MonoBehaviour
     private bool leftBecauseOfWait;
     private bool thiefReachedEntrance;
 
-    private const float HelpWaitLimit = 30f;
-    private const float PatienceWarningTime = 10f;
-    private const float AngryWarningTime = 20f;
+    private float helpWaitLimit = 15f;
+    private bool helpAccepted;
+    private Vector3 waitingPosition;
+    private bool thrownWhileStealing;
+    private Vector2 assistedWait = new Vector2(20f, 30f);
+    private float warningSeconds = 10f;
+    private float angrySeconds = 5f;
+    private float RemainingPatience => Mathf.Max(0f, helpWaitLimit - helpWaitTime);
+
+    public void ConfigurePatience(float stationaryWait, float approachingWait, Vector2 afterHelp,
+        float warningRemaining, float angryRemaining)
+    {
+        helpWaitLimit = Mathf.Max(1f, customerType == CustomerType.NeedsHelpAtDoor ? stationaryWait : approachingWait);
+        assistedWait = new Vector2(Mathf.Max(1f, afterHelp.x), Mathf.Max(Mathf.Max(1f, afterHelp.x), afterHelp.y));
+        warningSeconds = Mathf.Max(0f, warningRemaining);
+        angrySeconds = Mathf.Clamp(angryRemaining, 0f, warningSeconds);
+    }
     private Vector3 homePosition;
     private Transform entrancePoint;
 
-    public enum AIState { MoveToEntrance, Wander, MoveToShelf, MoveToPlayer, WaitForPlayer, MoveToCheckout, ChasePlayer, Leave, Stunned, Carried, Thrown, FollowGuide, WaitForParcel }
+    public enum AIState { MoveToEntrance, Wander, MoveToShelf, MoveToPlayer, WaitForPlayer, MoveToCheckout, ChasePlayer, Leave, Stunned, Carried, Thrown, FollowGuide, WaitForParcel, ReturnToWaiting }
     public AIState currentState;
 
     private float stareTimer;
@@ -289,7 +303,7 @@ public class CustomerAI : MonoBehaviour
                     break;
 
                 helpWaitTime += Time.deltaTime;
-                if (helpWaitTime >= HelpWaitLimit)
+                if (helpWaitTime >= helpWaitLimit)
                 {
                     LeaveBecauseOfWait();
                     break;
@@ -298,7 +312,15 @@ public class CustomerAI : MonoBehaviour
                 HandleHelpStates();
                 break;
 
+            case AIState.ReturnToWaiting:
+                if (Vector3.Distance(transform.position, waitingPosition) > 0.85f)
+                    MoveTowards(waitingPosition);
+                else
+                    currentState = helpAccepted ? AIState.WaitForParcel : AIState.WaitForPlayer;
+                break;
+
             case AIState.FollowGuide:
+                if (WaitForHelpTimeout()) break;
                 if (playerTransform != null &&
                     Vector3.Distance(transform.position, playerTransform.position) > 1.7f)
                 {
@@ -307,6 +329,7 @@ public class CustomerAI : MonoBehaviour
                 break;
 
             case AIState.WaitForParcel:
+                WaitForHelpTimeout();
                 break;
 
             case AIState.MoveToCheckout:
@@ -364,7 +387,7 @@ public class CustomerAI : MonoBehaviour
                     MoveTowards(homePosition, fleeSpeed);
                     if (Vector3.Distance(transform.position, homePosition) < 1.5f)
                     {
-                        if (targetPackage != null && targetPackage.holder == this)
+                        if (GetPackageHeldByCustomer() != null)
                             StationShift.ThiefResult(false);
                         Destroy(gameObject);
                     }
@@ -397,6 +420,15 @@ public class CustomerAI : MonoBehaviour
         }
     }
 
+    private bool WaitForHelpTimeout()
+    {
+        helpWaitTime += Time.deltaTime;
+        if (helpWaitTime < helpWaitLimit)
+            return false;
+        LeaveBecauseOfWait();
+        return true;
+    }
+
     private void LeaveBecauseOfWait()
     {
         StationShift.MissedHelp(customerType);
@@ -426,9 +458,10 @@ public class CustomerAI : MonoBehaviour
             return;
 
         bool isWaitingForHelp = currentState == AIState.MoveToPlayer
-            || currentState == AIState.WaitForPlayer;
+            || currentState == AIState.WaitForPlayer || currentState == AIState.WaitForParcel
+            || currentState == AIState.FollowGuide;
         bool showPatience = leftBecauseOfWait
-            || (isWaitingForHelp && helpWaitTime >= PatienceWarningTime);
+            || (isWaitingForHelp && RemainingPatience <= warningSeconds);
 
         patienceBubble.gameObject.SetActive(showPatience);
         if (!showPatience)
@@ -441,8 +474,8 @@ public class CustomerAI : MonoBehaviour
         }
         else
         {
-            int secondsLeft = Mathf.CeilToInt(HelpWaitLimit - helpWaitTime);
-            bool isAngry = helpWaitTime >= AngryWarningTime;
+            int secondsLeft = Mathf.CeilToInt(helpWaitLimit - helpWaitTime);
+            bool isAngry = RemainingPatience <= angrySeconds;
             patienceBubble.text = isAngry
                 ? $"Angry: {secondsLeft}s"
                 : $"Getting impatient: {secondsLeft}s";
@@ -456,7 +489,11 @@ public class CustomerAI : MonoBehaviour
     private void EnterPostEntranceState()
     {
         if (customerType == CustomerType.SelfService) currentState = AIState.MoveToShelf;
-        else if (customerType == CustomerType.NeedsHelpAtDoor) currentState = AIState.WaitForPlayer;
+        else if (customerType == CustomerType.NeedsHelpAtDoor)
+        {
+            waitingPosition = transform.position;
+            currentState = AIState.WaitForPlayer;
+        }
         else if (customerType == CustomerType.FollowsPlayer) currentState = AIState.MoveToPlayer;
         else if (customerType == CustomerType.Thief) BeginThiefPatrol(false);
     }
@@ -726,7 +763,7 @@ public class CustomerAI : MonoBehaviour
 
     public void BeThrown(Vector3 force)
     {
-        StationShift.ThrewCustomer(customerType);
+        thrownWhileStealing = customerType == CustomerType.Thief && GetPackageHeldByCustomer() != null;
         PauseNavAgent();
         currentState = AIState.Thrown;
         thrownTime = Time.time;
@@ -750,14 +787,21 @@ public class CustomerAI : MonoBehaviour
 
     public void StopBeingThrown()
     {
-        bool wasWaitingForHelpAtDoor =
-            customerType == CustomerType.NeedsHelpAtDoor &&
-            (stateBeforeCarried == AIState.WaitForPlayer ||
-             stateBeforeCarried == AIState.MoveToPlayer);
+        bool wasWaiting = customerType == CustomerType.NeedsHelpAtDoor &&
+            (stateBeforeCarried == AIState.WaitForPlayer || stateBeforeCarried == AIState.WaitForParcel ||
+             stateBeforeCarried == AIState.ReturnToWaiting);
+        currentState = wasWaiting ? AIState.ReturnToWaiting : stateBeforeCarried;
 
-        currentState = wasWaitingForHelpAtDoor
-            ? AIState.MoveToEntrance
-            : stateBeforeCarried;
+        if (customerType == CustomerType.Thief && entrancePoint != null &&
+            transform.position.x > entrancePoint.position.x + 3.4f)
+        {
+            if (thrownWhileStealing)
+                DropPackageAndDestroy();
+            else
+                Destroy(gameObject);
+            StationShift.AddReputation(5, "Thief removed");
+            return;
+        }
 
         if (rb != null)
         {
@@ -974,6 +1018,12 @@ public class CustomerAI : MonoBehaviour
         if (!NeedsHelp)
             return;
 
+        if (!helpAccepted)
+        {
+            helpAccepted = true;
+            helpWaitTime = 0f;
+            helpWaitLimit = Random.Range(assistedWait.x, assistedWait.y);
+        }
         currentState = customerType == CustomerType.NeedsHelpAtDoor
             ? AIState.WaitForParcel
             : AIState.FollowGuide;
@@ -1064,6 +1114,8 @@ public class CustomerAI : MonoBehaviour
 
     void TakePackage(Package pkg)
     {
+        if (customerType != CustomerType.Thief)
+            StationPhone.RecordCollection(pkg);
         pkg.currentState = PackageState.HeldByCustomer;
         pkg.holder = this;
 
@@ -1071,7 +1123,7 @@ public class CustomerAI : MonoBehaviour
         if (rb != null) rb.isKinematic = true;
 
         pkg.transform.SetParent(transform);
-        pkg.transform.localPosition = new Vector3(0, 1f, 0.5f);
+        pkg.transform.SetLocalPositionAndRotation(new Vector3(0, 1f, 0.5f), Quaternion.identity);
 
         ShelfSlot[] slots = FindObjectsOfType<ShelfSlot>();
         foreach (var slot in slots)
@@ -1085,6 +1137,19 @@ public class CustomerAI : MonoBehaviour
         }
 
         ReleaseClaim();
+    }
+
+    public float VisibleImpatience
+    {
+        get
+        {
+            if (leftBecauseOfWait) return 1f;
+            bool waiting = NeedsHelp || currentState == AIState.WaitForParcel ||
+                currentState == AIState.FollowGuide || currentState == AIState.ReturnToWaiting;
+            if (!waiting || RemainingPatience > warningSeconds) return 0f;
+            if (RemainingPatience <= angrySeconds) return 1f;
+            return Mathf.Lerp(0.45f, 0.85f, Mathf.InverseLerp(warningSeconds, angrySeconds, RemainingPatience));
+        }
     }
 
     public Package GetPackageHeldByCustomer()
@@ -1121,6 +1186,8 @@ public class CustomerAI : MonoBehaviour
                 textBubble.text = "Thanks!";
                 StationAudio.Play("thanks", 0.75f);
                 textBubble.color = Color.black;
+                if (customerType == CustomerType.NeedsHelpAtDoor || customerType == CustomerType.FollowsPlayer)
+                    StationShift.AddReputation(3, "Parcel handed to customer");
                 StationAudio.Play("handoff");
                 giveCooldown = 0.5f;
                 return true;

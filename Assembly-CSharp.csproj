@@ -61,38 +61,47 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\CartPackageStorage.cs" />
-    <Compile Include="Assets\UI\StartScreen.cs" />
     <Compile Include="Assets\Scripts\FlyerPageController.cs" />
     <Compile Include="Assets\Scripts\PickupCodeCanvas.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\DepotKeys.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\DepotUIFlow.cs" />
     <Compile Include="Assets\Scripts\StationDoor.cs" />
     <Compile Include="Assets\Scenes\MinimapCameraFollow.cs" />
     <Compile Include="Assets\PlayerController.cs" />
     <Compile Include="Assets\Scripts\Package.cs" />
-    <Compile Include="Assets\UI\InventoryBar.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\InGameSettings.cs" />
     <Compile Include="Assets\Scripts\HeadBob.cs" />
-    <Compile Include="Assets\UI\KeyGuide.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\StationGuide.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\InventoryBar.cs" />
     <Compile Include="Assets\Scripts\StationShift.cs" />
     <Compile Include="Assets\Scripts\OpeningPackageAppearance.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\ParcelBackpack.cs" />
+    <Compile Include="Assets\Scripts\StationPhone.cs" />
     <Compile Include="Assets\Scenes\MinimapIcon.cs" />
     <Compile Include="Assets\Scripts\ScannerViewMotion.cs" />
     <Compile Include="Assets\Scripts\InventoryBarUI.cs" />
     <Compile Include="Assets\ShelfSlot.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\StationInventoryView.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\RuleBook.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\ResultScreen.cs" />
     <Compile Include="Assets\Scripts\CartGrab.cs" />
     <Compile Include="Assets\Scripts\CustomerType.cs" />
     <Compile Include="Assets\Scripts\ShelfWayfinding.cs" />
+    <Compile Include="Assets\DepotUI\Demo\DepotUIDemo.cs" />
     <Compile Include="Assets\Scripts\CustomerMotion.cs" />
     <Compile Include="Assets\Scripts\FlyerHighlight.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\BusinessNotice.cs" />
     <Compile Include="Assets\Scripts\CustomerSpawner.cs" />
     <Compile Include="Assets\Scripts\ScannerPickup.cs" />
-    <Compile Include="Assets\UI\DepotUIFlow.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\KeyGuide.cs" />
     <Compile Include="Assets\Scripts\CustomerSpawnArea.cs" />
     <Compile Include="Assets\Scripts\StationVisuals.cs" />
     <Compile Include="Assets\Scripts\PushCart.cs" />
     <Compile Include="Assets\Scenes\MenuController.cs" />
     <Compile Include="Assets\Scripts\StationAudio.cs" />
-    <Compile Include="Assets\UI\DepotUIDemo.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\StartScreen.cs" />
     <Compile Include="Assets\Scripts\ScannerCounterDisplay.cs" />
-    <Compile Include="Assets\UI\ResultScreen.cs" />
+    <Compile Include="Assets\DepotUI\Runtime\DepotVolume.cs" />
     <Compile Include="Assets\Scripts\CustomerHelpUI.cs" />
     <Compile Include="Assets\Scripts\CustomerAI.cs" />
   </ItemGroup>
@@ -112,13 +121,14 @@
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
+    <None Include="Assets\DepotUI\Integration.txt" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
-    <None Include="Assets\UI\FontLicense.txt" />
+    <None Include="Assets\DepotUI\Art\FontLicense.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
   </ItemGroup>
   <ItemGroup>

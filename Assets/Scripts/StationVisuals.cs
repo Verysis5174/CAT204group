@@ -59,8 +59,18 @@ public class StationVisuals : MonoBehaviour
         if (characterLooks == null || characterLooks.Length == 0)
             return;
 
-        CharacterLook look = characterLooks[UnityEngine.Random.Range(0, characterLooks.Length)];
-        if (look == null || look.model == null)
+        int start = UnityEngine.Random.Range(0, characterLooks.Length);
+        CharacterLook look = null;
+        for (int i = 0; i < characterLooks.Length; i++)
+        {
+            var candidate = characterLooks[(start + i) % characterLooks.Length];
+            if (candidate != null && candidate.model != null)
+            {
+                look = candidate;
+                break;
+            }
+        }
+        if (look == null)
             return;
 
         var visual = new GameObject("Character Appearance");

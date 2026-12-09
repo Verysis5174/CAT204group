@@ -27,14 +27,14 @@ public class StationAudio : MonoBehaviour
         if (effects == null)
             effects = new GameObject("Station Sound Effects").AddComponent<AudioSource>();
 
-        effects.PlayOneShot(clip, volume);
+        effects.PlayOneShot(clip, Mathf.Min(1f, volume * 1.30f));
     }
 
     public static void PlayAt(string name, Vector3 position, float volume = 0.42f)
     {
         AudioClip clip = Load(name);
         if (clip != null)
-            AudioSource.PlayClipAtPoint(clip, position, volume);
+            AudioSource.PlayClipAtPoint(clip, position, Mathf.Min(1f, volume * 1.30f));
     }
 
     public void SpeakRequest(string slotID)

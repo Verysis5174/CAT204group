@@ -48,6 +48,22 @@ public class CustomerSpawner : MonoBehaviour
     private bool isSpawnTimerStarted;
     private bool preparationFinished;
 
+    [Header("顾客耐心")]
+    [SerializeField, Min(1f)] private float stationaryHelpWait = 30f;
+    [SerializeField, Min(1f)] private float approachingHelpWait = 15f;
+    [SerializeField, Min(1f)] private float assistedWaitMin = 20f;
+    [SerializeField, Min(1f)] private float assistedWaitMax = 30f;
+    [Tooltip("还剩多少秒时显示不耐烦。")]
+    [SerializeField, Min(0f)] private float warningSecondsRemaining = 10f;
+    [Tooltip("还剩多少秒时显示生气。")]
+    [SerializeField, Min(0f)] private float angrySecondsRemaining = 5f;
+    [SerializeField] private GameObject keyGuidePrefab;
+    [SerializeField] private GameObject ruleBookPrefab;
+    [SerializeField] private GameObject businessNoticePrefab;
+    [SerializeField] private GameObject settingsPrefab;
+    [SerializeField] private GameObject resultPrefab;
+    private DepotUI.StationGuide stationGuide;
+
     void Start()
     {
         if (spawnArea != null && spawnArea.GetComponent<CustomerSpawnArea>() == null)
@@ -63,6 +79,7 @@ public class CustomerSpawner : MonoBehaviour
         if (stationVisuals != null)
             stationVisuals.Initialize(player, view);
 
+        stationGuide = DepotUI.StationGuide.Install(keyGuidePrefab, ruleBookPrefab, businessNoticePrefab, settingsPrefab, resultPrefab);
         PrepareOpeningStock();
         GenerateRandomPickupCodes();
         ApplyOpeningAppearances();
@@ -124,7 +141,6 @@ public class CustomerSpawner : MonoBehaviour
             box.transform.localPosition = new Vector3(-4.55f, -0.67f, -5.1f);
         }
 
-        int existingCount = stock.Count;
         while (stock.Count < openingPackageCount)
         {
             Package copy = Instantiate(stock[0], openingStock);
@@ -132,11 +148,27 @@ public class CustomerSpawner : MonoBehaviour
             stock.Add(copy);
         }
 
-        for (int i = existingCount; i < stock.Count; i++)
+        var racks = new List<MeshCollider>();
+        foreach (Transform child in warehouse)
+        {
+            if (child.name.StartsWith("ShelfInWarehouse-") && child.TryGetComponent(out MeshCollider rack))
+                racks.Add(rack);
+        }
+        for (int i = 0; i < stock.Count; i++)
         {
             // Four columns between the warehouse racks, with the adjacent aisle free.
-            Vector3 offset = new Vector3(-4.55f + i % 4 * 0.62f, -0.67f, -5.1f + i / 4 * 0.72f);
+            Vector3 offset = new Vector3(-4.55f + (i % 4) * 0.48f, -0.72f, -5.1f + ((i / 4) % 10) * 0.56f);
             stock[i].transform.position = warehouse.TransformPoint(offset);
+            if (racks.Count == 0 || i >= racks.Count * 4) continue;
+            MeshCollider rack = racks[i % racks.Count];
+            Bounds bounds = rack.bounds;
+            Vector3 point = bounds.center;
+            int position = (i / racks.Count) % 2;
+            Vector3 row = bounds.size.x > bounds.size.z ? Vector3.right : Vector3.forward;
+            point += row * ((position - 0.5f) * 0.56f);
+            point.y = bounds.min.y + bounds.size.y * (i < racks.Count * 2 ? 0.72f : 0.46f);
+            if (rack.Raycast(new Ray(point, Vector3.down), out RaycastHit support, bounds.size.y))
+                stock[i].transform.position = support.point + Vector3.up * 0.155f;
         }
     }
 
@@ -206,6 +238,7 @@ public class CustomerSpawner : MonoBehaviour
         {
             preparationFinished = true;
             StationAudio.Play("start");
+            if (stationGuide != null) stationGuide.ShowBusiness();
         }
 
         int roll = Random.Range(0, 100);
@@ -280,6 +313,8 @@ public class CustomerSpawner : MonoBehaviour
             player,
             spawnPos,
             entrancePoint);
+        ai.ConfigurePatience(stationaryHelpWait, approachingHelpWait,
+            new Vector2(assistedWaitMin, assistedWaitMax), warningSecondsRemaining, angrySecondsRemaining);
 
         if (targetSlot != null)
             ai.SetClaimedSlot(targetSlot);

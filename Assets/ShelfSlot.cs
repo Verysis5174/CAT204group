@@ -87,20 +87,24 @@ public class ShelfSlot : MonoBehaviour
         TrySnapPackage(other);
     }
 
-    private void TrySnapPackage(Collider other)
+    public bool TryPlaceHeld(Package package) =>
+        package != null && package.holder is PlayerController &&
+        TrySnapPackage(package.GetComponent<BoxCollider>(), true);
+
+    private bool TrySnapPackage(Collider other, bool held = false)
     {
         if (!isActiveAndEnabled || !(other is BoxCollider packageBox) || !other.TryGetComponent(out Package package) ||
-            package.transform.parent != null || package.holder != null ||
+            (!held && (package.transform.parent != null || package.holder != null)) ||
             package.isPlaced || string.IsNullOrEmpty(package.pickupCode) ||
             package.targetSlotID != slotID || !TryGetComponent(out BoxCollider shelf))
-            return;
+            return false;
 
         RefreshTrackedPackages();
 
         Vector3 row = Vector3.ProjectOnPlane(transform.TransformVector(Vector3.up), Vector3.up);
         float rowWidth = row.magnitude * shelf.size.y;
         if (rowWidth <= 0f)
-            return;
+            return false;
 
         row.Normalize();
         Quaternion rotation = Quaternion.LookRotation(-ShelfWayfinding.GetOutward(this, shelf), Vector3.up);
@@ -131,12 +135,16 @@ public class ShelfSlot : MonoBehaviour
         }
 
         if (best < 0)
-            return;
+            return false;
 
+        package.transform.SetParent(null, true);
+        package.holder = null;
+        StationShift.ParcelStocked(package);
         package.FreezeOnShelf(bestPosition, rotation);
         StationAudio.PlayAt("snap", bestPosition);
         packagesOnSlot[best] = package;
         RefreshTrackedPackages();
+        return true;
     }
 
     private void RefreshTrackedPackages()

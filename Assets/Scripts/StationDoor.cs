@@ -57,7 +57,13 @@ public class StationDoor : MonoBehaviour
         pivot.SetParent(root.transform, false);
         pivot.localPosition = automatic
             ? new Vector3(leafBounds.center.x, leafBounds.max.y, leafBounds.center.z)
-            : new Vector3(leafBounds.min.x, leafBounds.min.y, leafBounds.center.z);
+            : new Vector3(size.x * 0.41421717f, leafBounds.min.y, 0f);
+        if (!automatic)
+        {
+            Vector3 leafHinge = new Vector3(leafBounds.max.x, leafBounds.min.y, leafBounds.center.z);
+            leaf.transform.position += root.transform.TransformVector(pivot.localPosition - leafHinge);
+            leafBounds = LocalBounds(root.transform, leaf);
+        }
         leaf.transform.SetParent(pivot, true);
 
         var door = root.AddComponent<StationDoor>();
@@ -130,7 +136,9 @@ public class StationDoor : MonoBehaviour
         }
         else
         {
-            movingPart.localRotation = Quaternion.Euler(0f, -100f * travel, 0f);
+            Quaternion closedRotation = Quaternion.identity;
+            Quaternion openRotation = Quaternion.AngleAxis(92f, Vector3.up);
+            movingPart.localRotation = Quaternion.Slerp(closedRotation, openRotation, travel);
         }
     }
 

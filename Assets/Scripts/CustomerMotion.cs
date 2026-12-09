@@ -9,10 +9,17 @@ public class CustomerMotion : MonoBehaviour
         public Transform bone;
         public Quaternion rest;
         public Quaternion lowerArmPose;
+        public Transform elbow;
+        public Transform hand;
+        public Quaternion elbowRest;
     }
 
     private readonly Limb[] limbs = new Limb[4];
     private NavMeshAgent agent;
+    private CustomerAI customer;
+    private Transform head;
+    private Quaternion headRest;
+    private readonly Transform[] brows = new Transform[2];
     private SkinnedMeshRenderer face;
     private int blinkIndex = -1;
     private bool textureBlink;
@@ -49,6 +56,12 @@ public class CustomerMotion : MonoBehaviour
             }
         }
 
+        head = Array.Find(joints, joint => string.Equals(joint.name, "Head", StringComparison.OrdinalIgnoreCase));
+        if (head != null)
+        {
+            headRest = head.localRotation;
+            CreateBrows(faceMaterialName == "Face");
+        }
         nextBlink = Time.time + UnityEngine.Random.Range(1.2f, 4f);
     }
 
@@ -67,7 +80,13 @@ public class CustomerMotion : MonoBehaviour
             Vector3 desired = bone.parent.InverseTransformDirection(-transform.up + transform.right * side * 0.18f);
             relaxed = Quaternion.FromToRotation(current, desired);
         }
-        return new Limb { bone = bone, rest = bone.localRotation, lowerArmPose = relaxed };
+        Transform elbow = arm && bone.childCount > 0 ? bone.GetChild(0) : null;
+        return new Limb
+        {
+            bone = bone, rest = bone.localRotation, lowerArmPose = relaxed, elbow = elbow,
+            hand = elbow != null && elbow.childCount > 0 ? elbow.GetChild(0) : null,
+            elbowRest = elbow == null ? Quaternion.identity : elbow.localRotation
+        };
     }
 
     private void LateUpdate()
@@ -78,6 +97,10 @@ public class CustomerMotion : MonoBehaviour
         if (speed > 0.05f)
             phase = Mathf.Repeat(phase + speed * Time.deltaTime * 5.2f, Mathf.PI * 2f);
 
+        if (customer == null)
+            customer = GetComponent<CustomerAI>();
+        Package held = customer != null ? customer.GetPackageHeldByCustomer() : null;
+        BoxCollider box = held != null ? held.GetComponent<BoxCollider>() : null;
         float swing = Mathf.Sin(phase) * stride;
         for (int i = 0; i < limbs.Length; i++)
         {
@@ -88,9 +111,82 @@ public class CustomerMotion : MonoBehaviour
             float angle = i < 2 ? signed * 24f : -signed * 26f;
             Vector3 axis = limb.bone.parent.InverseTransformDirection(transform.right);
             limb.bone.localRotation = Quaternion.AngleAxis(angle, axis) * limb.lowerArmPose * limb.rest;
+            if (limb.elbow != null)
+                limb.elbow.localRotation = limb.elbowRest;
+            if (i < 2 && box != null && limb.hand != null)
+                PoseCarryingArm(limb, box);
         }
 
+        UpdateExpression();
         UpdateBlink();
+    }
+
+    private void PoseCarryingArm(Limb arm, BoxCollider box)
+    {
+        Vector3 half = box.size * 0.5f;
+        float side = Mathf.Sign(transform.InverseTransformPoint(arm.bone.position).x);
+        Vector3 center = box.transform.TransformPoint(box.center);
+        Vector3 scale = box.transform.lossyScale;
+        Vector3 grip = center + transform.right * (side * half.x * Mathf.Abs(scale.x))
+            - transform.up * (half.y * Mathf.Abs(scale.y) * 0.55f)
+            - transform.forward * (half.z * Mathf.Abs(scale.z) * 0.30f);
+
+        Vector3 shoulder = arm.bone.position;
+        Vector3 direction = grip - shoulder;
+        if (direction.sqrMagnitude < 0.0001f) return;
+        float upper = Vector3.Distance(shoulder, arm.elbow.position);
+        float lower = Vector3.Distance(arm.elbow.position, arm.hand.position);
+        if (upper < 0.001f || lower < 0.001f) return;
+        float reach = Mathf.Clamp(direction.magnitude, Mathf.Abs(upper - lower) + 0.001f,
+            upper + lower - 0.001f);
+        direction.Normalize();
+        Vector3 bend = Vector3.ProjectOnPlane(-transform.up + transform.right * side * 0.45f, direction).normalized;
+        float along = (upper * upper - lower * lower + reach * reach) / (2f * reach);
+        Vector3 elbowAim = shoulder + direction * along + bend * Mathf.Sqrt(Mathf.Max(0, upper * upper - along * along));
+        arm.bone.rotation = Quaternion.FromToRotation(arm.elbow.position - shoulder, elbowAim - shoulder) * arm.bone.rotation;
+        arm.elbow.rotation = Quaternion.FromToRotation(arm.hand.position - arm.elbow.position,
+            grip - arm.elbow.position) * arm.elbow.rotation;
+    }
+
+    private void CreateBrows(bool flatFace)
+    {
+        float y = flatFace ? 1.65f : 1.63f;
+        float z = flatFace ? 0.18f : 0.155f;
+        for (int i = 0; i < brows.Length; i++)
+        {
+            float side = i == 0 ? -1f : 1f;
+            GameObject brow = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            brow.name = "Expression Brow";
+            brow.GetComponent<Collider>().enabled = false;
+            brow.transform.SetParent(transform, false);
+            brow.transform.localPosition = new Vector3(side * 0.076f, y, z);
+            brow.transform.localScale = new Vector3(0.085f, 0.017f, 0.015f);
+            brow.transform.SetParent(head, true);
+            var tint = new MaterialPropertyBlock();
+            tint.SetColor("_Color", new Color(0.15f, 0.07f, 0.04f));
+            brow.GetComponent<MeshRenderer>().SetPropertyBlock(tint);
+            brow.SetActive(false);
+            brows[i] = brow.transform;
+        }
+    }
+
+    private void UpdateExpression()
+    {
+        if (head == null || customer == null)
+            return;
+
+        float impatience = customer.VisibleImpatience;
+        head.localRotation = Quaternion.AngleAxis(impatience * 8f,
+            head.parent.InverseTransformDirection(transform.right)) * headRest;
+        for (int i = 0; i < brows.Length; i++)
+        {
+            Transform brow = brows[i];
+            if (brow == null) continue;
+            brow.gameObject.SetActive(impatience >= 0.4f);
+            float side = i == 0 ? -1f : 1f;
+            brow.rotation = transform.rotation * Quaternion.Euler(0f, 0f,
+                side * Mathf.Lerp(8f, 27f, impatience));
+        }
     }
 
     private void UpdateBlink()

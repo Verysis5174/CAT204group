@@ -3,6 +3,18 @@ using UnityEngine.SceneManagement;
 
 public class MenuController : MonoBehaviour
 {
+    private void Start()
+    {
+        var menu = FindObjectOfType<DepotUI.StartScreen>();
+        if (menu == null)
+            return;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        menu.firstLevelRequested.AddListener(StartGame);
+        menu.ShowHome();
+    }
+
     public void StartGame()
     {
         SceneManager.LoadScene("Main");

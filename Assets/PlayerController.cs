@@ -58,6 +58,20 @@ public class PlayerController : MonoBehaviour
     private readonly GameObject[] backpack = new GameObject[3];
     private readonly Quaternion[] backpackDropRotations = new Quaternion[3];
     private int backpackSlot;
+    [SerializeField] private GameObject backpackViewPrefab;
+    [SerializeField] private GameObject toolViewPrefab;
+    private bool hasInventoryView;
+
+    public int BackpackSelection => backpackSlot;
+
+    public string GetBackpackText(int slot)
+    {
+        GameObject item = backpack[slot];
+        if (item == null) return "Empty";
+        if (item.TryGetComponent(out Package package))
+            return heldObject == item ? package.DisplayPickupCode : package.targetSlotID;
+        return item.GetComponent<FlyerHighlight>() != null ? "Flyer" : item.name;
+    }
     private GameObject heldObject;
     private Rigidbody heldRb;
     private ScannerPickup highlightedScannerPickup;
@@ -123,9 +137,11 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        inventoryPhone = StationPhone.Install();
+        hasInventoryView = DepotUI.StationInventoryView.Install(this, backpackViewPrefab, toolViewPrefab);
         GameObject hp = new GameObject("HoldPoint");
         hp.transform.SetParent(cam.transform);
-        hp.transform.localPosition = new Vector3(0, 0, 1.2f);
+        hp.transform.localPosition = new Vector3(0, 0, 0.82f);
 
         holdPoint = hp.transform;
         playerHoldPoint = holdPoint;
@@ -142,6 +158,7 @@ public class PlayerController : MonoBehaviour
 
     private CustomerSpawner stationSpawner;
     private CartGrab pushCart;
+    private StationPhone inventoryPhone;
 
     public bool IsTurningToCustomer { get; set; }
     public bool CanStartHelpDialogue => !IsTurningToCustomer && !CustomerHelpUI.IsOpen &&
@@ -156,7 +173,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (StationShift.IsClosed)
+        if (StationShift.IsClosed || DepotUI.StationGuide.IsOpen)
             return;
 
         if (pickupCooldown > 0)
@@ -172,7 +189,7 @@ public class PlayerController : MonoBehaviour
         if (IsTurningToCustomer || CustomerHelpUI.IsOpen)
             return;
 
-        if (Input.GetKeyDown(KeyCode.E) && pushCart != null && pushCart.IsHoldingCart &&
+        if (Input.GetKeyDown(KeyCode.F) && pushCart != null && (pushCart.IsHoldingCart || heldObject == null && carriedCustomer == null && !IsScannerSelected) &&
             pushCart.TryTogglePush(cam))
             return;
 
@@ -187,15 +204,39 @@ public class PlayerController : MonoBehaviour
             if (stationSpawner != null && stationSpawner.TryUseWarehouseDoor(cam.transform))
                 return;
 
-            if (heldObject == null && carriedCustomer == null && !IsScannerSelected &&
-                pushCart != null && pushCart.TryTogglePush(cam))
-                return;
+
         }
+
+        if (inventoryPhone != null && inventoryPhone.Owned && Input.GetKeyDown(KeyCode.Tab) &&
+            heldObject == null && carriedCustomer == null && !IsScannerSelected)
+            inventoryPhone.Toggle();
+
+        if (inventoryPhone != null && inventoryPhone.IsShown)
+        {
+            Look();
+            Move();
+            return;
+        }
+
+        if (inventoryPhone != null && heldObject == null && carriedCustomer == null &&
+            Input.GetKeyDown(KeyCode.E) && inventoryPhone.TryPickup(cam))
+            return;
 
         HandleInventoryInput();
 
         Look();
         Move();
+        if (heldObject != null && heldObject.GetComponent<Package>() != null)
+        {
+            float distance = 0.82f;
+            foreach (var hit in Physics.SphereCastAll(cam.transform.position - cam.transform.up * 0.23f,
+                0.22f, cam.transform.forward, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            {
+                if (!hit.collider.transform.IsChildOf(transform))
+                    distance = Mathf.Min(distance, Mathf.Max(0.31f, hit.distance - 0.03f));
+            }
+            holdPoint.localPosition = Vector3.forward * distance;
+        }
         HandleInteraction();
 
         if (Input.GetMouseButtonDown(0) &&
@@ -266,7 +307,7 @@ public class PlayerController : MonoBehaviour
 
     private void SelectBackpackSlot(int index)
     {
-        if (backpackSlot == index && !IsScannerSelected)
+        if (backpackSlot == index && !IsScannerSelected && heldObject != null)
             return;
 
         if (heldObject != null)
@@ -580,7 +621,7 @@ public class PlayerController : MonoBehaviour
 
     void HandleHoldState()
     {
-        rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放置/递交 | 按 Q 投掷";
+        rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放置/拾取/递交 | 按 Q 投掷";
 
         if (Input.GetKeyDown(KeyCode.E))
         {
@@ -596,6 +637,28 @@ public class PlayerController : MonoBehaviour
 
             GameObject obj = heldObject;
             Package pkg = obj.GetComponent<Package>();
+            if (pkg != null)
+            {
+                var ray = new Ray(cam.transform.position, cam.transform.forward);
+                foreach (var hit in Physics.SphereCastAll(ray, 0.15f, 2.7f,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
+                {
+                    if (hit.collider.TryGetComponent(out ShelfSlot shelf) && shelf.TryPlaceHeld(pkg))
+                    {
+                        StationShift.AnimateParcelPlacement();
+                        ClearSelectedBackpackSlot();
+                        return;
+                    }
+                }
+            }
+
+            GameObject nextPackage = FindPackageUnderAim();
+            if (nextPackage != null)
+            {
+                Pickup(nextPackage);
+                return;
+            }
+
             bool isFlyerItem = obj.GetComponent<FlyerHighlight>() != null;
 
             obj.transform.SetParent(null, true);
@@ -619,6 +682,7 @@ public class PlayerController : MonoBehaviour
                 heldRb.AddForce(cam.transform.forward * 1.5f, ForceMode.Impulse);
             }
 
+            if (pkg != null) StationShift.AnimateParcelPlacement();
             ClearSelectedBackpackSlot();
 
             StationAudio.Play("drop");
@@ -657,28 +721,26 @@ public class PlayerController : MonoBehaviour
     {
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
 
-        if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
+        float nearestBlocker = interactDistance;
+        foreach (RaycastHit hit in Physics.RaycastAll(ray, interactDistance,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
-            if (hit.collider.CompareTag("Package"))
-                return hit.collider.gameObject;
+            if (!hit.collider.transform.IsChildOf(transform))
+                nearestBlocker = Mathf.Min(nearestBlocker, hit.distance);
         }
-
-        RaycastHit[] hits = Physics.SphereCastAll(
-            ray,
-            aimRadius,
-            interactDistance);
 
         GameObject nearest = null;
         float nearestDist = float.MaxValue;
-
-        foreach (var hitInfo in hits)
+        foreach (RaycastHit hit in Physics.SphereCastAll(ray, aimRadius, interactDistance,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
         {
-            if (hitInfo.collider.CompareTag("Package") &&
-                hitInfo.distance < nearestDist)
-            {
-                nearestDist = hitInfo.distance;
-                nearest = hitInfo.collider.gameObject;
-            }
+            if (hit.distance > nearestBlocker + 0.01f || hit.distance >= nearestDist ||
+                !hit.collider.TryGetComponent(out Package package) ||
+                package.holder == this || package.transform.IsChildOf(transform))
+                continue;
+
+            nearestDist = hit.distance;
+            nearest = package.gameObject;
         }
 
         return nearest;
@@ -686,7 +748,17 @@ public class PlayerController : MonoBehaviour
 
     void Pickup(GameObject obj)
     {
+        if (backpack[backpackSlot] != null)
+        {
+            int free = System.Array.FindIndex(backpack, item => item == null);
+            if (free < 0) { rayDebug = "Backpack full"; return; }
+            if (heldObject != null)
+                heldObject.SetActive(false);
+            backpackSlot = free;
+        }
         StationAudio.Play(obj.GetComponent<FlyerHighlight>() != null ? "page" : "pickup");
+        if (obj.GetComponent<Package>() != null)
+            StationAudio.Play("pickup_2", 0.25f);
         heldObject = obj;
         heldRb = obj.GetComponent<Rigidbody>();
 
@@ -820,6 +892,10 @@ public class PlayerController : MonoBehaviour
         GUI.Label(new Rect(20, 20, 900, 40), rayDebug);
 
         GUI.color = Color.white;
+        if (inventoryPhone != null && inventoryPhone.Owned)
+            GUI.Box(new Rect(16f, Screen.height - 63f, 120f, 47f), "TAB\nInventory phone");
+        if (hasInventoryView)
+            return;
         float cellWidth = Mathf.Clamp((Screen.width - 40f) / 3f, 80f, 134f);
         for (int i = 0; i < backpack.Length; i++)
         {
@@ -828,14 +904,14 @@ public class PlayerController : MonoBehaviour
             if (item != null)
             {
                 Package package = item.GetComponent<Package>();
-                itemName = package != null ? package.DisplayPickupCode :
+                itemName = package != null ? (heldObject == item ? package.DisplayPickupCode : package.targetSlotID) :
                     (item.GetComponent<FlyerHighlight>() != null ? "Flyer" : item.name);
             }
 
             Color color = i == backpackSlot && !IsScannerSelected
                 ? new Color(0.96f, 0.79f, 0.34f) : new Color(0.65f, 0.68f, 0.72f);
             GUI.backgroundColor = color;
-            GUI.Box(new Rect(16f + i * (cellWidth + 5f), Screen.height - 63f, cellWidth, 47f),
+            GUI.Box(new Rect(Screen.width - 16f - backpack.Length * cellWidth - (backpack.Length - 1 - i) * 5f + i * cellWidth, Screen.height - 63f, cellWidth, 47f),
                 $"{i + 1}\n{itemName}");
         }
 
