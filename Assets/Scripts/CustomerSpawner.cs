@@ -32,7 +32,7 @@ public class CustomerSpawner : MonoBehaviour
     [Header("班次和墙钟")]
     [SerializeField, Min(1f)]
     [InspectorName("整局时长（秒，含准备）")]
-    [Tooltip("从游戏内 08:00 到 20:00 的现实秒数。整局时长至少比准备时间多 1 秒。")]
+    [Tooltip("从准备开始到游戏内 20:00 的现实秒数。整局时长至少比准备时间多 1 秒。")]
     private float totalShiftSeconds = 720f;
 
     private void OnValidate()
@@ -47,6 +47,8 @@ public class CustomerSpawner : MonoBehaviour
     private float nextSpawnTime;
     private bool isSpawnTimerStarted;
     private bool preparationFinished;
+    private bool thiefSpawned;
+    private float guaranteedThiefTime;
 
     [Header("顾客耐心")]
     [SerializeField, Min(1f)] private float stationaryHelpWait = 30f;
@@ -74,12 +76,13 @@ public class CustomerSpawner : MonoBehaviour
         Camera view = controller != null ? controller.ViewCamera : null;
         if (view == null)
             view = Camera.main;
-        shift.Initialize(view != null ? view.transform : null, wallClockPosition, wallClockYaw);
+        shift.Initialize(view != null ? view.transform : null, wallClockPosition, wallClockYaw, preparationSeconds);
         stationVisuals = GetComponent<StationVisuals>();
         if (stationVisuals != null)
             stationVisuals.Initialize(player, view);
 
         stationGuide = DepotUI.StationGuide.Install(keyGuidePrefab, ruleBookPrefab, businessNoticePrefab, settingsPrefab, resultPrefab);
+        StationDoor.HighlightWarehouseDoor();
         PrepareOpeningStock();
         GenerateRandomPickupCodes();
         ApplyOpeningAppearances();
@@ -100,7 +103,9 @@ public class CustomerSpawner : MonoBehaviour
 
         isSpawnTimerStarted = true;
         nextSpawnTime = Time.time + Mathf.Max(0f, preparationSeconds);
-        shift.StartShift(preparationSeconds, totalShiftSeconds - preparationSeconds);
+        float serviceSeconds = totalShiftSeconds - preparationSeconds;
+        guaranteedThiefTime = nextSpawnTime + Mathf.Max(1f, serviceSeconds) * 0.5f;
+        shift.StartShift(preparationSeconds, serviceSeconds);
     }
 
     private void PrepareOpeningStock()
@@ -158,6 +163,7 @@ public class CustomerSpawner : MonoBehaviour
         {
             // Four columns between the warehouse racks, with the adjacent aisle free.
             Vector3 offset = new Vector3(-4.55f + (i % 4) * 0.48f, -0.72f, -5.1f + ((i / 4) % 10) * 0.56f);
+            stock[i].transform.localScale = Vector3.one * 0.36f;
             stock[i].transform.position = warehouse.TransformPoint(offset);
             if (racks.Count == 0 || i >= racks.Count * 4) continue;
             MeshCollider rack = racks[i % racks.Count];
@@ -168,7 +174,7 @@ public class CustomerSpawner : MonoBehaviour
             point += row * ((position - 0.5f) * 0.56f);
             point.y = bounds.min.y + bounds.size.y * (i < racks.Count * 2 ? 0.72f : 0.46f);
             if (rack.Raycast(new Ray(point, Vector3.down), out RaycastHit support, bounds.size.y))
-                stock[i].transform.position = support.point + Vector3.up * 0.155f;
+                stock[i].transform.position = support.point + Vector3.up * 0.185f;
         }
     }
 
@@ -251,32 +257,42 @@ public class CustomerSpawner : MonoBehaviour
 
         for (int i = 0; i < customerCount; i++)
         {
-            if (!TrySpawnCustomer())
+            bool forceThief = !thiefSpawned && Time.time >= guaranteedThiefTime;
+            if (!TrySpawnCustomer(forceThief))
                 break;
         }
 
         float longestInterval = Mathf.Max(minSpawnInterval, maxSpawnInterval);
         nextSpawnTime = Time.time + Random.Range(minSpawnInterval, longestInterval);
+        if (!thiefSpawned && Time.time < guaranteedThiefTime)
+            nextSpawnTime = Mathf.Min(nextSpawnTime, guaranteedThiefTime);
     }
 
-    bool TrySpawnCustomer()
+    bool TrySpawnCustomer(bool forceThief)
     {
         // 先决定生成哪种顾客。
         CustomerType type;
 
-        if (Random.value < 0.08f)
+        if (forceThief || Random.value < 0.08f)
             type = CustomerType.Thief;
         else
             type = (CustomerType)Random.Range(0, 3);
 
-        ShelfSlot targetSlot = ShelfSlot.FindAvailableSlot(out Package availablePackage);
-        if (targetSlot == null)
-            return false;
+        ShelfSlot targetSlot = null;
+        Package targetPackage = null;
+        if (!forceThief)
+        {
+            ShelfSlot availableSlot = ShelfSlot.FindAvailableSlot(out Package availablePackage);
+            if (availableSlot == null)
+                return false;
 
-        // Thieves still choose their package after patrolling.
-        Package targetPackage = type == CustomerType.Thief ? null : availablePackage;
-        if (targetPackage == null)
-            targetSlot = null;
+            // Thieves select a parcel after patrolling.
+            if (type != CustomerType.Thief)
+            {
+                targetSlot = availableSlot;
+                targetPackage = availablePackage;
+            }
+        }
 
         string targetSlotID = targetSlot != null ? targetSlot.slotID : string.Empty;
 
@@ -318,6 +334,12 @@ public class CustomerSpawner : MonoBehaviour
 
         if (targetSlot != null)
             ai.SetClaimedSlot(targetSlot);
+        if (type == CustomerType.Thief)
+        {
+            thiefSpawned = true;
+            if (player != null && player.TryGetComponent(out PlayerController controller))
+                controller.ShowThought("I heard a strange sound.", "...Did someone suspicious slip in?");
+        }
 
         return true;
     }

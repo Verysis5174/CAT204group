@@ -130,6 +130,7 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        StationAudio.UseEffects(GetComponent<AudioSource>());
         if (cam == null)
         {
             Debug.LogError("Player view camera is missing.", this);
@@ -207,25 +208,32 @@ public class PlayerController : MonoBehaviour
 
         }
 
-        if (inventoryPhone != null && inventoryPhone.Owned && Input.GetKeyDown(KeyCode.Tab) &&
-            heldObject == null && carriedCustomer == null && !IsScannerSelected)
-            inventoryPhone.Toggle();
+        if (inventoryPhone != null && inventoryPhone.Owned)
+            inventoryPhone.SetShown(Input.GetKey(KeyCode.Tab) && heldObject == null &&
+                carriedCustomer == null && (pushCart == null || !pushCart.IsHoldingCart));
 
-        if (inventoryPhone != null && inventoryPhone.IsShown)
+        if (inventoryPhone != null && !inventoryPhone.Owned)
         {
-            Look();
-            Move();
-            return;
+            bool phoneAimed = inventoryPhone.HighlightUnderAim(cam);
+            if (phoneAimed && heldObject == null && carriedCustomer == null)
+            {
+                if (Input.GetKeyDown(KeyCode.E) && inventoryPhone.TryPickup(cam))
+                {
+                    ShowThought("The parcels should still be in the warehouse.");
+                    StationDoor.HighlightWarehouseDoor();
+                }
+                Look();
+                Move();
+                rayDebug = "E  Pick up phone";
+                return;
+            }
         }
-
-        if (inventoryPhone != null && heldObject == null && carriedCustomer == null &&
-            Input.GetKeyDown(KeyCode.E) && inventoryPhone.TryPickup(cam))
-            return;
 
         HandleInventoryInput();
 
         Look();
         Move();
+        CheckFirstCustomerSight();
         if (heldObject != null && heldObject.GetComponent<Package>() != null)
         {
             float distance = 0.82f;
@@ -247,62 +255,57 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    private float movementTutorialTime;
+    private bool sprintHintShown;
+    private bool attackHintShown;
+    private bool attackHintPending;
+    private float nextCustomerSightCheck;
+
+    private void CheckFirstCustomerSight()
+    {
+        if (attackHintShown || attackHintPending || cam == null || Time.time < nextCustomerSightCheck)
+            return;
+
+        nextCustomerSightCheck = Time.time + 0.15f;
+        foreach (CustomerAI customer in FindObjectsOfType<CustomerAI>())
+        {
+            Vector3 target = customer.transform.position + Vector3.up;
+            Vector3 viewport = cam.WorldToViewportPoint(target);
+            if (viewport.z < cam.nearClipPlane || viewport.z > cam.farClipPlane ||
+                viewport.x < 0f || viewport.x > 1f || viewport.y < 0f || viewport.y > 1f)
+                continue;
+
+            Vector3 direction = target - cam.transform.position;
+            if (Physics.Raycast(cam.transform.position, direction, out RaycastHit hit, direction.magnitude,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) &&
+                hit.collider.GetComponentInParent<CustomerAI>() != customer)
+                continue;
+
+            attackHintPending = true;
+            return;
+        }
+    }
+    private bool parcelHintShown;
+    private string thought;
+    private float thoughtUntil;
+    private string nextThought;
+    public CustomerAI LiftedCustomer => carriedCustomer;
+    public Transform CartGrip => pushCart != null && pushCart.IsHoldingCart ? pushCart.Grip : null;
+
+    public void ShowThought(string message, string followUp = null)
+    {
+        thought = message;
+        nextThought = followUp;
+        thoughtUntil = Time.unscaledTime + 3.1f;
+    }
+
     void HandleInventoryInput()
     {
-        CartGrab cartGrab = GetComponent<CartGrab>();
-
-        if (carriedCustomer != null ||
-            (cartGrab != null && cartGrab.IsHoldingCart))
-        {
+        if (carriedCustomer != null || (pushCart != null && pushCart.IsHoldingCart))
             return;
-        }
-
-        if (!Input.GetKey(KeyCode.Tab))
-        {
-            if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1))
-                SelectBackpackSlot(0);
-            else if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Keypad2))
-                SelectBackpackSlot(1);
-            else if (Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Keypad3))
-                SelectBackpackSlot(2);
-            return;
-        }
-
-        if (heldObject != null)
-            return;
-
-        int targetSlot = selectedSlot;
-
-        if (Input.GetKey(KeyCode.Tab))
-        {
-            if (Input.GetKeyDown(KeyCode.Alpha1) ||
-                Input.GetKeyDown(KeyCode.Keypad1))
-            {
-                targetSlot = 0;
-            }
-            else if (hasScanner &&
-                     (Input.GetKeyDown(KeyCode.Alpha2) ||
-                      Input.GetKeyDown(KeyCode.Keypad2)))
-            {
-                targetSlot = 1;
-            }
-
-            float scroll = Input.GetAxis("Mouse ScrollWheel");
-
-            if (hasScanner && scroll != 0f)
-                targetSlot = selectedSlot == 0 ? 1 : 0;
-        }
-
-        if (targetSlot != selectedSlot)
-        {
-            selectedSlot = targetSlot;
-            StationAudio.Play("button", 0.22f);
-
-            if (scannerView != null)
-                scannerView.SetActive(IsScannerSelected);
-
-            Debug.Log(selectedSlot == 0 ? "当前选择：空手" : "当前选择：扫描枪");
-        }
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
+        if (Mathf.Abs(scroll) > 0.001f)
+            SelectBackpackSlot((backpackSlot + (scroll > 0f ? 2 : 1)) % backpack.Length);
     }
 
     private void SelectBackpackSlot(int index)
@@ -353,6 +356,7 @@ public class PlayerController : MonoBehaviour
     }
 
     private float stepDistance;
+    private bool walkingOnGround;
 
     void Move()
     {
@@ -378,7 +382,6 @@ public class PlayerController : MonoBehaviour
         }
 
         bool grounded = controller.isGrounded;
-        Vector3 movementStart = transform.position;
 
         if (grounded && verticalVelocity.y < 0f)
             verticalVelocity.y = -2f;
@@ -398,17 +401,20 @@ public class PlayerController : MonoBehaviour
         if (carriedCustomer != null)
             currentSpeed *= 0.25f;
 
+        Vector3 movementStart = transform.position;
         controller.Move(move * currentSpeed * Time.deltaTime);
-        if (grounded)
+
+        float horizontalDistance = Vector3.ProjectOnPlane(
+            transform.position - movementStart, Vector3.up).magnitude;
+        if (!sprintHintShown && move.sqrMagnitude > 0.02f)
         {
-            stepDistance += Vector3.ProjectOnPlane(transform.position - movementStart, Vector3.up).magnitude;
-            if (stepDistance >= (isCrouching ? 0.93f : 1.35f))
+            movementTutorialTime += Time.deltaTime;
+            if (movementTutorialTime >= 2f)
             {
-                stepDistance = 0f;
-                StationAudio.Play("step", isCrouching ? 0.12f : 0.24f);
+                sprintHintShown = true;
+                ShowThought("Press Shift to run");
             }
         }
-
         if (Input.GetButtonDown("Jump") &&
             grounded &&
             !isCrouching &&
@@ -419,9 +425,44 @@ public class PlayerController : MonoBehaviour
         }
 
         verticalVelocity.y += gravity * Time.deltaTime;
-        controller.Move(verticalVelocity * Time.deltaTime);
+        CollisionFlags verticalContact = controller.Move(verticalVelocity * Time.deltaTime);
+
         if (!grounded && controller.isGrounded && verticalVelocity.y < 0f)
             StationAudio.Play("land", 0.29f);
+
+        // A short floor probe covers startup and small gaps in controller contact.
+        bool groundedForFootsteps = verticalVelocity.y <= 0f &&
+            (controller.isGrounded || (verticalContact & CollisionFlags.Below) != 0 || IsFloorUnderfoot());
+        UpdateFootsteps(horizontalDistance, groundedForFootsteps, isCrouching);
+    }
+
+    private bool IsFloorUnderfoot()
+    {
+        Vector3 feet = transform.TransformPoint(controller.center - Vector3.up * (controller.height * 0.5f));
+        int groundMask = Physics.DefaultRaycastLayers & ~(1 << gameObject.layer);
+        return Physics.Raycast(feet + Vector3.up * 0.15f, Vector3.down,
+            out RaycastHit hit, 0.27f, groundMask, QueryTriggerInteraction.Ignore) &&
+            hit.normal.y >= Mathf.Cos(controller.slopeLimit * Mathf.Deg2Rad);
+    }
+
+    private void UpdateFootsteps(float distance, bool grounded, bool crouching)
+    {
+        if (!grounded || distance <= 0.0001f)
+        {
+            walkingOnGround = false;
+            stepDistance = 0f;
+            return;
+        }
+
+        float stepLength = crouching ? 0.93f : 1.35f;
+        stepDistance += distance;
+        if (!walkingOnGround || stepDistance >= stepLength)
+        {
+            stepDistance = walkingOnGround ? stepDistance % stepLength : 0f;
+            StationAudio.Play("step", crouching ? 0.65f : 1f);
+        }
+
+        walkingOnGround = true;
     }
 
     void HandleInteraction()
@@ -434,7 +475,7 @@ public class PlayerController : MonoBehaviour
             SetScannerPickupHighlight(null);
             SetFlyerHighlight(null);
 
-            rayDebug = "举着顾客！← 按 E 放下 | 按 Q 扔出";
+            rayDebug = "E  Put down   Q  Throw";
 
             if (Input.GetKeyDown(KeyCode.E))
             {
@@ -459,7 +500,7 @@ public class PlayerController : MonoBehaviour
             SetScannerPickupHighlight(null);
             SetFlyerHighlight(null);
 
-            rayDebug = "当前选择：扫描枪";
+            rayDebug = "Scanner selected";
             return;
         }
 
@@ -471,37 +512,6 @@ public class PlayerController : MonoBehaviour
 
     void HandlePickup()
     {
-        ScannerPickup aimedScannerPickup = null;
-
-        if (!hasScanner &&
-            Physics.Raycast(
-                cam.transform.position,
-                cam.transform.forward,
-                out RaycastHit scannerHit,
-                interactDistance))
-        {
-            aimedScannerPickup =
-                scannerHit.collider.GetComponentInParent<ScannerPickup>();
-        }
-
-        SetScannerPickupHighlight(aimedScannerPickup);
-
-        if (aimedScannerPickup != null)
-        {
-            SetFlyerHighlight(null);
-            rayDebug = "扫描枪 - 按 E 拾取";
-
-            if (Input.GetKeyDown(KeyCode.E))
-            {
-                hasScanner = true;
-                StationAudio.Play("pickup");
-                aimedScannerPickup.gameObject.SetActive(false);
-                rayDebug = "扫描枪已加入物品栏";
-            }
-
-            return;
-        }
-
         FlyerHighlight aimedFlyer = null;
 
         if (Physics.Raycast(
@@ -518,18 +528,34 @@ public class PlayerController : MonoBehaviour
 
         if (aimedFlyer != null)
         {
-            rayDebug = "传单 - 按 E 拿起并查看";
+            rayDebug = "E  Read";
 
             if (Input.GetKeyDown(KeyCode.E))
             {
                 SetFlyerHighlight(null);
-                Pickup(aimedFlyer.gameObject);
+                GameObject flyer = aimedFlyer.gameObject;
+                Transform originalParent = flyer.transform.parent;
+                Vector3 originalPosition = flyer.transform.position;
+                Quaternion originalRotation = flyer.transform.rotation;
+                Rigidbody body = flyer.GetComponent<Rigidbody>();
+                bool wasKinematic = body != null && body.isKinematic;
+                if (DepotUI.StationGuide.ReadEmployeeRules(() =>
+                {
+                    if (flyer == null || heldObject != flyer)
+                        return;
 
-                if (flyerPageController != null)
+                    flyer.transform.SetParent(originalParent, true);
+                    flyer.transform.SetPositionAndRotation(originalPosition, originalRotation);
+                    if (body != null) body.isKinematic = wasKinematic;
+                    ClearSelectedBackpackSlot();
+                    StationAudio.Play("drop", 0.25f);
+                }))
+                {
+                    Pickup(flyer);
+                    aimedFlyer.MarkRead();
+                }
+                else if (flyerPageController != null)
                     flyerPageController.OpenFlyer();
-                else
-                    Debug.LogError(
-                        "PlayerController 没有设置 Flyer Page Controller。");
             }
 
             return;
@@ -539,7 +565,7 @@ public class PlayerController : MonoBehaviour
 
         if (target != null)
         {
-            rayDebug = "瞄准：" + target.name + "  ← 按 E 拾取";
+            rayDebug = "E  Pick up";
 
             if (Input.GetKeyDown(KeyCode.E))
                 Pickup(target);
@@ -568,7 +594,7 @@ public class PlayerController : MonoBehaviour
 
             if (customerPackage != null)
             {
-                rayDebug = "顾客手里有包裹 - 按 E 抢走";
+                rayDebug = "E  Recover parcel";
 
                 if (Input.GetKeyDown(KeyCode.E))
                     Pickup(customerPackage.gameObject);
@@ -576,7 +602,7 @@ public class PlayerController : MonoBehaviour
                 return;
             }
 
-            rayDebug = "瞄准顾客：" + ai.name + "  ← 按 E 举起";
+            rayDebug = "E  Lift";
 
             if (Input.GetKeyDown(KeyCode.E))
             {
@@ -588,7 +614,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        rayDebug = "准星附近空无一物";
+        rayDebug = string.Empty;
     }
 
     private void SetScannerPickupHighlight(ScannerPickup target)
@@ -621,7 +647,7 @@ public class PlayerController : MonoBehaviour
 
     void HandleHoldState()
     {
-        rayDebug = "手持中：" + heldObject.name + "  ← 按 E 放置/拾取/递交 | 按 Q 投掷";
+        rayDebug = "E  Place   Q  Throw";
 
         if (Input.GetKeyDown(KeyCode.E))
         {
@@ -696,6 +722,8 @@ public class PlayerController : MonoBehaviour
 
     void Attack()
     {
+        StationShift.AnimateAttack();
+        StationAudio.Play("throw", 0.20f);
         nextAttackTime = Time.time + attackCooldown;
 
         Ray ray = new Ray(cam.transform.position, cam.transform.forward);
@@ -712,7 +740,7 @@ public class PlayerController : MonoBehaviour
 
                 ai.OnHit(pushDir, 0.6f);
                 StationAudio.Play("bump");
-                rayDebug = "推搡了顾客！";
+                rayDebug = "Customer pushed";
             }
         }
     }
@@ -751,14 +779,22 @@ public class PlayerController : MonoBehaviour
         if (backpack[backpackSlot] != null)
         {
             int free = System.Array.FindIndex(backpack, item => item == null);
-            if (free < 0) { rayDebug = "Backpack full"; return; }
+            if (free < 0)
+            {
+                rayDebug = "Backpack full";
+                StationAudio.Play("bump", 0.18f);
+                return;
+            }
             if (heldObject != null)
                 heldObject.SetActive(false);
             backpackSlot = free;
         }
-        StationAudio.Play(obj.GetComponent<FlyerHighlight>() != null ? "page" : "pickup");
-        if (obj.GetComponent<Package>() != null)
-            StationAudio.Play("pickup_2", 0.25f);
+        StationAudio.Play(obj.GetComponent<FlyerHighlight>() != null ? "page" : "stone_pickup");
+        if (!parcelHintShown && obj.GetComponent<Package>() != null)
+        {
+            parcelHintShown = true;
+            ShowThought("I should match each label to its shelf.");
+        }
         heldObject = obj;
         heldRb = obj.GetComponent<Rigidbody>();
 
@@ -889,11 +925,47 @@ public class PlayerController : MonoBehaviour
     void OnGUI()
     {
         GUI.color = Color.yellow;
-        GUI.Label(new Rect(20, 20, 900, 40), rayDebug);
+        if (StationShift.IsClosed || DepotUI.StationGuide.IsOpen) return;
+        string prompt = rayDebug;
+        if (pushCart != null && pushCart.IsHoldingCart)
+            prompt = "F  Release cart";
+        else if (pushCart != null && pushCart.IsAimedAt(cam))
+            prompt = "F  Push cart";
+        else if (StationDoor.AimingAtWarehouse(cam))
+            prompt = "E  Door";
+        if (!string.IsNullOrEmpty(prompt))
+        {
+            var style = new GUIStyle(GUI.skin.label) { fontSize = 23, fontStyle = FontStyle.Bold };
+            GUI.Label(new Rect(Screen.width * 0.5f + 18, Screen.height * 0.5f + 12, 460, 40), prompt, style);
+        }
+        if (Time.unscaledTime >= thoughtUntil && nextThought != null)
+            ShowThought(nextThought);
+        if (attackHintPending && Time.unscaledTime >= thoughtUntil && !CustomerHelpUI.IsOpen)
+        {
+            attackHintPending = false;
+            attackHintShown = true;
+            ShowThought("Press Left Mouse Button to attack.");
+        }
+        if (Time.unscaledTime < thoughtUntil)
+        {
+            var panel = new Rect(Screen.width * 0.17f, Screen.height * 0.66f, Screen.width * 0.66f, Screen.height * 0.26f);
+            Color previous = GUI.color;
+            GUI.color = new Color32(24, 24, 28, 248);
+            GUI.DrawTexture(panel, Texture2D.whiteTexture);
+            GUI.color = Color.white;
+            var style = new GUIStyle(GUI.skin.label)
+            {
+                fontSize = Mathf.Max(18, Mathf.RoundToInt(26 * Screen.height / 720f)),
+                wordWrap = true,
+                alignment = TextAnchor.MiddleLeft
+            };
+            GUI.Label(new Rect(panel.x + panel.width * 0.045f, panel.y, panel.width * 0.91f, panel.height), thought, style);
+            GUI.color = previous;
+        }
 
         GUI.color = Color.white;
         if (inventoryPhone != null && inventoryPhone.Owned)
-            GUI.Box(new Rect(16f, Screen.height - 63f, 120f, 47f), "TAB\nInventory phone");
+            GUI.Box(new Rect(16f, Screen.height - 63f, 120f, 47f), "Hold Tab\nView phone");
         if (hasInventoryView)
             return;
         float cellWidth = Mathf.Clamp((Screen.width - 40f) / 3f, 80f, 134f);

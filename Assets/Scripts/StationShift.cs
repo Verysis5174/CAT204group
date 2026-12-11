@@ -8,6 +8,8 @@ public class StationShift : MonoBehaviour
 {
     private static StationShift current;
     private float startedAt;
+    private const int OpeningMinute = 9 * 60;
+    private const int ClosingMinute = 20 * 60;
     private float preparation;
     private float service;
     private bool started;
@@ -20,7 +22,7 @@ public class StationShift : MonoBehaviour
     public static void ParcelStocked(Package package)
     {
         if (current != null && !current.closed && current.stocked.Add(package))
-            AddReputation(1, "Parcel shelved");
+            AddReputation(3, "Parcel shelved");
     }
 
     private int reputationEvents;
@@ -32,7 +34,7 @@ public class StationShift : MonoBehaviour
     {
         if (recentScores.Count == 3)
             recentScores.Dequeue();
-        recentScores.Enqueue(($"{delta:+0;-0;0} {score}  {reason}", delta, Time.unscaledTime + 7f));
+        recentScores.Enqueue(($"{delta:+0;-0;0} {score}  {reason}", delta, Time.unscaledTime + 5f));
     }
     private int unstocked;
 
@@ -55,6 +57,11 @@ public class StationShift : MonoBehaviour
     private Transform rightHand;
     private PlayerController player;
     private float placeAnimationStart = float.NegativeInfinity;
+    private float attackAt = float.NegativeInfinity;
+    public static void AnimateAttack()
+    {
+        if (current != null) current.attackAt = Time.time;
+    }
     private Vector3 releaseLeft;
     private Vector3 releaseRight;
     private static readonly Vector3 RestLeft = new Vector3(-0.29f, -0.25f, 0.55f);
@@ -62,8 +69,9 @@ public class StationShift : MonoBehaviour
 
     public static bool IsClosed => current != null && current.closed;
 
-    public void Initialize(Transform view, Vector3 wallPosition, float wallYaw)
+    public void Initialize(Transform view, Vector3 wallPosition, float wallYaw, float preparationSeconds)
     {
+        Time.timeScale = 1f;
         current = this;
         wallClock = CreateClock("Wall Clock", null, wallPosition, Quaternion.Euler(0, wallYaw, 0),
             new Vector2(1.35f, 0.48f));
@@ -82,7 +90,7 @@ public class StationShift : MonoBehaviour
         leftHand.localRotation = Quaternion.Euler(4f, -10f, 0);
         rightHand.localPosition = new Vector3(0.29f, -0.25f, 0.55f);
         rightHand.localRotation = Quaternion.Euler(4f, 10f, 0);
-        RefreshClocks(480);
+        RefreshClocks(OpeningMinute - Mathf.CeilToInt(Mathf.Max(0f, preparationSeconds)));
     }
 
     public void StartShift(float preparationSeconds, float serviceSeconds)
@@ -139,15 +147,15 @@ public class StationShift : MonoBehaviour
         float elapsed = Time.time - startedAt;
         if (elapsed >= preparation + service)
         {
-            RefreshClocks(1200);
+            RefreshClocks(ClosingMinute);
             CloseShift();
             return;
         }
 
         int minute = elapsed < preparation
-            ? 480 + Mathf.FloorToInt(60f * elapsed / preparation)
-            : 540 + Mathf.FloorToInt(660f * (elapsed - preparation) / service);
-        RefreshClocks(Mathf.Min(1199, minute));
+            ? OpeningMinute - Mathf.CeilToInt(preparation - elapsed)
+            : OpeningMinute + Mathf.FloorToInt((ClosingMinute - OpeningMinute) * (elapsed - preparation) / service);
+        RefreshClocks(Mathf.Min(ClosingMinute - 1, minute));
     }
 
     private void RefreshClocks(int minute)
@@ -156,6 +164,8 @@ public class StationShift : MonoBehaviour
             return;
 
         lastMinute = minute;
+        const int minutesPerDay = 24 * 60;
+        minute = (minute % minutesPerDay + minutesPerDay) % minutesPerDay;
         string clock = $"{minute / 60:00}:{minute % 60:00}";
         if (wallClock != null)
             wallClock.text = clock;
@@ -183,14 +193,16 @@ public class StationShift : MonoBehaviour
             }
         }
 
+        int finalReputation = Reputation;
         closed = true;
-        usingResultScreen = DepotUI.StationGuide.ShowResult(Reputation,
+        usingResultScreen = DepotUI.StationGuide.ShowResult(finalReputation,
             $"Luck {caught - escaped:+0;-0;0} (caught {caught}, escaped {escaped})   |   Checked out {checkedOut}\n" +
             $"Unstocked {unstocked}   |   Missed help {missedRequests + ignoredWaitingCustomers}   |   Net reputation {reputationEvents:+0;-0;0}");
         CustomerHelpUI.Dismiss();
+        Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-        StationAudio.Play("start");
+        StationAudio.Play("celebration", 0.65f);
     }
 
     private void OnGUI()
@@ -200,13 +212,15 @@ public class StationShift : MonoBehaviour
             while (recentScores.Count > 0 && recentScores.Peek().expires <= Time.unscaledTime)
                 recentScores.Dequeue();
 
-            GUILayout.BeginArea(new Rect(Screen.width - 265f, Screen.height * 0.32f, 249f, 119f), GUI.skin.box);
-            GUILayout.Label($"Reputation {Reputation} / 100    Luck {caught - escaped:+0;-0;0}");
+            var scoreStyle = new GUIStyle(GUI.skin.box) { fontSize = 25, alignment = TextAnchor.MiddleCenter };
+            GUI.Box(new Rect(16f, 14f, 216f, 51f), $"Reputation: {Reputation}", scoreStyle);
+            GUILayout.BeginArea(new Rect(16f, 73f, 280f, 96f));
+            var eventStyle = new GUIStyle(GUI.skin.label) { fontSize = 16 };
             Color originalColor = GUI.contentColor;
             foreach (var entry in recentScores)
             {
                 GUI.contentColor = entry.delta == 0 ? originalColor : (entry.delta > 0 ? new Color(0.57f, 1f, 0.68f) : new Color(1f, 0.64f, 0.6f));
-                GUILayout.Label(entry.message);
+                GUILayout.Label(entry.message, eventStyle);
             }
             GUI.contentColor = originalColor;
             GUILayout.EndArea();
@@ -220,7 +234,7 @@ public class StationShift : MonoBehaviour
         GUILayout.Space(12);
         GUILayout.Label("20:00  |  SHIFT COMPLETE");
         GUILayout.Space(10);
-        int stars = Reputation >= 80 ? 3 : Reputation >= 60 ? 2 : Reputation >= 40 ? 1 : 0;
+        int stars = DepotUI.ResultScreen.GetStarRating(Reputation);
         GUILayout.Label($"Reputation  {Reputation} / 100  |  {stars} / 3 stars");
         GUILayout.Label($"Luck  {caught - escaped:+0;-0;0}   (caught {caught}, escaped {escaped})");
         GUILayout.Space(10);
@@ -273,6 +287,23 @@ public class StationShift : MonoBehaviour
                 right = Vector3.Lerp(releaseRight, RestRight, blend) + lowering;
             }
         }
+
+        Transform viewTransform = leftHand.parent;
+        if (player.LiftedCustomer != null)
+        {
+            Vector3 body = player.LiftedCustomer.transform.position;
+            left = viewTransform.InverseTransformPoint(body) + new Vector3(-0.19f, -0.12f, -0.06f);
+            right = viewTransform.InverseTransformPoint(body) + new Vector3(0.19f, -0.12f, -0.06f);
+        }
+        else if (player.CartGrip != null)
+        {
+            Transform grip = player.CartGrip;
+            left = viewTransform.InverseTransformPoint(grip.position - grip.right * 0.23f);
+            right = viewTransform.InverseTransformPoint(grip.position + grip.right * 0.23f);
+        }
+        float strike = (Time.time - attackAt) / 0.23f;
+        if (strike >= 0f && strike < 1f)
+            right += new Vector3(-0.09f, 0.14f, 0.42f) * Mathf.Sin(strike * Mathf.PI);
 
         float follow = 1f - Mathf.Exp(-24f * Time.deltaTime);
         leftHand.localPosition = Vector3.Lerp(leftHand.localPosition, left, follow);

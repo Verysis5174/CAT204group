@@ -15,11 +15,42 @@ public class CartGrab : MonoBehaviour
 
     private bool isHolding;
     public bool IsHoldingCart => isHolding;
+    public Transform Grip => cartHandle;
+
+    public bool IsAimedAt(Camera view) => view != null && cart != null &&
+        Physics.Raycast(view.transform.position, view.transform.forward, out RaycastHit hit, grabDistance,
+            Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) && hit.rigidbody == cart;
 
     private bool cartSetupValid;
     private Vector3 handleOffset;
     private Quaternion uprightRotationOffset;
     private float wheelOffset;
+    private AudioSource wheels;
+
+    private void SetWheelSound(bool moving)
+    {
+        if (wheels == null && moving)
+        {
+            if (cart.TryGetComponent(out wheels) && wheels.clip != null)
+            {
+                wheels.Play();
+                return;
+            }
+
+            AudioClip clip = Resources.Load<AudioClip>("StationAudio/cart_wheels");
+            if (clip == null) return;
+            if (!cart.TryGetComponent(out wheels))
+                wheels = cart.gameObject.AddComponent<AudioSource>();
+            wheels.clip = clip;
+            wheels.loop = true;
+            wheels.spatialBlend = 1f;
+            wheels.volume = 0.44f;
+        }
+
+        if (wheels == null) return;
+        if (moving && !wheels.isPlaying) wheels.Play();
+        else if (!moving && wheels.isPlaying) wheels.Stop();
+    }
     private readonly RaycastHit[] floorHits = new RaycastHit[24];
 
     private readonly HashSet<Package> pushedPackagesThisStep =
@@ -157,12 +188,16 @@ public class CartGrab : MonoBehaviour
         }
 
         if (!TryFindGround(targetPosition, out float ground))
+        {
+            SetWheelSound(false);
             return;
+        }
 
         targetPosition.y = ground + wheelOffset + 0.005f;
         if (!blocked)
             cart.MoveRotation(targetRotation);
 
+        SetWheelSound((targetPosition - cart.position).sqrMagnitude > 0.0002f);
         cart.MovePosition(targetPosition);
     }
 
@@ -240,6 +275,7 @@ public class CartGrab : MonoBehaviour
 
     private void Release()
     {
+        SetWheelSound(false);
         isHolding = false;
 
         if (cart != null)

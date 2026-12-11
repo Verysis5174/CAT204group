@@ -9,6 +9,74 @@ public class StationDoor : MonoBehaviour
     [SerializeField] private bool automatic;
     [SerializeField] private Texture2D surfaceTexture;
     private bool open;
+    private static StationDoor warehouseDoor;
+    private bool highlighted;
+    private bool openedOnce;
+
+    public static void HighlightWarehouseDoor()
+    {
+        if (warehouseDoor != null && !warehouseDoor.openedOnce)
+            warehouseDoor.Highlight(true);
+    }
+
+    public static bool AimingAtWarehouse(Camera cam)
+    {
+        return warehouseDoor != null && cam != null &&
+            Physics.Raycast(cam.transform.position, cam.transform.forward, out RaycastHit hit, 3f) &&
+            hit.collider == warehouseDoor.barrier;
+    }
+
+    private Material highlightMaterial;
+    private readonly System.Collections.Generic.Dictionary<Renderer, (Material[] materials, MaterialPropertyBlock[] overrides)> originalSurfaces =
+        new System.Collections.Generic.Dictionary<Renderer, (Material[], MaterialPropertyBlock[])>();
+
+    private void Highlight(bool enabled)
+    {
+        if (highlighted == enabled)
+            return;
+
+        if (enabled)
+        {
+            Shader shader = Shader.Find("Unlit/Color");
+            if (shader == null)
+                return;
+
+            highlightMaterial = new Material(shader) { color = Color.white };
+            foreach (MeshRenderer renderer in GetComponentsInChildren<MeshRenderer>())
+            {
+                Material[] originals = renderer.sharedMaterials;
+                var overrides = new MaterialPropertyBlock[originals.Length];
+                var bright = new Material[originals.Length];
+                for (int i = 0; i < bright.Length; i++)
+                {
+                    overrides[i] = new MaterialPropertyBlock();
+                    renderer.GetPropertyBlock(overrides[i], i);
+                    renderer.SetPropertyBlock(null, i);
+                    bright[i] = highlightMaterial;
+                }
+                originalSurfaces.Add(renderer, (originals, overrides));
+                renderer.sharedMaterials = bright;
+            }
+        }
+        else
+        {
+            foreach (var surface in originalSurfaces)
+            {
+                if (surface.Key == null) continue;
+                surface.Key.sharedMaterials = surface.Value.materials;
+                for (int i = 0; i < surface.Value.overrides.Length; i++)
+                    surface.Key.SetPropertyBlock(surface.Value.overrides[i], i);
+            }
+            originalSurfaces.Clear();
+            Destroy(highlightMaterial);
+        }
+        highlighted = enabled;
+    }
+
+    private void OnDestroy()
+    {
+        if (highlightMaterial != null) Destroy(highlightMaterial);
+    }
     private float progress;
     private float holdOpenUntil;
     [SerializeField] private Vector2 doorwaySize;
@@ -71,6 +139,7 @@ public class StationDoor : MonoBehaviour
         door.closedScale = pivot.localScale;
         door.player = player;
         door.automatic = automatic;
+        if (!automatic) warehouseDoor = door;
         door.surfaceTexture = texture;
         door.doorwaySize = size;
         door.barrier = (automatic ? root : pivot.gameObject).AddComponent<BoxCollider>();
@@ -81,6 +150,7 @@ public class StationDoor : MonoBehaviour
 
     private void Awake()
     {
+        if (!automatic) warehouseDoor = this;
         if (surfaceTexture == null)
             return;
 
@@ -115,6 +185,9 @@ public class StationDoor : MonoBehaviour
 
     private void Update()
     {
+        if (highlighted)
+            highlightMaterial.color = Color.Lerp(new Color(0.64f, 0.40f, 0.12f), Color.white,
+                Mathf.SmoothStep(0f, 1f, Mathf.PingPong(Time.time * 2.2f, 1f)));
         if (automatic)
         {
             if (Near(player))
@@ -148,7 +221,13 @@ public class StationDoor : MonoBehaviour
             return;
 
         open = value;
-        StationAudio.PlayAt("open", transform.position, 0.45f);
+        if (!automatic && open)
+        {
+            openedOnce = true;
+            if (highlighted) Highlight(false);
+        }
+        if (automatic && open) StationAudio.PlayAt("entrance_bell", transform, 0.65f);
+        StationAudio.PlayAt(open ? "door_wood_open" : "door_wood_close", transform, 0.6f);
     }
 
     private bool Near(Transform target)

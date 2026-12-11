@@ -76,6 +76,25 @@ public static class CustomerHelpUI
         Cursor.visible = previousVisibility;
     }
 
+    public static Transform CreatePickupArrow(Renderer target)
+    {
+        Transform arrow = CreateArrow(null);
+        Bounds bounds = target.bounds;
+        arrow.name = "Pickup Arrow";
+        arrow.position = new Vector3(bounds.center.x, bounds.max.y + 0.25f, bounds.center.z);
+        arrow.localScale = Vector3.one * 0.0029f;
+        arrow.SetParent(target.transform, true);
+        arrow.gameObject.SetActive(true);
+        return arrow;
+    }
+
+    public static Color PickupPulse(bool aimed)
+    {
+        float pulse = Mathf.SmoothStep(0f, 1f, Mathf.PingPong(Time.unscaledTime * 2.6f, 1f));
+        return Color.Lerp(aimed ? new Color(1f, 0.72f, 0.08f) : new Color(0.49f, 0.28f, 0.04f),
+            Color.white, pulse);
+    }
+
     public static Transform CreateArrow(Transform parent)
     {
         var root = new GameObject("Help Arrow", typeof(RectTransform), typeof(Canvas));

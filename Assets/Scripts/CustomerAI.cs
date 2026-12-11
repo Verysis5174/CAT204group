@@ -130,7 +130,7 @@ public class CustomerAI : MonoBehaviour
 
         GameObject textObj = new GameObject("Bubble");
         textObj.transform.SetParent(transform);
-        textObj.transform.localPosition = new Vector3(0, 2f, 0);
+        textObj.transform.localPosition = new Vector3(0, 2.55f, 0);
         textObj.transform.localRotation = Quaternion.identity;
 
         textBubble = textObj.AddComponent<TextMeshPro>();
@@ -142,7 +142,7 @@ public class CustomerAI : MonoBehaviour
         {
             GameObject patienceObject = new GameObject("PatienceBubble");
             patienceObject.transform.SetParent(transform, false);
-            patienceObject.transform.localPosition = new Vector3(0f, 2.65f, 0f);
+            patienceObject.transform.localPosition = new Vector3(0f, 3.10f, 0f);
 
             patienceBubble = patienceObject.AddComponent<TextMeshPro>();
             patienceBubble.alignment = TextAlignmentOptions.Center;
@@ -361,7 +361,7 @@ public class CustomerAI : MonoBehaviour
                             targetPackage.gameObject.SetActive(false);
                             targetPackage = null;
                         }
-                        StationAudio.PlayAt("checkout", checkoutZone.position);
+                        StationAudio.PlayAt("checkout", checkoutZone);
                         textBubble.text = "Done!";
                         currentState = AIState.Leave;
                     }
@@ -488,6 +488,8 @@ public class CustomerAI : MonoBehaviour
 
     private void EnterPostEntranceState()
     {
+        if (customerType == CustomerType.Thief)
+            StationAudio.PlayAt("thief_entrance", transform, 0.72f);
         if (customerType == CustomerType.SelfService) currentState = AIState.MoveToShelf;
         else if (customerType == CustomerType.NeedsHelpAtDoor)
         {
@@ -708,7 +710,7 @@ public class CustomerAI : MonoBehaviour
         if (col != null) col.enabled = false;
 
         transform.SetParent(holdPoint);
-        transform.localPosition = new Vector3(0f, 0.6f, 0.45f);
+        transform.localPosition = new Vector3(0f, -0.14f, 0.66f);
         transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
 
         textBeforeCarried = textBubble.text;
@@ -763,6 +765,10 @@ public class CustomerAI : MonoBehaviour
 
     public void BeThrown(Vector3 force)
     {
+        if (currentState != AIState.Carried)
+            return;
+        if (customerType != CustomerType.Thief)
+            StationShift.AddReputation(-3, "Customer thrown");
         thrownWhileStealing = customerType == CustomerType.Thief && GetPackageHeldByCustomer() != null;
         PauseNavAgent();
         currentState = AIState.Thrown;
@@ -795,6 +801,7 @@ public class CustomerAI : MonoBehaviour
         if (customerType == CustomerType.Thief && entrancePoint != null &&
             transform.position.x > entrancePoint.position.x + 3.4f)
         {
+            StationEffects.ThiefDispersal(transform.position);
             if (thrownWhileStealing)
                 DropPackageAndDestroy();
             else
@@ -854,8 +861,37 @@ public class CustomerAI : MonoBehaviour
         if (!isKnockedBack && currentState != AIState.Carried && currentState != AIState.Thrown)
         {
             PauseNavAgent();
+            if (customerType != CustomerType.Thief)
+                StationShift.AddReputation(-1, "Customer hit");
+            StationEffects.Hit(transform.position + Vector3.up * 1.15f, pushDirection);
+            StationAudio.PlayAt("bump", transform, 0.65f);
+            StartCoroutine(HitFlash());
             StartCoroutine(KnockbackRoutine(pushDirection, pushDistance));
         }
+    }
+
+    private IEnumerator HitFlash()
+    {
+        Renderer[] renderers = GetComponentsInChildren<Renderer>();
+        var snapshots = new System.Collections.Generic.List<(Renderer renderer, int index, MaterialPropertyBlock block)>();
+        foreach (Renderer renderer in renderers)
+        {
+            if (!(renderer is SkinnedMeshRenderer) && renderer.gameObject != gameObject) continue;
+            for (int i = 0; i < renderer.sharedMaterials.Length; i++)
+            {
+                var original = new MaterialPropertyBlock();
+                renderer.GetPropertyBlock(original, i);
+                snapshots.Add((renderer, i, original));
+                var red = new MaterialPropertyBlock();
+                renderer.GetPropertyBlock(red, i);
+                red.SetColor("_Color", new Color(1f, 0.13f, 0.13f));
+                red.SetColor("_BaseColor", new Color(1f, 0.13f, 0.13f));
+                renderer.SetPropertyBlock(red, i);
+            }
+        }
+        yield return new WaitForSeconds(0.24f);
+        foreach (var snapshot in snapshots)
+            if (snapshot.renderer != null) snapshot.renderer.SetPropertyBlock(snapshot.block, snapshot.index);
     }
 
     IEnumerator KnockbackRoutine(Vector3 dir, float distance)
@@ -1114,7 +1150,9 @@ public class CustomerAI : MonoBehaviour
 
     void TakePackage(Package pkg)
     {
-        if (customerType != CustomerType.Thief)
+        if (customerType == CustomerType.Thief)
+            StationAudio.PlayAt("thief_success", transform, 0.72f);
+        else
             StationPhone.RecordCollection(pkg);
         pkg.currentState = PackageState.HeldByCustomer;
         pkg.holder = this;
@@ -1168,7 +1206,7 @@ public class CustomerAI : MonoBehaviour
         TakePackage(pkg);
         currentState = AIState.MoveToCheckout;
         textBubble.text = "Thanks!";
-        StationAudio.Play("thanks", 0.75f);
+        StationAudio.PlayAt("thanks", transform, 0.75f);
         textBubble.color = Color.black;
     }
 
@@ -1184,10 +1222,10 @@ public class CustomerAI : MonoBehaviour
                 TakePackage(pkg);
                 currentState = AIState.MoveToCheckout;
                 textBubble.text = "Thanks!";
-                StationAudio.Play("thanks", 0.75f);
+                StationAudio.PlayAt("thanks", transform, 0.75f);
                 textBubble.color = Color.black;
                 if (customerType == CustomerType.NeedsHelpAtDoor || customerType == CustomerType.FollowsPlayer)
-                    StationShift.AddReputation(3, "Parcel handed to customer");
+                    StationShift.AddReputation(5, "Parcel handed to customer");
                 StationAudio.Play("handoff");
                 giveCooldown = 0.5f;
                 return true;

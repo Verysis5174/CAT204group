@@ -7,6 +7,7 @@ public static class ShelfWayfinding
 {
     public static void AddLabels(Transform warehouse)
     {
+        var markedRacks = new System.Collections.Generic.HashSet<Transform>();
         foreach (ShelfSlot slot in Object.FindObjectsOfType<ShelfSlot>())
         {
             if (!slot.isActiveAndEnabled ||
@@ -33,17 +34,32 @@ public static class ShelfWayfinding
             AddPaper(face, $"Level {level}", level.ToString(), board,
                 Quaternion.LookRotation(-outward, Vector3.up), new Vector2(0.20f, 0.11f));
 
+            if (level == 3 && markedRacks.Add(face.parent))
+            {
+                Bounds rackBounds = shelfBounds;
+                foreach (Transform sibling in face.parent)
+                    if (sibling.TryGetComponent(out MeshCollider sideMesh))
+                        rackBounds.Encapsulate(sideMesh.bounds);
+
+                Vector3 edgeNormal = Vector3.Cross(Vector3.up, outward);
+                float edgeOffset = Vector3.Dot(rackBounds.extents,
+                    new Vector3(Mathf.Abs(edgeNormal.x), 0, Mathf.Abs(edgeNormal.z))) + 0.025f;
+                float width = 2f * Vector3.Dot(rackBounds.extents,
+                    new Vector3(Mathf.Abs(outward.x), 0, Mathf.Abs(outward.z)));
+                float height = Mathf.Max(0.20f, rackBounds.max.y - board.y);
+                Vector3 center = rackBounds.center;
+                center.y = board.y + height * 0.5f;
+                string number = id.Groups[1].Value;
+                var size = new Vector2(width * 0.94f, height * 0.90f);
+                var yellow = new Color32(255, 217, 43, 255);
+                AddPaper(face.parent, $"Side {number} A", number, center + edgeNormal * edgeOffset,
+                    Quaternion.LookRotation(-edgeNormal, Vector3.up), size, yellow);
+                AddPaper(face.parent, $"Side {number} B", number, center - edgeNormal * edgeOffset,
+                    Quaternion.LookRotation(edgeNormal, Vector3.up), size, yellow);
+            }
+
             if (level != 1)
                 continue;
-
-            Vector3 edgeNormal = Vector3.Cross(Vector3.up, outward);
-            Vector3 edge = shelfBounds.center + edgeNormal *
-                (Vector3.Dot(shelfBounds.extents, new Vector3(Mathf.Abs(edgeNormal.x), 0, Mathf.Abs(edgeNormal.z))) + 0.025f);
-            AddPaper(face, $"Side {rack} A", rack, edge,
-                Quaternion.LookRotation(-edgeNormal, Vector3.up), new Vector2(0.32f, 0.18f));
-            Vector3 oppositeEdge = shelfBounds.center * 2f - edge;
-            AddPaper(face, $"Side {rack} B", rack, oppositeEdge,
-                Quaternion.LookRotation(edgeNormal, Vector3.up), new Vector2(0.32f, 0.18f));
 
             Vector3 floor = board + outward * 0.52f;
             floor.y = shelfBounds.min.y + 0.25f;
@@ -78,7 +94,7 @@ public static class ShelfWayfinding
     }
 
     private static void AddPaper(Transform parent, string name, string label, Vector3 position,
-        Quaternion rotation, Vector2 size)
+        Quaternion rotation, Vector2 size, Color32? paperColor = null)
     {
         GameObject paper = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(Image));
         RectTransform rect = paper.GetComponent<RectTransform>();
@@ -89,7 +105,7 @@ public static class ShelfWayfinding
 
         paper.GetComponent<Canvas>().renderMode = RenderMode.WorldSpace;
         Image background = paper.GetComponent<Image>();
-        background.color = new Color32(255, 245, 212, 255);
+        background.color = paperColor ?? new Color32(255, 245, 212, 255);
         background.raycastTarget = false;
 
         var textObject = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));

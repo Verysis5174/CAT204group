@@ -31,7 +31,23 @@ namespace DepotUI
             view.tools = Instantiate(toolsPrefab, root.transform, false).GetComponent<InventoryBar>();
             view.backpack.readLocalInput = false;
             view.tools.readLocalInput = false;
-            AnchorCard(view.backpack.transform, 1f, -16f, 16f);
+            var card = (RectTransform)view.backpack.transform.GetChild(0);
+            card.anchorMin = card.anchorMax = new Vector2(0.5f, 1f);
+            card.pivot = new Vector2(0.5f, 1f);
+            card.anchoredPosition = new Vector2(0f, -12f);
+            var hint = new GameObject("Scroll Hint", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            hint.transform.SetParent(card, false);
+            var hintRect = hint.rectTransform;
+            hintRect.anchorMin = hintRect.anchorMax = new Vector2(1f, 0.5f);
+            hintRect.pivot = new Vector2(0f, 0.5f);
+            hintRect.anchoredPosition = new Vector2(12f, 0f);
+            hintRect.sizeDelta = new Vector2(200f, 36f);
+            hint.font = view.backpack.parcelCodes[0].font;
+            hint.fontSize = 15;
+            hint.color = Color.white;
+            hint.alignment = TextAnchor.MiddleLeft;
+            hint.raycastTarget = false;
+            hint.text = "Scroll to switch parcels";
             AnchorCard(view.tools.transform, 0f, 16f, 72f);
             view.tools.gameObject.SetActive(false);
 
@@ -65,7 +81,7 @@ namespace DepotUI
                 backpack.selectionBorders[slot].enabled = slot == player.BackpackSelection && !player.IsScannerSelected;
             }
 
-            bool showTools = Input.GetKey(KeyCode.Tab);
+            bool showTools = false;
             tools.gameObject.SetActive(showTools);
             if (!showTools)
                 return;

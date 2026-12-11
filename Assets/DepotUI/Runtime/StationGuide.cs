@@ -16,6 +16,7 @@ namespace DepotUI
         private Text resultDetails;
         private bool returnToSettings;
         private static StationGuide current;
+        private System.Action afterReading;
         public static bool IsOpen { get; private set; }
 
         public static StationGuide Install(GameObject guidePrefab, GameObject bookPrefab, GameObject noticePrefab,
@@ -72,9 +73,13 @@ namespace DepotUI
             }
 
             ui.AddRulesButton();
+            foreach (Button button in root.GetComponentsInChildren<Button>(true))
+                button.onClick.AddListener(PlayButtonSound);
             ui.UpdateScorecard();
             return ui;
         }
+
+        private static void PlayButtonSound() => StationAudio.Play("button", 0.22f);
 
         private void Update()
         {
@@ -82,11 +87,13 @@ namespace DepotUI
                 return;
             if (Input.GetKeyDown(KeyCode.F1))
             {
+                PlayButtonSound();
                 if (open) Close();
                 else OpenGuide();
             }
             else if (Input.GetKeyDown(KeyCode.Escape))
             {
+                PlayButtonSound();
                 if (open && settings != null && settings.gameObject.activeSelf)
                     settings.Back();
                 else if (open)
@@ -125,6 +132,9 @@ namespace DepotUI
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+            System.Action completed = afterReading;
+            afterReading = null;
+            completed?.Invoke();
         }
 
         private void OnDestroy()
@@ -162,6 +172,20 @@ namespace DepotUI
             rulesButton.SetActive(false);
         }
 
+        public static bool ReadEmployeeRules(System.Action onClose)
+        {
+            if (current == null || current.book == null)
+                return false;
+
+            current.afterReading = onClose;
+            current.open = IsOpen = true;
+            Time.timeScale = 0f;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            current.OpenRules();
+            return true;
+        }
+
         private void OpenRules()
         {
             if (settings != null) settings.gameObject.SetActive(false);
@@ -192,29 +216,35 @@ namespace DepotUI
             current.result.gameObject.SetActive(true);
             current.result.SetScore(score);
             current.resultDetails.text = details;
+            StationEffects.StartCelebration(current.result.transform);
             return true;
         }
 
         private void AddResultDetails()
         {
-            var clone = Instantiate(result.returnHome, result.returnHome.transform.parent, false);
-            clone.name = "Play Again";
             var original = (RectTransform)result.returnHome.transform;
-            var rect = (RectTransform)clone.transform;
-            rect.anchoredPosition += Vector2.right * (original.rect.width + 12f);
+            var receipt = (RectTransform)original.parent;
+            var clone = Instantiate(result.returnHome, receipt, false);
+            clone.name = "Play Again";
+            var replayRect = (RectTransform)clone.transform;
+            original.sizeDelta = replayRect.sizeDelta = new Vector2(216f, 47f);
+            original.anchoredPosition = new Vector2(296f, -466f);
+            replayRect.anchoredPosition = new Vector2(528f, -466f);
             clone.onClick = new Button.ButtonClickedEvent();
             clone.onClick.AddListener(() => SceneManager.LoadScene(gameObject.scene.name));
             clone.GetComponentInChildren<Text>(true).text = "Play Again";
 
             resultDetails = new GameObject("Shift Details", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
-            resultDetails.transform.SetParent(result.transform, false);
+            resultDetails.transform.SetParent(receipt, false);
             var detailsRect = resultDetails.rectTransform;
-            detailsRect.anchorMin = detailsRect.anchorMax = new Vector2(0.5f, 0.23f);
-            detailsRect.sizeDelta = new Vector2(580f, 56f);
+            detailsRect.anchorMin = detailsRect.anchorMax = new Vector2(0f, 1f);
+            detailsRect.pivot = new Vector2(0f, 1f);
+            detailsRect.anchoredPosition = new Vector2(52f, -358f);
+            detailsRect.sizeDelta = new Vector2(692f, 42f);
             resultDetails.font = result.score.font;
             resultDetails.fontSize = 16;
             resultDetails.color = result.score.color;
-            resultDetails.alignment = TextAnchor.MiddleCenter;
+            resultDetails.alignment = TextAnchor.MiddleLeft;
             resultDetails.raycastTarget = false;
         }
 
@@ -224,8 +254,8 @@ namespace DepotUI
             {
                 switch (label.text.Trim())
                 {
-                    case "+3": label.text = "+1"; break;
-                    case "+5": label.text = "+3"; break;
+                    case "+3": break;
+                    case "+5": break;
                     case "+10": label.text = "+5"; break;
                     case "Catch a thief": label.text = "Remove a thief"; break;
                     case "Help a customer": label.text = "Hand over the right parcel"; break;

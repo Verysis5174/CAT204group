@@ -7,6 +7,25 @@ public class StationAudio : MonoBehaviour
     private static readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
     private static AudioSource effects;
 
+    public static void UseEffects(AudioSource source)
+    {
+        if (source != null)
+            effects = source;
+    }
+
+    public static void PlayAt(string name, Transform emitter, float volume = 0.42f)
+    {
+        if (emitter.TryGetComponent(out AudioSource source))
+        {
+            AudioClip clip = Load(name);
+            if (clip != null)
+                source.PlayOneShot(clip, Mathf.Min(1f, volume * 1.30f));
+            return;
+        }
+
+        PlayAt(name, emitter.position, volume);
+    }
+
     private static AudioClip Load(string name)
     {
         if (!clips.TryGetValue(name, out AudioClip clip))

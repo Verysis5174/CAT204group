@@ -41,7 +41,7 @@ public class HeadBob : MonoBehaviour
 
     void LateUpdate()
     {
-        if (cc == null)
+        if (cc == null || Time.deltaTime <= 0f)
             return;
 
         Vector3 currentRootPos = transform.root.position;
@@ -55,9 +55,11 @@ public class HeadBob : MonoBehaviour
         bool isCarryingCustomer =
             playerController != null && playerController.IsCarryingCustomer;
 
-        bool shouldBob = !isPushingCart && cc.isGrounded && currentSpeed > 0.2f;
+        bool shouldBob = cc.isGrounded && currentSpeed > 0.2f;
 
         float shakeMultiplier = isCarryingCustomer ? carryShakeMultiplier : 1f;
+        if (isPushingCart)
+            shakeMultiplier *= 0.4f;
         float frequencyMultiplier =
             isCarryingCustomer ? carryFrequencyMultiplier : 1f;
 
